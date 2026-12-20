@@ -243,17 +243,6 @@ private fun LinkScreen(modifier: Modifier, value: String, onValue: (String) -> U
 }
 
 @Composable
-private fun LicenseScreen(modifier: Modifier, code: String, onCode: (String) -> Unit, status: String, onActivate: () -> Unit) {
-    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("فعال‌سازی اشتراک", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        OutlinedTextField(code, onCode, modifier = Modifier.fillMaxWidth(), label = { Text("کد لایسنس") }, singleLine = true)
-        Button(onClick = onActivate, enabled = code.isNotBlank(), modifier = Modifier.fillMaxWidth().height(50.dp)) { Text("فعال‌سازی روی این دستگاه") }
-        InfoCard("وضعیت", status)
-        Text("هر کد به شناسه همین دستگاه متصل می‌شود. شناسه دستگاه فقط برای فعال‌سازی لایسنس به سرور ارسال می‌شود.", style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-@Composable
 private fun InfoCard(title: String, body: String) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
