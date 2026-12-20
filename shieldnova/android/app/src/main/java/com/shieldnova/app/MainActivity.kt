@@ -179,17 +179,6 @@ private fun LicenseScreen(modifier: Modifier, code: String, onCode: (String) -> 
     }
 }
 
-                    scope.launch {
-                        licenseStatus = "در حال بررسی کد اشتراک…"
-                        val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown-device"
-                        licenseStatus = withContext(Dispatchers.IO) { activateLicense(licenseCode.trim(), deviceId) }
-                    }
-                })
-            }
-        }
-    }
-}
-
 @Composable
 private fun HomeScreen(modifier: Modifier, licenseStatus: String, scanMessage: String, onScan: () -> Unit) {
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
