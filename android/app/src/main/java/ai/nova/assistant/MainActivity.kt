@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.webkit.PermissionRequest
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -16,9 +17,11 @@ import android.webkit.WebViewClient
 class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var pendingPermissionRequest: PermissionRequest? = null
+    private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
 
     private val appHost = "id-preview--d0722987-124d-4216-a220-4271f7460226.lovable.app"
     private val appUrl = "https://$appHost"
+    private val fileChooserRequest = 42
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +31,10 @@ class MainActivity : Activity() {
         webView.settings.mediaPlaybackRequiresUserGesture = true
         webView.settings.allowFileAccess = false
         webView.settings.allowContentAccess = false
+        webView.settings.javaScriptCanOpenWindowsAutomatically = false
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            webView.settings.safeBrowsingEnabled = true
+        }
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
@@ -60,6 +67,26 @@ class MainActivity : Activity() {
                     }
                 }
             }
+
+            override fun onShowFileChooser(
+                webView: WebView,
+                filePathCallback: ValueCallback<Array<Uri>>,
+                fileChooserParams: FileChooserParams
+            ): Boolean {
+                fileChooserCallback?.onReceiveValue(null)
+                fileChooserCallback = filePathCallback
+                val intent = fileChooserParams.createIntent().apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                }
+                return try {
+                    startActivityForResult(intent, fileChooserRequest)
+                    true
+                } catch (_: Exception) {
+                    fileChooserCallback?.onReceiveValue(null)
+                    fileChooserCallback = null
+                    false
+                }
+            }
         }
         setContentView(webView)
         if (savedInstanceState == null) webView.loadUrl(appUrl)
@@ -79,6 +106,18 @@ class MainActivity : Activity() {
         }
     }
 
+    @Deprecated("Deprecated in Android, retained for WebView file chooser compatibility")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == fileChooserRequest) {
+            val result = if (resultCode == RESULT_OK) {
+                WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+            } else null
+            fileChooserCallback?.onReceiveValue(result)
+            fileChooserCallback = null
+        }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         webView.saveState(outState)
         super.onSaveInstanceState(outState)
@@ -91,6 +130,10 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        fileChooserCallback?.onReceiveValue(null)
+        fileChooserCallback = null
+        pendingPermissionRequest?.deny()
+        pendingPermissionRequest = null
         if (::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }
