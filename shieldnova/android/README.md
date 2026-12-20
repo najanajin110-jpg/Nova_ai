@@ -20,3 +20,13 @@ Open this `android` folder in Android Studio (JDK 17, Android SDK 35), allow Gra
 - No admin token or other secret is included in the Android client.
 
 The app deliberately avoids claiming that heuristic findings are confirmed malware.
+
+
+## Version 0.2.0 additions
+- Select an APK from device storage using Android's document picker.
+- Compute SHA-256 and display package name and requested permissions.
+- The APK is copied to app cache for inspection only, never installed or executed, then the temporary copy is deleted.
+- Submit a manual subscription order to the existing `POST /orders` API.
+- Existing package ID remains `com.shieldnova.app`.
+
+These checks are triage aids, not malware verdicts. A SHA-256 value is useful for matching a file against a trusted threat-intelligence source, but this app currently does not have such a feed or signature engine.
