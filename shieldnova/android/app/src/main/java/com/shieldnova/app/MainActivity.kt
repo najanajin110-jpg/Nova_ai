@@ -57,6 +57,11 @@ private fun ShieldNovaApp() {
     var scanMessage by remember { mutableStateOf("هنوز اسکن انجام نشده است.") }
     var urlInput by remember { mutableStateOf("") }
     var urlResult by remember { mutableStateOf<String?>(null) }
+    var customerName by remember { mutableStateOf("") }
+    var customerContact by remember { mutableStateOf("") }
+    var paymentReference by remember { mutableStateOf("") }
+    var planDays by remember { mutableStateOf("30") }
+    var orderStatus by remember { mutableStateOf("برای ثبت سفارش، اطلاعات پرداخت را پس از پرداخت وارد کن.") }
     var apkResult by remember { mutableStateOf("هنوز فایلی انتخاب نشده است.") }
     var isCheckingApk by remember { mutableStateOf(false) }
     val apkPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
@@ -91,6 +96,7 @@ private fun ShieldNovaApp() {
                     NavigationBarItem(selected = selectedTab == 1, onClick = { selectedTab = 1 }, icon = { Text("◉") }, label = { Text("اسکن") })
                     NavigationBarItem(selected = selectedTab == 2, onClick = { selectedTab = 2 }, icon = { Text("↗") }, label = { Text("لینک") })
                     NavigationBarItem(selected = selectedTab == 3, onClick = { selectedTab = 3 }, icon = { Text("♙") }, label = { Text("اشتراک") })
+                    NavigationBarItem(selected = selectedTab == 4, onClick = { selectedTab = 4 }, icon = { Text("＋") }, label = { Text("خرید") })
                 }
             }
         ) { padding ->
@@ -111,7 +117,68 @@ private fun ShieldNovaApp() {
                 2 -> LinkScreen(Modifier.padding(padding), urlInput, { urlInput = it }, urlResult, {
                     urlResult = assessUrl(urlInput)
                 })
-                else -> LicenseScreen(Modifier.padding(padding), licenseCode, { licenseCode = it }, licenseStatus, {
+                3 -> LicenseScreen(Modifier.padding(padding), licenseCode, { licenseCode = it }, licenseStatus, {
+                    scope.launch {
+                        licenseStatus = "در حال بررسی کد اشتراک…"
+                        val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown-device"
+                        licenseStatus = withContext(Dispatchers.IO) { activateLicense(licenseCode.trim(), deviceId) }
+                    }
+                })
+                else -> OrderScreen(
+                    Modifier.padding(padding), customerName, { customerName = it },
+                    customerContact, { customerContact = it }, paymentReference, { paymentReference = it },
+                    planDays, { planDays = it }, orderStatus,
+                    onSubmit = {
+                        scope.launch {
+                            orderStatus = "در حال ارسال سفارش به سرور…"
+                            orderStatus = withContext(Dispatchers.IO) {
+                                submitOrder(customerName.trim(), customerContact.trim(), planDays.toInt(), paymentReference.trim())
+                            }
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrderScreen(
+    modifier: Modifier, name: String, onName: (String) -> Unit,
+    contact: String, onContact: (String) -> Unit, paymentRef: String, onPaymentRef: (String) -> Unit,
+    plan: String, onPlan: (String) -> Unit, status: String, onSubmit: () -> Unit
+) {
+    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("درخواست اشتراک", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("پس از پرداخت طبق روش اعلام‌شده توسط فروشنده، شناسه پیگیری را ثبت کن. سفارش برای بررسی مدیر ارسال می‌شود.")
+        OutlinedTextField(name, onName, modifier = Modifier.fillMaxWidth(), label = { Text("نام مشتری") }, singleLine = true)
+        OutlinedTextField(contact, onContact, modifier = Modifier.fillMaxWidth(), label = { Text("راه ارتباطی") }, singleLine = true)
+        Text("مدت اشتراک")
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("30", "90", "180", "365").forEach { days ->
+                FilterChip(selected = plan == days, onClick = { onPlan(days) }, label = { Text("$days روز") })
+            }
+        }
+        OutlinedTextField(paymentRef, onPaymentRef, modifier = Modifier.fillMaxWidth(), label = { Text("شناسه پیگیری پرداخت") }, singleLine = true)
+        Button(onClick = onSubmit, enabled = name.trim().length >= 2 && contact.trim().length >= 5 && paymentRef.trim().length >= 4, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text("ثبت درخواست برای بررسی مدیر")
+        }
+        InfoCard("وضعیت سفارش", status)
+        Text("این فرم پرداخت انجام نمی‌دهد و اطلاعات کارت بانکی نمی‌گیرد؛ فقط شناسه پیگیری پرداخت را به سرور ارسال می‌کند.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+ 
+@Composable
+private fun LicenseScreen(modifier: Modifier, code: String, onCode: (String) -> Unit, status: String, onActivate: () -> Unit) {
+    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("فعال‌سازی اشتراک", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        OutlinedTextField(code, onCode, modifier = Modifier.fillMaxWidth(), label = { Text("کد لایسنس") }, singleLine = true)
+        Button(onClick = onActivate, enabled = code.isNotBlank(), modifier = Modifier.fillMaxWidth().height(50.dp)) { Text("فعال‌سازی روی این دستگاه") }
+        InfoCard("وضعیت", status)
+        Text("هر کد به شناسه همین دستگاه متصل می‌شود. شناسه دستگاه فقط برای فعال‌سازی لایسنس به سرور ارسال می‌شود.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
                     scope.launch {
                         licenseStatus = "در حال بررسی کد اشتراک…"
                         val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown-device"
@@ -295,6 +362,34 @@ private fun assessUrl(raw: String): String {
         if (flags.isEmpty()) "نشانه آشکار مشکوکی در بررسی محلی پیدا نشد؛ این به معنی امن بودن سایت نیست."
         else "احتیاط: ${flags.joinToString("؛ ")}. تا اطمینان از فرستنده، اطلاعات شخصی وارد نکنید."
     } catch (_: Exception) { "فرمت لینک قابل بررسی نیست." }
+}
+
+
+private fun submitOrder(name: String, contact: String, planDays: Int, paymentReference: String): String {
+    if (name.length !in 2..100 || contact.length !in 5..120 || paymentReference.length !in 4..160 || planDays !in listOf(30, 90, 180, 365)) {
+        return "اطلاعات سفارش کامل یا معتبر نیست."
+    }
+    return try {
+        val connection = (URL("$API_BASE/orders").openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 10000
+            readTimeout = 10000
+            doOutput = true
+            setRequestProperty("Content-Type", "application/json")
+        }
+        val payload = JSONObject()
+            .put("customerName", name)
+            .put("contact", contact)
+            .put("planDays", planDays)
+            .put("paymentReference", paymentReference)
+            .toString()
+        connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+        val stream = if (connection.responseCode in 200..299) connection.inputStream else connection.errorStream
+        val json = JSONObject(stream.bufferedReader().use { it.readText() })
+        if (connection.responseCode in 200..299 && json.optBoolean("ok")) {
+            "درخواست ثبت شد. شماره سفارش: ${json.optString("orderId")} — پس از بررسی مدیر، نتیجه اعلام می‌شود."
+        } else json.optString("error", "ثبت سفارش انجام نشد.")
+    } catch (_: Exception) { "ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کن." }
 }
 
 private fun activateLicense(code: String, deviceId: String): String {
