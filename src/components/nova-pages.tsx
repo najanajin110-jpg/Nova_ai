@@ -5,7 +5,7 @@ import { useNova } from './nova-context';
 import { LanguagePicker } from './nova-shell';
 import { Switch } from './ui/switch';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from './ui/select';
-import { demoReply, demoTranslation, mediaError, stopStream, type Language } from '@/lib/nova-demo';
+import { mediaError, stopStream, type Language } from '@/lib/nova-demo';
 import { requestNova } from '@/lib/nova-api';
 export function Orb({small=false}:{small?:boolean}){return <div className={`orb-scene ${small?'small':''}`} aria-hidden="true"><div className="orb-halo"/><div className="orb-ring ring-one"/><div className="orb-ring ring-two"/><div className="orb-ring ring-three"/><div className="orb-core"><div className="orb-lines"/><Sparkles/></div><span className="star star-one"/><span className="star star-two"/><span className="star star-three"/><span className="star star-four"/></div>;}
 export function DemoNotice(){const {t}=useNova();return <div className="demo-notice"><Info size={18}/><span>{t('demo')} — {t('demoinfo')}</span></div>;}
@@ -27,7 +27,7 @@ export function ChatPage(){
     setPending(true);
     try {
       const answer=await requestNova('chat',clean,lang);
-      setMessages(m=>[...m,{role:'assistant',text:answer??demoReply(lang)}]);
+      setMessages(m=>[...m,{role:'assistant',text:answer??(lang==='fa'?'سرویس هوش مصنوعی هنوز به NOVA متصل نشده است. پس از راه‌اندازی امن سرویس، این بخش فعال می‌شود.':lang==='de'?'Der KI-Dienst ist noch nicht mit NOVA verbunden. Dieser Bereich wird nach der sicheren Einrichtung aktiviert.':'The AI service is not connected to NOVA yet. This feature will be available after the service is securely configured.')}]);
     } catch {
       setMessages(m=>[...m,{role:'assistant',text:lang==='fa'?'ارتباط با سرویس هوش مصنوعی برقرار نشد. لطفاً بعداً دوباره امتحان کن.':lang==='de'?'Der KI-Dienst ist derzeit nicht erreichbar. Bitte versuche es später erneut.':'The AI service could not be reached. Please try again later.'}]);
     } finally {
@@ -54,7 +54,7 @@ export function TranslatorPage(){
     setPending(true);
     try {
       const answer=await requestNova('translate',text.trim(),target);
-      setResult(answer??demoTranslation(text,target)??t('unsupported'));
+      setResult(answer??(lang==='fa'?'سرویس ترجمه هنوز به NOVA متصل نشده است. پس از راه‌اندازی امن سرویس، ترجمه فعال می‌شود.':lang==='de'?'Der Übersetzungsdienst ist noch nicht mit NOVA verbunden. Die Übersetzung wird nach der sicheren Einrichtung aktiviert.':'The translation service is not connected to NOVA yet. Translation will be available after the service is securely configured.'));
       addActivity(t('transactivity'));
     } catch {
       setResult(target==='fa'?'ارتباط با سرویس ترجمه برقرار نشد.':target==='de'?'Der Übersetzungsdienst ist nicht erreichbar.':'The translation service could not be reached.');
