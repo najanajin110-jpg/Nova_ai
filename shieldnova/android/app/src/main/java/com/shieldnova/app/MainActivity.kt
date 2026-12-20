@@ -1,0 +1,255 @@
+package com.shieldnova.app
+
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URI
+import java.util.Locale
+
+private const val API_BASE = "https://shieldnova-api.shieldguard-app.workers.dev"
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { ShieldNovaApp() }
+    }
+}
+
+private data class ScanFinding(val appName: String, val packageName: String, val risk: String, val reasons: String)
+
+@Composable
+private fun ShieldNovaApp() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var selectedTab by remember { mutableStateOf(0) }
+    var licenseCode by remember { mutableStateOf("") }
+    var licenseStatus by remember { mutableStateOf("برای فعال‌سازی، کد اشتراک را وارد کنید.") }
+    var isScanning by remember { mutableStateOf(false) }
+    var scanDone by remember { mutableStateOf(false) }
+    var findings by remember { mutableStateOf<List<ScanFinding>>(emptyList()) }
+    var scanMessage by remember { mutableStateOf("هنوز اسکن انجام نشده است.") }
+    var urlInput by remember { mutableStateOf("") }
+    var urlResult by remember { mutableStateOf<String?>(null) }
+
+    MaterialTheme(
+        colorScheme = darkColorScheme(
+            primary = androidx.compose.ui.graphics.Color(0xFF63D7C5),
+            background = androidx.compose.ui.graphics.Color(0xFF101820),
+            surface = androidx.compose.ui.graphics.Color(0xFF182630)
+        )
+    ) {
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            topBar = {
+                Column(Modifier.fillMaxWidth().padding(20.dp)) {
+                    Text("SHIELDNOVA", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
+                    Text("محافظ هوشمند دستگاه", color = MaterialTheme.colorScheme.onBackground.copy(alpha = .72f))
+                }
+            },
+            bottomBar = {
+                NavigationBar {
+                    NavigationBarItem(selected = selectedTab == 0, onClick = { selectedTab = 0 }, icon = { Text("⌂") }, label = { Text("خانه") })
+                    NavigationBarItem(selected = selectedTab == 1, onClick = { selectedTab = 1 }, icon = { Text("◉") }, label = { Text("اسکن") })
+                    NavigationBarItem(selected = selectedTab == 2, onClick = { selectedTab = 2 }, icon = { Text("↗") }, label = { Text("لینک") })
+                    NavigationBarItem(selected = selectedTab == 3, onClick = { selectedTab = 3 }, icon = { Text("♙") }, label = { Text("اشتراک") })
+                }
+            }
+        ) { padding ->
+            when (selectedTab) {
+                0 -> HomeScreen(Modifier.padding(padding), licenseStatus, scanMessage) { selectedTab = 1 }
+                1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, onScan = {
+                    scope.launch {
+                        isScanning = true
+                        scanDone = false
+                        scanMessage = "در حال بررسی اطلاعات برنامه‌های نصب‌شده…"
+                        val result = withContext(Dispatchers.IO) { scanInstalledApps(context.packageManager, context.packageName) }
+                        findings = result
+                        isScanning = false
+                        scanDone = true
+                        scanMessage = "بررسی اولیه تمام شد؛ نتیجه‌ها بر اساس نشانه‌های مجوزها هستند و تشخیص قطعی بدافزار نیستند."
+                    }
+                })
+                2 -> LinkScreen(Modifier.padding(padding), urlInput, { urlInput = it }, urlResult, {
+                    urlResult = assessUrl(urlInput)
+                })
+                else -> LicenseScreen(Modifier.padding(padding), licenseCode, { licenseCode = it }, licenseStatus, {
+                    scope.launch {
+                        licenseStatus = "در حال بررسی کد اشتراک…"
+                        val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown-device"
+                        licenseStatus = withContext(Dispatchers.IO) { activateLicense(licenseCode.trim(), deviceId) }
+                    }
+                })
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(modifier: Modifier, licenseStatus: String, scanMessage: String, onScan: () -> Unit) {
+    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("وضعیت محافظت", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("ShieldNova آماده بررسی اولیه دستگاه است.", color = MaterialTheme.colorScheme.onSurface.copy(alpha = .8f))
+                Button(onClick = onScan, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("شروع اسکن برنامه‌ها") }
+            }
+        }
+        InfoCard("وضعیت اشتراک", licenseStatus)
+        InfoCard("آخرین بررسی", scanMessage)
+        Text("این نسخه از تحلیل محلی مجوزها و نشانه‌های مشکوک استفاده می‌کند؛ هنوز موتور امضای بدافزار یا محافظت بلادرنگ ندارد.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
+    }
+}
+
+@Composable
+private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, findings: List<ScanFinding>, message: String, onScan: () -> Unit) {
+    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("اسکن برنامه‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("مجوزهای حساس برنامه‌های نصب‌شده به‌صورت محلی بررسی می‌شوند.")
+        Button(onClick = onScan, enabled = !scanning, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text(if (scanning) "در حال اسکن…" else "اسکن دوباره")
+        }
+        if (scanning) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (done) Text("تعداد موارد نیازمند بررسی: ${findings.size}", fontWeight = FontWeight.Bold)
+        Text(message, style = MaterialTheme.typography.bodySmall)
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(findings) { finding ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                        Text(finding.appName, fontWeight = FontWeight.Bold)
+                        Text(finding.packageName, style = MaterialTheme.typography.bodySmall)
+                        Text("سطح بررسی: ${finding.risk}", color = MaterialTheme.colorScheme.primary)
+                        Text(finding.reasons, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LinkScreen(modifier: Modifier, value: String, onValue: (String) -> Unit, result: String?, onCheck: () -> Unit) {
+    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("بررسی لینک", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        OutlinedTextField(value, onValue, modifier = Modifier.fillMaxWidth(), label = { Text("آدرس سایت") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
+        Button(onClick = onCheck, modifier = Modifier.fillMaxWidth().height(50.dp), enabled = value.isNotBlank()) { Text("بررسی نشانه‌های خطر") }
+        result?.let { InfoCard("نتیجه بررسی", it) }
+        Text("این بررسی اولیه و آفلاین است و جایگزین پایگاه داده به‌روز سایت‌های فیشینگ یا سرویس اعتبارسنجی لینک نیست.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun LicenseScreen(modifier: Modifier, code: String, onCode: (String) -> Unit, status: String, onActivate: () -> Unit) {
+    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("فعال‌سازی اشتراک", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        OutlinedTextField(code, onCode, modifier = Modifier.fillMaxWidth(), label = { Text("کد لایسنس") }, singleLine = true)
+        Button(onClick = onActivate, enabled = code.isNotBlank(), modifier = Modifier.fillMaxWidth().height(50.dp)) { Text("فعال‌سازی روی این دستگاه") }
+        InfoCard("وضعیت", status)
+        Text("هر کد به شناسه همین دستگاه متصل می‌شود. شناسه دستگاه فقط برای فعال‌سازی لایسنس به سرور ارسال می‌شود.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun InfoCard(title: String, body: String) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(18.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(title, fontWeight = FontWeight.Bold)
+            Text(body)
+        }
+    }
+}
+
+private fun scanInstalledApps(pm: PackageManager, ownPackage: String): List<ScanFinding> {
+    val dangerous = setOf(
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.SEND_SMS",
+        "android.permission.READ_CALL_LOG",
+        "android.permission.WRITE_CALL_LOG",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.BIND_ACCESSIBILITY_SERVICE"
+    )
+    val packages = try {
+        @Suppress("DEPRECATION")
+        pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+    } catch (_: Exception) { emptyList() }
+
+    return packages.asSequence()
+        .filter { it.packageName != ownPackage }
+        .mapNotNull { info ->
+            val requested = info.requestedPermissions?.toSet().orEmpty()
+            val hits = requested.intersect(dangerous)
+            if (hits.size < 3) return@mapNotNull null
+            val label = try { pm.getApplicationLabel(info.applicationInfo!!).toString() } catch (_: Exception) { info.packageName }
+            ScanFinding(label, info.packageName, if (hits.size >= 5) "نیازمند بررسی بیشتر" else "احتیاط", "مجوزهای حساس مشاهده‌شده: ${hits.joinToString()}")
+        }
+        .sortedByDescending { it.risk }
+        .take(100)
+        .toList()
+}
+
+private fun assessUrl(raw: String): String {
+    val candidate = raw.trim().let { if (it.startsWith("http://") || it.startsWith("https://")) it else "https://$it" }
+    return try {
+        val uri = URI(candidate)
+        val host = uri.host?.lowercase(Locale.ROOT) ?: return "آدرس معتبر نیست؛ دامنه قابل تشخیص نیست."
+        val flags = mutableListOf<String>()
+        if (uri.scheme != "https") flags += "اتصال رمزگذاری‌شده HTTPS ندارد"
+        if (host.matches(Regex("""\d{1,3}(\.\d{1,3}){3}"""))) flags += "به‌جای نام دامنه از IP استفاده شده"
+        if (host.startsWith("xn--") || host.contains(".xn--")) flags += "دامنه دارای نویسه‌های بین‌المللی/پونی‌کد است"
+        if (uri.userInfo != null) flags += "آدرس شامل اطلاعات ورود قبل از دامنه است"
+        if (host.count { it == '-' } >= 3) flags += "دامنه دارای خط تیره‌های متعدد است"
+        if (listOf("login", "verify", "wallet", "password", "secure", "account").any { it in uri.path.lowercase() }) flags += "مسیر لینک شامل واژه‌های رایج در صفحات ورود حساس است"
+        if (flags.isEmpty()) "نشانه آشکار مشکوکی در بررسی محلی پیدا نشد؛ این به معنی امن بودن سایت نیست."
+        else "احتیاط: ${flags.joinToString("؛ ")}. تا اطمینان از فرستنده، اطلاعات شخصی وارد نکنید."
+    } catch (_: Exception) { "فرمت لینک قابل بررسی نیست." }
+}
+
+private fun activateLicense(code: String, deviceId: String): String {
+    if (code.length < 10) return "کد لایسنس کوتاه یا نامعتبر است."
+    return try {
+        val connection = (URL("$API_BASE/licenses/activate").openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 10000
+            readTimeout = 10000
+            doOutput = true
+            setRequestProperty("Content-Type", "application/json")
+        }
+        val payload = JSONObject().put("licenseCode", code).put("deviceId", deviceId).toString()
+        connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+        val stream = if (connection.responseCode in 200..299) connection.inputStream else connection.errorStream
+        val response = stream.bufferedReader().use { it.readText() }
+        val json = JSONObject(response)
+        if (connection.responseCode in 200..299 && json.optBoolean("ok")) {
+            "اشتراک با موفقیت روی این دستگاه فعال شد. پایان اعتبار: ${json.optString("expiresAt")}"
+        } else {
+            json.optString("error", "فعال‌سازی انجام نشد.")
+        }
+    } catch (_: Exception) { "ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کنید." }
+}
