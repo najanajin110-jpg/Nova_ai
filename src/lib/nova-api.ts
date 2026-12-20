@@ -1,6 +1,6 @@
 import type { Language } from '@/lib/nova-demo';
 
-const apiUrl = (import.meta.env.VITE_NOVA_API_URL as string | undefined)?.replace(/\\/+$/, '');
+const apiUrl = (import.meta.env.VITE_NOVA_API_URL as string | undefined)?.replace(/\/+$/, '');
 
 export async function requestNova(
   task: 'chat' | 'translate',
