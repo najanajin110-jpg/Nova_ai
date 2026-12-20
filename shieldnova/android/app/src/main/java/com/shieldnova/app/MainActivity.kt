@@ -5,6 +5,8 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,6 +29,9 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URI
 import java.util.Locale
+import java.security.MessageDigest
+import java.io.File
+import android.net.Uri
 
 private const val API_BASE = "https://shieldnova-api.shieldguard-app.workers.dev"
 
@@ -52,6 +57,18 @@ private fun ShieldNovaApp() {
     var scanMessage by remember { mutableStateOf("هنوز اسکن انجام نشده است.") }
     var urlInput by remember { mutableStateOf("") }
     var urlResult by remember { mutableStateOf<String?>(null) }
+    var apkResult by remember { mutableStateOf("هنوز فایلی انتخاب نشده است.") }
+    var isCheckingApk by remember { mutableStateOf(false) }
+    val apkPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) {
+            scope.launch {
+                isCheckingApk = true
+                apkResult = "در حال بررسی فایل انتخاب‌شده…"
+                apkResult = withContext(Dispatchers.IO) { inspectApk(context, uri) }
+                isCheckingApk = false
+            }
+        }
+    }
 
     MaterialTheme(
         colorScheme = darkColorScheme(
@@ -79,7 +96,7 @@ private fun ShieldNovaApp() {
         ) { padding ->
             when (selectedTab) {
                 0 -> HomeScreen(Modifier.padding(padding), licenseStatus, scanMessage) { selectedTab = 1 }
-                1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, onScan = {
+                1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, apkResult, isCheckingApk, onPickApk = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) }, onScan = {
                     scope.launch {
                         isScanning = true
                         scanDone = false
@@ -118,15 +135,25 @@ private fun HomeScreen(modifier: Modifier, licenseStatus: String, scanMessage: S
         }
         InfoCard("وضعیت اشتراک", licenseStatus)
         InfoCard("آخرین بررسی", scanMessage)
-        Text("این نسخه از تحلیل محلی مجوزها و نشانه‌های مشکوک استفاده می‌کند؛ هنوز موتور امضای بدافزار یا محافظت بلادرنگ ندارد.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
+        Text("تحلیل مجوزها و هش، نشانه‌های اولیه‌اند و تشخیص قطعی بدافزار نیستند. فایل انتخابی نصب یا اجرا نمی‌شود.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
     }
 }
 
 @Composable
-private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, findings: List<ScanFinding>, message: String, onScan: () -> Unit) {
+private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, findings: List<ScanFinding>, message: String, apkResult: String, checkingApk: Boolean, onPickApk: () -> Unit, onScan: () -> Unit) {
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("اسکن برنامه‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("مجوزهای حساس برنامه‌های نصب‌شده به‌صورت محلی بررسی می‌شوند.")
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("بررسی فایل APK", fontWeight = FontWeight.Bold)
+                Text("یک فایل APK انتخاب کن تا امضای هش، نام بسته و مجوزهای درخواستی آن بررسی شود. فایل نصب یا اجرا نمی‌شود.")
+                OutlinedButton(onClick = onPickApk, enabled = !checkingApk, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (checkingApk) "در حال بررسی…" else "انتخاب فایل APK از گوشی")
+                }
+                Text(apkResult, style = MaterialTheme.typography.bodySmall)
+            }
+        }
         Button(onClick = onScan, enabled = !scanning, modifier = Modifier.fillMaxWidth().height(50.dp)) {
             Text(if (scanning) "در حال اسکن…" else "اسکن دوباره")
         }
@@ -212,6 +239,45 @@ private fun scanInstalledApps(pm: PackageManager, ownPackage: String): List<Scan
         .sortedByDescending { it.risk }
         .take(100)
         .toList()
+}
+
+
+private fun inspectApk(context: android.content.Context, uri: Uri): String {
+    val temp = File(context.cacheDir, "shieldnova-review.apk")
+    return try {
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            temp.outputStream().use { output -> input.copyTo(output) }
+        } ?: return "خواندن فایل انتخاب‌شده ممکن نشد."
+        val digest = MessageDigest.getInstance("SHA-256")
+        val hash = temp.inputStream().use { stream ->
+            val buffer = ByteArray(8192)
+            while (true) {
+                val count = stream.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
+            }
+            digest.digest().joinToString("") { "%02x".format(it) }
+        }
+        @Suppress("DEPRECATION")
+        val info = context.packageManager.getPackageArchiveInfo(temp.absolutePath, PackageManager.GET_PERMISSIONS)
+            ?: return "فایل انتخاب‌شده ساختار APK قابل‌شناسایی ندارد."
+        val appInfo = info.applicationInfo
+        appInfo?.sourceDir = temp.absolutePath
+        appInfo?.publicSourceDir = temp.absolutePath
+        val label = try { appInfo?.let { context.packageManager.getApplicationLabel(it).toString() } ?: "نامشخص" } catch (_: Exception) { "نامشخص" }
+        val permissions = info.requestedPermissions?.toSet().orEmpty()
+        val sensitive = permissions.intersect(setOf(
+            "android.permission.READ_SMS", "android.permission.RECEIVE_SMS", "android.permission.SEND_SMS",
+            "android.permission.READ_CONTACTS", "android.permission.RECORD_AUDIO", "android.permission.CAMERA",
+            "android.permission.REQUEST_INSTALL_PACKAGES", "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.READ_CALL_LOG", "android.permission.ACCESS_FINE_LOCATION"
+        ))
+        "نام برنامه: $label\nشناسه بسته: ${info.packageName}\nمجوزهای درخواستی: ${permissions.size}\nمجوزهای حساس برای بازبینی: ${sensitive.size}\n${sensitive.joinToString("\n")}\nSHA-256: $hash\n\nاین گزارش صرفاً تحلیل ساختار و مجوزهاست؛ فایل با امضای بدافزار تطبیق داده نشده و نتیجه امن/آلوده قطعی نیست."
+    } catch (_: Exception) {
+        "بررسی فایل انجام نشد. مطمئن شو فایل APK معتبر و قابل‌خواندن است."
+    } finally {
+        temp.delete()
+    }
 }
 
 private fun assessUrl(raw: String): String {
