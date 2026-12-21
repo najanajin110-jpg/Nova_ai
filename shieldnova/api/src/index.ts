@@ -58,6 +58,7 @@ async function allowApkScan(request: Request, env: Env): Promise<boolean> {
   const row = await env.DB.prepare(
     "SELECT requests FROM scan_rate_limits WHERE ip_hash = ?"
   ).bind(ipHash).first<{ requests: number }>();
+  await env.DB.prepare("DELETE FROM scan_rate_limits WHERE window_start < ?").bind(windowStart - 86400).run();
   return !!row && row.requests <= 5;
 }
 
