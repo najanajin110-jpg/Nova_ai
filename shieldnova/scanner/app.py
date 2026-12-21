@@ -8,6 +8,7 @@ from threading import BoundedSemaphore
 import clamd
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 MAX_FILE_BYTES = 30 * 1024 * 1024
 UPLOAD_DIR = Path("/tmp/clamav-upload")
@@ -76,8 +77,9 @@ async def scan_apk(
         if total == 0:
             raise HTTPException(status_code=400, detail="Empty APK")
         try:
-            result = scanner_client().scan(str(temp_path))
-            version = scanner_client().version()
+            client = scanner_client()
+            result = await run_in_threadpool(client.scan, str(temp_path))
+            version = await run_in_threadpool(client.version)
         except Exception:
             raise HTTPException(status_code=503, detail="ClamAV engine unavailable")
 
