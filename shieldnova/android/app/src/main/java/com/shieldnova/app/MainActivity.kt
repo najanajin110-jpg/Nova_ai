@@ -108,6 +108,9 @@ private fun ShieldNovaApp() {
                 0 -> HomeScreen(
                     Modifier.padding(padding), licenseStatus, scanMessage,
                     onScan = { selectedTab = 1 },
+                    onLink = { selectedTab = 2 },
+                    onLicense = { selectedTab = 3 },
+                    onBuy = { selectedTab = 4 },
                     onPerformanceHelp = {
                         performanceStatus = cleanAppCacheAndRefresh(context)
                     },
@@ -193,7 +196,8 @@ private fun LicenseScreen(modifier: Modifier, code: String, onCode: (String) -> 
 @Composable
 private fun HomeScreen(
     modifier: Modifier, licenseStatus: String, scanMessage: String,
-    onScan: () -> Unit, onPerformanceHelp: () -> Unit, performance: String
+    onScan: () -> Unit, onLink: () -> Unit, onLicense: () -> Unit, onBuy: () -> Unit,
+    onPerformanceHelp: () -> Unit, performance: String
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val neon = androidx.compose.ui.graphics.Color(0xFF45F5E2)
@@ -205,9 +209,9 @@ private fun HomeScreen(
             // Radial menu actions
             if (menuOpen) {
                 NeonMenuItem("اسکن امنیتی", "◉", neon, Modifier.align(Alignment.TopCenter).offset(y = 8.dp), onScan)
-                NeonMenuItem("بررسی لینک", "↗", violet, Modifier.align(Alignment.CenterStart).offset(x = 2.dp, y = 8.dp)) { menuOpen = false; /* link tab is available below */ }
-                NeonMenuItem("اشتراک", "◇", neon, Modifier.align(Alignment.CenterEnd).offset(x = (-2).dp, y = 8.dp)) { menuOpen = false }
-                NeonMenuItem("خرید", "＋", violet, Modifier.align(Alignment.BottomCenter).offset(y = (-8).dp)) { menuOpen = false }
+                NeonMenuItem("بررسی لینک", "↗", violet, Modifier.align(Alignment.CenterStart).offset(x = 2.dp, y = 8.dp)) { menuOpen = false; onLink() }
+                NeonMenuItem("اشتراک", "◇", neon, Modifier.align(Alignment.CenterEnd).offset(x = (-2).dp, y = 8.dp)) { menuOpen = false; onLicense() }
+                NeonMenuItem("خرید", "＋", violet, Modifier.align(Alignment.BottomCenter).offset(y = (-8).dp)) { menuOpen = false; onBuy() }
             }
             Surface(
                 onClick = { menuOpen = !menuOpen },
