@@ -51,3 +51,11 @@ These checks are triage aids, not malware verdicts. A SHA-256 value is useful fo
 - Link Hunter is available inside TurboJet and uses local URL-pattern heuristics; it does not query a live reputation feed.
 - TurboJet keeps local message-pattern analysis, app-permission review, scan history, and opt-in package install/remove event observation while the screen is active.
 - This release does not yet include a signature-based malware engine, cloud threat-intelligence service, or persistent background protection.
+
+
+## Scheduled review (completion branch)
+
+- WorkManager schedules a best-effort installed-app permission review every 24 hours while Android permits background work.
+- Results are stored in the existing local scan-history store. Android may defer periodic work due to battery and system scheduling policies.
+- This scheduled task reviews package permission metadata only. It does not inspect app-private files, network packets, process behavior, or ransomware activity, and it is not a malware verdict.
+- APK selection remains user-initiated through the Android document picker; the archive is inspected statically and never executed.
