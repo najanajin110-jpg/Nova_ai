@@ -1,5 +1,10 @@
 package com.shieldnova.app
 
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -151,6 +156,7 @@ private fun ShieldNovaApp() {
                         val result = withContext(Dispatchers.IO) { scanInstalledApps(context.packageManager, context.packageName) }
                         findings = result
                         scanHistory = recordScanHistory(context, result.size)
+                        notifySecurityReview(context, result.size)
                         isScanning = false
                         scanDone = true
                         scanMessage = "بررسی اولیه تمام شد؛ نتیجه‌ها بر اساس نشانه‌های مجوزها هستند و تشخیص قطعی بدافزار نیستند."
@@ -206,6 +212,7 @@ private fun ShieldNovaApp() {
 private fun TurboJetScreen(modifier: Modifier) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     var mode by remember { mutableStateOf("quick") }
     var scanning by remember { mutableStateOf(false) }
     var scanResult by remember { mutableStateOf<List<ScanFinding>>(emptyList()) }
@@ -322,6 +329,10 @@ private fun TurboJetScreen(modifier: Modifier) {
             Text(if (monitoring) "فعال" else "خاموش")
         }
         InfoCard("وضعیت پایش", monitorStatus)
+        OutlinedButton(onClick = {
+            if (Build.VERSION.SDK_INT >= 33) notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else monitorStatus = "اعلان‌های این نسخه به مجوز زمان اجرا نیاز ندارند."
+        }, modifier = Modifier.fillMaxWidth()) { Text("فعال‌سازی اعلان هشدارهای امنیتی") }
         if (history.isNotEmpty()) {
             Text("Threat History · آخرین اسکن‌ها", fontWeight = FontWeight.Bold)
             history.take(5).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
@@ -917,6 +928,27 @@ private fun activateLicense(code: String, deviceId: String): String {
 }
 
 
+private fun notifySecurityReview(context: Context, findingCount: Int) {
+    if (findingCount <= 0) return
+    try {
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel("shieldnova_security_alerts", "هشدارهای امنیتی ShieldNova", NotificationManager.IMPORTANCE_DEFAULT)
+                .apply { description = "هشدار برای موارد نیازمند بازبینی امنیتی" }
+            manager.createNotificationChannel(channel)
+        }
+        val notification = NotificationCompat.Builder(context, "shieldnova_security_alerts")
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("ShieldNova · بازبینی امنیتی")
+            .setContentText(findingCount.toString() + " مورد نیازمند بررسی بیشتر پیدا شد.")
+            .setStyle(NotificationCompat.BigTextStyle().bigText("در بررسی مجوزهای برنامه‌ها " + findingCount + " مورد نیازمند بازبینی پیدا شد. این موارد تشخیص قطعی بدافزار نیستند؛ گزارش را در برنامه بررسی کن."))
+            .setAutoCancel(true)
+            .build()
+        NotificationManagerCompat.from(context).notify(2401, notification)
+    } catch (_: SecurityException) {
+        // Notifications are optional; scan history is still saved locally.
+    } catch (_: Exception) { }
+}
 class PeriodicSecurityReviewWorker(appContext: Context, params: WorkerParameters) : Worker(appContext, params) {
     override fun doWork(): Result = try {
         val findings = scanInstalledApps(applicationContext.packageManager, applicationContext.packageName, "quick")
@@ -927,6 +959,7 @@ class PeriodicSecurityReviewWorker(appContext: Context, params: WorkerParameters
         val next = org.json.JSONArray().put(line)
         for (index in 0 until minOf(old.length(), 19)) next.put(old.optString(index))
         prefs.edit().putString("scan_history", next.toString()).apply()
+        notifySecurityReview(applicationContext, findings.size)
         Result.success()
     } catch (_: Exception) { Result.retry() }
 }
