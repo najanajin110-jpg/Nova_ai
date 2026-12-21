@@ -146,6 +146,9 @@ private fun ShieldNovaApp() {
                     onStorage = { context.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)) },
                     onWifi = { context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS)) },
                     onSecurity = { context.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS)) },
+                    onPrivacy = { context.startActivity(Intent(Settings.ACTION_PRIVACY_SETTINGS)) },
+                    onNotifications = { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) },
+                    onApps = { context.startActivity(Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)) },
                     onAllSettings = { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
                 )
                 else -> OrderScreen(
@@ -170,7 +173,8 @@ private fun ShieldNovaApp() {
 @Composable
 private fun ToolsScreen(
     modifier: Modifier, onAppInfo: () -> Unit, onStorage: () -> Unit,
-    onWifi: () -> Unit, onSecurity: () -> Unit, onAllSettings: () -> Unit
+    onWifi: () -> Unit, onSecurity: () -> Unit, onPrivacy: () -> Unit,
+    onNotifications: () -> Unit, onApps: () -> Unit, onAllSettings: () -> Unit
 ) {
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("ابزارهای هوشمند دستگاه", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -179,6 +183,9 @@ private fun ToolsScreen(
         ToolCard("مدیریت فضای ذخیره‌سازی", "مشاهده و مدیریت فضای دستگاه در تنظیمات اندروید", "▤", onStorage)
         ToolCard("تنظیمات Wi‑Fi", "بررسی اتصال و انتخاب شبکه بی‌سیم", "⌁", onWifi)
         ToolCard("تنظیمات امنیتی", "دسترسی به گزینه‌های امنیتی ارائه‌شده توسط سازنده گوشی", "⛨", onSecurity)
+        ToolCard("حریم خصوصی", "باز کردن داشبورد حریم خصوصی اندروید، در صورت پشتیبانی دستگاه", "◉", onPrivacy)
+        ToolCard("مدیریت اعلان‌ها", "تنظیم اعلان‌های ShieldNova", "♧", onNotifications)
+        ToolCard("مدیریت برنامه‌ها", "مشاهده فهرست برنامه‌ها در تنظیمات اندروید", "▦", onApps)
         ToolCard("تنظیمات کامل دستگاه", "باز کردن تنظیمات اصلی اندروید", "⚙", onAllSettings)
         InfoCard("مرز قابلیت‌ها", "این ابزارها میان‌بر تنظیمات هستند؛ ShieldNova بدون مجوز و پشتیبانی ویژه اندروید، برنامه‌های دیگر را حذف یا متوقف نمی‌کند و اسکن آن جایگزین آنتی‌ویروس دارای موتور تشخیص معتبر نیست.")
     }
