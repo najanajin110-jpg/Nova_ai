@@ -38,6 +38,12 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URI
+import java.net.IDN
+import java.util.Random
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.OkHttpClient
 import java.util.Locale
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -151,7 +157,12 @@ private fun ShieldNovaApp() {
                     }
                 })
                 2 -> LinkScreen(Modifier.padding(padding), urlInput, { urlInput = it }, urlResult, {
-                    urlResult = assessUrl(urlInput)
+                    val localReport = assessUrl(urlInput)
+                    urlResult = "$localReport\\n\\nبررسی آنلاین اعتبار دامنه با Quad9 در حال انجام است…"
+                    scope.launch {
+                        val onlineReport = withContext(Dispatchers.IO) { checkDomainWithQuad9(urlInput) }
+                        urlResult = "$localReport\\n\\n$onlineReport"
+                    }
                 })
                 3 -> LicenseScreen(Modifier.padding(padding), licenseCode, { licenseCode = it }, licenseStatus, {
                     scope.launch {
@@ -246,6 +257,11 @@ private fun TurboJetScreen(modifier: Modifier) {
         InfoCard("Nova Security Score · $score/100", if (scanResult.isEmpty()) "امتیاز پایه تا پایان اسکن؛ برای ارزیابی دقیق‌تر اسکن را اجرا کن." else "برآورد آزمایشی بر اساس ${scanResult.size} مورد نیازمند بازبینی مجوزها. این امتیاز گواه امن بودن دستگاه نیست.")
         InfoCard("NetShield · وضعیت اتصال", networkStatus)
         OutlinedButton(onClick = { networkStatus = readNetworkSecuritySnapshot(context) }, modifier = Modifier.fillMaxWidth()) { Text("به‌روزرسانی وضعیت شبکه") }
+        OutlinedButton(onClick = {
+            try { context.startActivity(Intent("android.settings.PRIVATE_DNS_SETTINGS")) }
+            catch (_: Exception) { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
+        }, modifier = Modifier.fillMaxWidth()) { Text("تنظیم محافظت DNS برای کل دستگاه") }
+        InfoCard("محافظت زنده DNS", "برای مسدودسازی دامنه‌های مخرب در سطح دستگاه، در تنظیمات Private DNS حالت نام میزبان ارائه‌دهنده را انتخاب و dns.quad9.net را وارد کن. این تنظیم متعلق به اندروید و اختیاری است؛ ShieldNova آن را بدون اجازه تغییر نمی‌دهد.")
         Text("حالت اسکن", fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = mode == "quick", onClick = { mode = "quick" }, label = { Text("فوری") })
@@ -283,7 +299,14 @@ private fun TurboJetScreen(modifier: Modifier) {
         Divider()
         Text("Link Hunter · تحلیل نشانه‌های لینک", fontWeight = FontWeight.Bold)
         OutlinedTextField(urlInput, { urlInput = it }, modifier = Modifier.fillMaxWidth(), label = { Text("دامنه یا لینک مشکوک") }, singleLine = true)
-        Button(onClick = { urlResult = assessUrl(urlInput) }, enabled = urlInput.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("تحلیل لینک") }
+        Button(onClick = {
+            val localReport = assessUrl(urlInput)
+            urlResult = "$localReport\\n\\nبررسی آنلاین Quad9 در حال انجام است…"
+            scope.launch {
+                val onlineReport = withContext(Dispatchers.IO) { checkDomainWithQuad9(urlInput) }
+                urlResult = "$localReport\\n\\n$onlineReport"
+            }
+        }, enabled = urlInput.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("تحلیل محلی + اعتبارسنجی آنلاین دامنه") }
         urlResult?.let { InfoCard("گزارش لینک", it) }
         Divider()
         Text("آنتی‌اسپم و ضد فیشینگ پیام", fontWeight = FontWeight.Bold)
@@ -304,7 +327,7 @@ private fun TurboJetScreen(modifier: Modifier) {
             history.take(5).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
         }
         Text("محدودیت فنی: پایش این نسخه فقط رویداد نصب و حذف برنامه‌ها را هنگام فعال بودن صفحه دریافت می‌کند؛ اندروید اجازه نظارت نامحدود و مخفی بر همه فعالیت‌ها یا پیامک‌ها را به برنامه عادی نمی‌دهد.", style = MaterialTheme.typography.bodySmall)
-        Text("موتور فعلی از تحلیل محلی مجوزها و الگوهای متنی استفاده می‌کند. برای تشخیص واقعی بدافزار و اعتبارسنجی زنده لینک‌ها باید موتور امضای معتبر و سرویس اطلاعات تهدیدات امن اضافه و جداگانه آزمایش شود.", style = MaterialTheme.typography.bodySmall)
+        Text("تحلیل APK و برنامه‌ها در این نسخه ایستا و ابتکاری است و جایگزین موتور امضای بدافزار نیست. بررسی آنلاین دامنه از DNS امن Quad9 استفاده می‌کند؛ این بررسی فقط مسدود بودن دامنه در فهرست تهدیدات Quad9 را می‌سنجد و همه حملات یا صفحات فیشینگ را پوشش نمی‌دهد.", style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -766,6 +789,63 @@ private fun inspectApkArchive(file: File): String {
     else summary += findings.distinct().take(20).map { "نیازمند بازبینی: $it" }
     summary += "این بررسی ایستا و محدود است؛ فایل اجرا نمی‌شود و هیچ امضای بدافزاری در آن تطبیق داده نمی‌شود."
     return summary.joinToString("\n")
+}
+
+private fun checkDomainWithQuad9(raw: String): String {
+    val candidate = raw.trim().let { if (it.startsWith("http://") || it.startsWith("https://")) it else "https://" + it }
+    val host = try { URI(candidate).host?.trimEnd('.')?.let { IDN.toASCII(it).lowercase(Locale.ROOT) } } catch (_: Exception) { null }
+        ?: return "دامنه برای بررسی آنلاین معتبر نیست."
+    if (host.isBlank() || host.length > 253 || host.split('.').any { it.isBlank() || it.length > 63 }) {
+        return "نام دامنه برای بررسی آنلاین معتبر نیست."
+    }
+    return try {
+        val id = Random().nextInt(65536)
+        val packet = java.io.ByteArrayOutputStream()
+        java.io.DataOutputStream(packet).use { out ->
+            out.writeShort(id)
+            out.writeShort(0x0100)
+            out.writeShort(1)
+            out.writeShort(0)
+            out.writeShort(0)
+            out.writeShort(0)
+            host.split('.').forEach { label ->
+                val bytes = label.toByteArray(Charsets.US_ASCII)
+                out.writeByte(bytes.size)
+                out.write(bytes)
+            }
+            out.writeByte(0)
+            out.writeShort(1)
+            out.writeShort(1)
+        }
+        val client = OkHttpClient.Builder()
+            .connectTimeout(8, TimeUnit.SECONDS)
+            .readTimeout(8, TimeUnit.SECONDS)
+            .callTimeout(12, TimeUnit.SECONDS)
+            .build()
+        val request = Request.Builder()
+            .url("https://dns.quad9.net/dns-query")
+            .header("Accept", "application/dns-message")
+            .post(packet.toByteArray().toRequestBody("application/dns-message".toMediaType()))
+            .build()
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) return "سرویس DNS امن پاسخ قابل‌استفاده نداد (HTTP " + response.code + "). نتیجه نامشخص است."
+            val body = response.body?.bytes() ?: return "پاسخ DNS خالی بود؛ نتیجه نامشخص است."
+            if (body.size < 12) return "پاسخ DNS ناقص بود؛ نتیجه نامشخص است."
+            val responseId = ((body[0].toInt() and 0xff) shl 8) or (body[1].toInt() and 0xff)
+            if (responseId != id) return "شناسه پاسخ DNS مطابقت ندارد؛ نتیجه نامشخص است."
+            val flags = ((body[2].toInt() and 0xff) shl 8) or (body[3].toInt() and 0xff)
+            val rcode = flags and 0x0f
+            val authorityCount = ((body[8].toInt() and 0xff) shl 8) or (body[9].toInt() and 0xff)
+            when {
+                rcode == 3 && authorityCount == 0 -> "هشدار جدی: Quad9 این دامنه را در فهرست تهدیدات خود مسدود کرده است. از باز کردن آن خودداری کن."
+                rcode == 3 -> "دامنه در DNS پیدا نشد؛ پاسخ Quad9 آن را به‌عنوان دامنه مسدودشده گزارش نکرد. این نتیجه تأیید امنیت نیست."
+                rcode == 0 -> "Quad9 دامنه را از طریق DNS حل کرد و در این پاسخ علامت مسدودسازی دیده نشد. این نتیجه تضمین امن بودن سایت نیست."
+                else -> "پاسخ DNS قابل تفسیر نبود (کد " + rcode + "). نتیجه نامشخص است."
+            }
+        }
+    } catch (_: Exception) {
+        "بررسی آنلاین Quad9 انجام نشد؛ اتصال یا پشتیبانی شبکه را بررسی کن. نتیجه نامشخص است."
+    }
 }
 
 private fun assessUrl(raw: String): String {
