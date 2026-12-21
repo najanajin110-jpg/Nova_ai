@@ -101,6 +101,7 @@ private fun ShieldNovaApp() {
                     NavigationBarItem(selected = selectedTab == 2, onClick = { selectedTab = 2 }, icon = { Text("↗") }, label = { Text("لینک") })
                     NavigationBarItem(selected = selectedTab == 3, onClick = { selectedTab = 3 }, icon = { Text("♙") }, label = { Text("اشتراک") })
                     NavigationBarItem(selected = selectedTab == 4, onClick = { selectedTab = 4 }, icon = { Text("＋") }, label = { Text("خرید") })
+                    NavigationBarItem(selected = selectedTab == 5, onClick = { selectedTab = 5 }, icon = { Text("⌘") }, label = { Text("ابزارها") })
                 }
             }
         ) { padding ->
@@ -111,6 +112,7 @@ private fun ShieldNovaApp() {
                     onLink = { selectedTab = 2 },
                     onLicense = { selectedTab = 3 },
                     onBuy = { selectedTab = 4 },
+                    onTools = { selectedTab = 5 },
                     onPerformanceHelp = {
                         performanceStatus = cleanAppCacheAndRefresh(context)
                     },
@@ -138,6 +140,14 @@ private fun ShieldNovaApp() {
                         licenseStatus = withContext(Dispatchers.IO) { activateLicense(licenseCode.trim(), deviceId) }
                     }
                 })
+                5 -> ToolsScreen(
+                    Modifier.padding(padding),
+                    onAppInfo = { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))) },
+                    onStorage = { context.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)) },
+                    onWifi = { context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS)) },
+                    onSecurity = { context.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS)) },
+                    onAllSettings = { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
+                )
                 else -> OrderScreen(
                     Modifier.padding(padding), customerName, { customerName = it },
                     customerContact, { customerContact = it }, paymentReference, { paymentReference = it },
@@ -152,6 +162,42 @@ private fun ShieldNovaApp() {
                     }
                 )
             }
+        }
+    }
+}
+
+ 
+@Composable
+private fun ToolsScreen(
+    modifier: Modifier, onAppInfo: () -> Unit, onStorage: () -> Unit,
+    onWifi: () -> Unit, onSecurity: () -> Unit, onAllSettings: () -> Unit
+) {
+    Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("ابزارهای هوشمند دستگاه", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("میان‌برهای واقعی اندروید برای مدیریت تنظیمات؛ هر ابزار در صفحه رسمی سیستم باز می‌شود.")
+        ToolCard("اطلاعات و مجوزهای ShieldNova", "مدیریت مجوزها، اعلان‌ها و جزئیات همین برنامه", "◈", onAppInfo)
+        ToolCard("مدیریت فضای ذخیره‌سازی", "مشاهده و مدیریت فضای دستگاه در تنظیمات اندروید", "▤", onStorage)
+        ToolCard("تنظیمات Wi‑Fi", "بررسی اتصال و انتخاب شبکه بی‌سیم", "⌁", onWifi)
+        ToolCard("تنظیمات امنیتی", "دسترسی به گزینه‌های امنیتی ارائه‌شده توسط سازنده گوشی", "⛨", onSecurity)
+        ToolCard("تنظیمات کامل دستگاه", "باز کردن تنظیمات اصلی اندروید", "⚙", onAllSettings)
+        InfoCard("مرز قابلیت‌ها", "این ابزارها میان‌بر تنظیمات هستند؛ ShieldNova بدون مجوز و پشتیبانی ویژه اندروید، برنامه‌های دیگر را حذف یا متوقف نمی‌کند و اسکن آن جایگزین آنتی‌ویروس دارای موتور تشخیص معتبر نیست.")
+    }
+}
+
+@Composable
+private fun ToolCard(title: String, description: String, symbol: String, onClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(symbol, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.headlineSmall)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(title, fontWeight = FontWeight.Bold)
+                Text(description, style = MaterialTheme.typography.bodySmall)
+            }
+            Text("›", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge)
         }
     }
 }
@@ -197,7 +243,7 @@ private fun LicenseScreen(modifier: Modifier, code: String, onCode: (String) -> 
 private fun HomeScreen(
     modifier: Modifier, licenseStatus: String, scanMessage: String,
     onScan: () -> Unit, onLink: () -> Unit, onLicense: () -> Unit, onBuy: () -> Unit,
-    onPerformanceHelp: () -> Unit, performance: String
+    onTools: () -> Unit, onPerformanceHelp: () -> Unit, performance: String
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val neon = androidx.compose.ui.graphics.Color(0xFF45F5E2)
@@ -212,6 +258,7 @@ private fun HomeScreen(
                 NeonMenuItem("بررسی لینک", "↗", violet, Modifier.align(Alignment.CenterStart).offset(x = 2.dp, y = 8.dp)) { menuOpen = false; onLink() }
                 NeonMenuItem("اشتراک", "◇", neon, Modifier.align(Alignment.CenterEnd).offset(x = (-2).dp, y = 8.dp)) { menuOpen = false; onLicense() }
                 NeonMenuItem("خرید", "＋", violet, Modifier.align(Alignment.BottomCenter).offset(y = (-8).dp)) { menuOpen = false; onBuy() }
+                NeonMenuItem("ابزارها", "⌘", neon, Modifier.align(Alignment.TopStart).offset(x = 4.dp, y = 70.dp)) { menuOpen = false; onTools() }
             }
             Surface(
                 onClick = { menuOpen = !menuOpen },
