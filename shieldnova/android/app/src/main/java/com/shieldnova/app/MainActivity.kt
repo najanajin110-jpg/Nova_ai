@@ -843,9 +843,10 @@ class PeriodicSecurityReviewWorker(appContext: Context, params: WorkerParameters
         val prefs = applicationContext.getSharedPreferences("shieldnova_security", Context.MODE_PRIVATE)
         val stamp = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
         val line = "${stamp} — بررسی زمان‌بندی‌شده: ${findings.size} مورد نیازمند بازبینی مجوز"
-        val old = prefs.getString("scan_history", "").orEmpty()
-        val next = (listOf(line) + old.split("\\n").filter { it.isNotBlank() }).take(30).joinToString("\\n")
-        prefs.edit().putString("scan_history", next).apply()
+        val old = try { org.json.JSONArray(prefs.getString("scan_history", "[]") ?: "[]") } catch (_: Exception) { org.json.JSONArray() }
+        val next = org.json.JSONArray().put(line)
+        for (index in 0 until minOf(old.length(), 19)) next.put(old.optString(index))
+        prefs.edit().putString("scan_history", next.toString()).apply()
         Result.success()
     } catch (_: Exception) { Result.retry() }
 }
