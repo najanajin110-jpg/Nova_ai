@@ -672,11 +672,23 @@ private fun scanInstalledApps(pm: PackageManager, ownPackage: String, mode: Stri
         .mapNotNull { info ->
             val requested = info.requestedPermissions?.toSet().orEmpty()
             val hits = requested.intersect(dangerous)
+            val combinations = mutableListOf<String>()
+            if (requested.any { it in setOf("android.permission.READ_SMS", "android.permission.RECEIVE_SMS", "android.permission.SEND_SMS") } &&
+                "android.permission.READ_CONTACTS" in requested) combinations += "ترکیب دسترسی پیامک و مخاطبین"
+            if ("android.permission.SYSTEM_ALERT_WINDOW" in requested &&
+                "android.permission.REQUEST_INSTALL_PACKAGES" in requested) combinations += "ترکیب نمایش پنجره روی برنامه‌ها و درخواست نصب بسته"
+            if ("android.permission.CAMERA" in requested && "android.permission.RECORD_AUDIO" in requested &&
+                "android.permission.ACCESS_FINE_LOCATION" in requested) combinations += "ترکیب دوربین، میکروفون و موقعیت مکانی"
             val threshold = when (mode) { "quick" -> 3; "deep" -> 1; else -> 2 }
-            if (hits.size < threshold) return@mapNotNull null
+            if (hits.size < threshold && combinations.isEmpty()) return@mapNotNull null
             val label = try { pm.getApplicationLabel(info.applicationInfo!!).toString() } catch (_: Exception) { info.packageName }
-            val risk = when { hits.size >= 5 -> "بازبینی اولویت‌دار"; hits.size >= 3 -> "بازبینی پیشنهادی"; else -> "نیازمند بررسی بیشتر" }
-            ScanFinding(label, info.packageName, risk, "مجوزهای حساس مشاهده‌شده: ${hits.joinToString()}", hits.size)
+            val score = hits.size + combinations.size * 2
+            val risk = when { score >= 7 -> "بازبینی اولویت‌دار"; score >= 4 -> "بازبینی پیشنهادی"; else -> "نیازمند بررسی بیشتر" }
+            val reasons = buildList {
+                if (hits.isNotEmpty()) add("مجوزهای حساس مشاهده‌شده: ${hits.joinToString()}")
+                addAll(combinations)
+            }.joinToString("؛ ")
+            ScanFinding(label, info.packageName, risk, reasons, hits.size)
         }
         .sortedByDescending { it.sensitivePermissionCount }
         .take(100)
