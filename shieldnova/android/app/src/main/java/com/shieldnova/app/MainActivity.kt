@@ -295,7 +295,7 @@ private fun HomeScreen(
                     Text("●", color = neon)
                     Text("مرکز ارزیابی امنیت دستگاه", fontWeight = FontWeight.Bold)
                     Spacer(Modifier.weight(1f))
-                    Text("0.2.7", style = MaterialTheme.typography.labelSmall, color = neon)
+                    Text("0.3.0", style = MaterialTheme.typography.labelSmall, color = neon)
                 }
                 Text("وضعیت دستگاه", fontWeight = FontWeight.Bold)
                 Text(performance, style = MaterialTheme.typography.bodySmall)
@@ -482,7 +482,19 @@ private fun inspectApk(context: android.content.Context, uri: Uri): String {
     val temp = File(context.cacheDir, "shieldnova-review.apk")
     return try {
         context.contentResolver.openInputStream(uri)?.use { input ->
-            temp.outputStream().use { output -> input.copyTo(output) }
+            temp.outputStream().use { output ->
+                val buffer = ByteArray(8192)
+                var total = 0L
+                while (true) {
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    total += count
+                    if (total > 200L * 1024L * 1024L) {
+                        throw IllegalArgumentException("حجم فایل بیشتر از سقف ۲۰۰ مگابایت است.")
+                    }
+                    output.write(buffer, 0, count)
+                }
+            }
         } ?: return "خواندن فایل انتخاب‌شده ممکن نشد."
         val digest = MessageDigest.getInstance("SHA-256")
         val hash = temp.inputStream().use { stream ->
@@ -526,9 +538,10 @@ private fun inspectApk(context: android.content.Context, uri: Uri): String {
         } else {
             "SHA-256 گواهی امضاکننده:\n" + signerFingerprints.joinToString("\n")
         }
-        "نام برنامه: $label\\nشناسه بسته: ${info.packageName}\\nمجوزهای درخواستی: ${permissions.size}\\nمجوزهای حساس برای بازبینی: ${sensitive.size}\\n${sensitive.joinToString("\n")}\\nSHA-256 فایل: $hash\\n$signatureSummary\\n\\nاثر انگشت گواهی فقط اطلاعات هویتی امضاست و به‌تنهایی معتبر یا امن بودن ناشر را تأیید نمی‌کند. این گزارش تشخیص قطعی بدافزار نیست."
-    } catch (_: Exception) {
-        "بررسی فایل انجام نشد. مطمئن شو فایل APK معتبر و قابل‌خواندن است."
+        "نام برنامه: $label\nشناسه بسته: ${info.packageName}\nمجوزهای درخواستی: ${permissions.size}\nمجوزهای حساس برای بازبینی: ${sensitive.size}\n${sensitive.joinToString("\n")}\nSHA-256 فایل: $hash\n$signatureSummary\n\nاثر انگشت گواهی فقط اطلاعات هویتی امضاست و به‌تنهایی معتبر یا امن بودن ناشر را تأیید نمی‌کند. این گزارش تشخیص قطعی بدافزار نیست."
+    } catch (error: Exception) {
+        if (error is IllegalArgumentException) error.message ?: "فایل قابل بررسی نیست."
+        else "بررسی فایل انجام نشد. مطمئن شو فایل APK معتبر و قابل‌خواندن است."
     } finally {
         temp.delete()
     }
