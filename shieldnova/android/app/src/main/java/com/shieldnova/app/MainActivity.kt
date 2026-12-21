@@ -6,6 +6,9 @@ import android.os.Bundle
 import android.os.Build
 import android.app.ActivityManager
 import android.content.Intent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.IntentFilter
 import android.os.StatFs
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -19,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -106,6 +110,7 @@ private fun ShieldNovaApp() {
                     NavigationBarItem(selected = selectedTab == 3, onClick = { selectedTab = 3 }, icon = { Text("♙") }, label = { Text("اشتراک") })
                     NavigationBarItem(selected = selectedTab == 4, onClick = { selectedTab = 4 }, icon = { Text("＋") }, label = { Text("خرید") })
                     NavigationBarItem(selected = selectedTab == 5, onClick = { selectedTab = 5 }, icon = { Text("⌘") }, label = { Text("ابزارها") })
+                    NavigationBarItem(selected = selectedTab == 6, onClick = { selectedTab = 6 }, icon = { Text("⚡") }, label = { Text("TurboJet") })
                 }
             }
         ) { padding ->
@@ -145,6 +150,7 @@ private fun ShieldNovaApp() {
                         licenseStatus = withContext(Dispatchers.IO) { activateLicense(licenseCode.trim(), deviceId) }
                     }
                 })
+                6 -> TurboJetScreen(Modifier.padding(padding))
                 5 -> ToolsScreen(
                     Modifier.padding(padding),
                     onAppInfo = { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))) },
@@ -175,6 +181,125 @@ private fun ShieldNovaApp() {
 }
 
  
+@Composable
+private fun TurboJetScreen(modifier: Modifier) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var mode by remember { mutableStateOf("quick") }
+    var scanning by remember { mutableStateOf(false) }
+    var scanResult by remember { mutableStateOf<List<ScanFinding>>(emptyList()) }
+    var scanStatus by remember { mutableStateOf("TurboJet آماده است؛ یک حالت اسکن انتخاب کن.") }
+    var message by remember { mutableStateOf("") }
+    var messageResult by remember { mutableStateOf<String?>(null) }
+    var monitoring by remember { mutableStateOf(false) }
+    var monitorStatus by remember { mutableStateOf("پایش خاموش است.") }
+
+    DisposableEffect(context, monitoring) {
+        if (!monitoring) {
+            onDispose { }
+        } else {
+            val receiver = object : BroadcastReceiver() {
+                override fun onReceive(ctx: Context?, intent: Intent?) {
+                    val packageName = intent?.data?.schemeSpecificPart ?: "بسته نامشخص"
+                    monitorStatus = when (intent?.action) {
+                        Intent.ACTION_PACKAGE_ADDED -> "رویداد نصب/به‌روزرسانی برنامه: $packageName"
+                        Intent.ACTION_PACKAGE_REMOVED -> "رویداد حذف برنامه: $packageName"
+                        else -> "رویداد تغییر برنامه دریافت شد: $packageName"
+                    } + " — این رویداد به‌تنهایی نشانه بدافزار نیست."
+                }
+            }
+            val filter = IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addDataScheme("package")
+            }
+            if (Build.VERSION.SDK_INT >= 33) context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            else {
+                @Suppress("DEPRECATION")
+                context.registerReceiver(receiver, filter)
+            }
+            monitorStatus = "پایش رویدادهای نصب و حذف برنامه‌ها فعال است؛ فقط تا وقتی این صفحه باز و برنامه فعال است."
+            onDispose {
+                try { context.unregisterReceiver(receiver) } catch (_: Exception) { }
+            }
+        }
+    }
+
+    Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("TurboJet Security Engine", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
+        Text("اسکن محلی چندسطحی، بررسی پیام‌های مشکوک و پایش رویدادهای برنامه‌ها.")
+        Text("حالت اسکن", fontWeight = FontWeight.Bold)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FilterChip(selected = mode == "quick", onClick = { mode = "quick" }, label = { Text("فوری") })
+            FilterChip(selected = mode == "deep", onClick = { mode = "deep" }, label = { Text("عمیق") })
+            FilterChip(selected = mode == "full", onClick = { mode = "full" }, label = { Text("کلی") })
+        }
+        Button(
+            onClick = {
+                scope.launch {
+                    scanning = true
+                    scanStatus = "TurboJet در حال بررسی مجوزهای برنامه‌های قابل‌مشاهده است…"
+                    val result = withContext(Dispatchers.IO) {
+                        scanInstalledApps(context.packageManager, context.packageName, mode)
+                    }
+                    scanResult = result
+                    scanStatus = "بررسی تمام شد: \${result.size} برنامه دارای ترکیب مجوز نیازمند بازبینی‌اند. این نتیجه تشخیص قطعی بدافزار نیست."
+                    scanning = false
+                }
+            },
+            enabled = !scanning,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(if (scanning) "در حال اسکن…" else "اجرای اسکن TurboJet") }
+        if (scanning) LinearProgressIndicator(Modifier.fillMaxWidth())
+        InfoCard("نتیجه اسکن", scanStatus)
+        scanResult.take(30).forEach { finding ->
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(finding.appName, fontWeight = FontWeight.Bold)
+                    Text(finding.packageName, style = MaterialTheme.typography.bodySmall)
+                    Text("\${finding.risk} · \${finding.sensitivePermissionCount} مجوز حساس", color = MaterialTheme.colorScheme.primary)
+                    Text(finding.reasons, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        Divider()
+        Text("آنتی‌اسپم و ضد فیشینگ پیام", fontWeight = FontWeight.Bold)
+        OutlinedTextField(message, { message = it }, modifier = Modifier.fillMaxWidth(), minLines = 3, label = { Text("متن پیام یا لینک مشکوک را اینجا وارد کن") })
+        Button(onClick = { messageResult = assessMessage(message) }, enabled = message.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
+            Text("تحلیل محلی پیام")
+        }
+        messageResult?.let { InfoCard("گزارش پیام", it) }
+        Divider()
+        Text("پایش لحظه‌ای رویدادهای برنامه", fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Switch(checked = monitoring, onCheckedChange = { monitoring = it })
+            Text(if (monitoring) "فعال" else "خاموش")
+        }
+        InfoCard("وضعیت پایش", monitorStatus)
+        Text("محدودیت فنی: پایش این نسخه فقط رویداد نصب و حذف برنامه‌ها را هنگام فعال بودن صفحه دریافت می‌کند؛ اندروید اجازه نظارت نامحدود و مخفی بر همه فعالیت‌ها یا پیامک‌ها را به برنامه عادی نمی‌دهد.", style = MaterialTheme.typography.bodySmall)
+        Text("موتور فعلی از تحلیل محلی مجوزها و الگوهای متنی استفاده می‌کند. برای تشخیص واقعی بدافزار و اعتبارسنجی زنده لینک‌ها باید موتور امضای معتبر و سرویس اطلاعات تهدیدات امن اضافه و جداگانه آزمایش شود.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+private fun assessMessage(raw: String): String {
+    val text = raw.lowercase(Locale.ROOT)
+    val flags = mutableListOf<String>()
+    val urgency = listOf("فوری", "همین الان", "مسدود", "تعلیق", "مهلت", "urgent", "suspended", "blocked", "act now")
+    val credential = listOf("رمز", "گذرواژه", "password", "رمز پویا", "کد تایید", "otp", "verification code")
+    val payment = listOf("جایزه", "برنده", "پرداخت", "واریز", "کارت بانکی", "wallet", "prize", "refund")
+    if (urgency.any { it in text }) flags += "عبارت‌های ایجادکننده فوریت یا ترس دیده شد"
+    if (credential.any { it in text }) flags += "درخواست یا اشاره به رمز و کد تأیید دیده شد"
+    if (payment.any { it in text }) flags += "عبارت‌های مالی یا وعده جایزه دیده شد"
+    val urlMatches = Regex("""(?i)\b(?:https?://|www\.)[^\s]+""").findAll(raw).map { it.value }.toList()
+    if (urlMatches.isNotEmpty()) flags += "پیام شامل \${urlMatches.size} نشانی وب است؛ دامنه‌ها را جداگانه بررسی کن"
+    if (Regex("""(?i)\b\d{4,8}\b""").containsMatchIn(raw) && credential.any { it in text }) flags += "ترکیب عدد کوتاه و عبارت کد تأیید مشاهده شد"
+    return if (flags.isEmpty()) {
+        "الگوی آشکار اسپم در متن پیدا نشد؛ این پیام تضمین‌شده امن نیست."
+    } else {
+        "هشدار احتیاطی:\n• " + flags.distinct().joinToString("\n• ") + "\nکد تأیید، رمز یا اطلاعات بانکی را برای فرستنده ارسال نکن و روی لینک ناشناس نزن. این تحلیل محلی است و اعتبار فرستنده را تأیید نمی‌کند."
+    }
+}
+
 @Composable
 private fun ToolsScreen(
     modifier: Modifier, onAppInfo: () -> Unit, onStorage: () -> Unit,
@@ -443,7 +568,7 @@ private fun readPerformanceSnapshot(context: android.content.Context): String {
     }
 }
 
-private fun scanInstalledApps(pm: PackageManager, ownPackage: String): List<ScanFinding> {
+private fun scanInstalledApps(pm: PackageManager, ownPackage: String, mode: String = "full"): List<ScanFinding> {
     val dangerous = setOf(
         "android.permission.READ_SMS",
         "android.permission.RECEIVE_SMS",
@@ -468,9 +593,11 @@ private fun scanInstalledApps(pm: PackageManager, ownPackage: String): List<Scan
         .mapNotNull { info ->
             val requested = info.requestedPermissions?.toSet().orEmpty()
             val hits = requested.intersect(dangerous)
-            if (hits.size < 3) return@mapNotNull null
+            val threshold = when (mode) { "quick" -> 3; "deep" -> 1; else -> 2 }
+            if (hits.size < threshold) return@mapNotNull null
             val label = try { pm.getApplicationLabel(info.applicationInfo!!).toString() } catch (_: Exception) { info.packageName }
-            ScanFinding(label, info.packageName, if (hits.size >= 5) "بازبینی اولویت‌دار" else "بازبینی پیشنهادی", "مجوزهای حساس مشاهده‌شده: ${hits.joinToString()}", hits.size)
+            val risk = when { hits.size >= 5 -> "بازبینی اولویت‌دار"; hits.size >= 3 -> "بازبینی پیشنهادی"; else -> "نیازمند بررسی بیشتر" }
+            ScanFinding(label, info.packageName, risk, "مجوزهای حساس مشاهده‌شده: ${hits.joinToString()}", hits.size)
         }
         .sortedByDescending { it.sensitivePermissionCount }
         .take(100)
