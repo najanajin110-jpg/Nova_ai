@@ -68,3 +68,13 @@ After creation, wait for the initial ClamAV signature download to finish and con
 Set the Worker variable `SCANNER_URL` to the app's HTTPS base URL and set the Worker secret `SCANNER_TOKEN` to the exact same secret configured on the scanner. Apply D1 migration `migrations/0002_scan_rate_limits.sql` if it has not already been applied. Only then should `POST /scan/apk` be expected to work.
 
 Never send the secret to anyone or commit it. The scanner must return unavailable until ClamAV signatures are loaded; a failed health check is not a clean verdict.
+
+## Current release status
+
+- The private image publishing workflow has completed successfully for commit `11562173b8315b3e2ca1a33bcce9b907731e9701`.
+- Image reference: `ghcr.io/najanajin110-jpg/shieldnova-clamav:latest` (linux/amd64).
+- The Scanner service checks workflow passed: Python unit tests, Worker TypeScript type-check and Docker build.
+- The production D1 database already contains `scan_rate_limits` and its `idx_scan_rate_limits_window` index; this was verified directly.
+- The remaining external step is creating the Docker App in the Altare Console and supplying its HTTPS URL and the same locally generated `SCANNER_TOKEN` to the Worker. No scanner host has been provisioned and no live APK scan has been performed yet.
+
+For the private GHCR image, use a GitHub token with only `read:packages` permission in Altare's private-registry login. Keep that token only in Altare's encrypted registry settings; never add it to this repository or the Android app. Do not change the package visibility to public as a shortcut.
