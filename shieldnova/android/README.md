@@ -22,6 +22,13 @@ Open this `android` folder in Android Studio (JDK 17, Android SDK 35), allow Gra
 The app deliberately avoids claiming that heuristic findings are confirmed malware.
 
 
+## Version 0.4.0 — TurboJet Security Center
+- Adds a TurboJet screen with quick, deep, and full permission-review modes.
+- Adds local suspicious-message and phishing-pattern triage; message content is analyzed on-device and is not uploaded.
+- Adds opt-in, foreground-screen-only monitoring of Android package install and removal broadcasts.
+- These features are heuristic triage only. They do not constitute malware signature detection, SMS interception, network-wide filtering, or continuous background protection.
+- Real-time threat reputation, a vetted malware scanning engine, and persistent monitoring require separately secured threat-intelligence services, platform-compliant permissions, and further testing.
+
 ## Version 0.3.0 additions
 - Dashboard version label matches the Android package version.
 - APK inspection stops reading files larger than 200 MB to limit accidental storage and processing load.
