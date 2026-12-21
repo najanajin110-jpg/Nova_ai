@@ -43,6 +43,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.security.MessageDigest
 import java.io.File
+import java.util.zip.ZipFile
 import android.net.Uri
 
 private const val API_BASE = "https://shieldnova-api.shieldguard-app.workers.dev"
@@ -701,13 +702,63 @@ private fun inspectApk(context: android.content.Context, uri: Uri): String {
         } else {
             "SHA-256 گواهی امضاکننده:\n" + signerFingerprints.joinToString("\n")
         }
-        "نام برنامه: $label\nشناسه بسته: ${info.packageName}\nمجوزهای درخواستی: ${permissions.size}\nمجوزهای حساس برای بازبینی: ${sensitive.size}\n${sensitive.joinToString("\n")}\nSHA-256 فایل: $hash\n$signatureSummary\n\nاثر انگشت گواهی فقط اطلاعات هویتی امضاست و به‌تنهایی معتبر یا امن بودن ناشر را تأیید نمی‌کند. این گزارش تشخیص قطعی بدافزار نیست."
+        val archiveReport = inspectApkArchive(temp)
+        "نام برنامه: $label\nشناسه بسته: ${info.packageName}\nمجوزهای درخواستی: ${permissions.size}\nمجوزهای حساس برای بازبینی: ${sensitive.size}\n${sensitive.joinToString("\n")}\nSHA-256 فایل: $hash\n$signatureSummary\n\nتحلیل ساختار APK:\n$archiveReport\n\nاثر انگشت گواهی فقط اطلاعات هویتی امضاست و به‌تنهایی معتبر یا امن بودن ناشر را تأیید نمی‌کند. تحلیل ساختاری نیز تشخیص قطعی بدافزار نیست."
     } catch (error: Exception) {
         if (error is IllegalArgumentException) error.message ?: "فایل قابل بررسی نیست."
         else "بررسی فایل انجام نشد. مطمئن شو فایل APK معتبر و قابل‌خواندن است."
     } finally {
         temp.delete()
     }
+}
+
+private fun inspectApkArchive(file: File): String {
+    val suspiciousMarkers = listOf("DexClassLoader", "PathClassLoader", "Runtime.getRuntime", "ProcessBuilder", "AccessibilityService", "REQUEST_INSTALL_PACKAGES", "SYSTEM_ALERT_WINDOW", "getDeviceId", "sendTextMessage", "Cipher.getInstance")
+    val findings = mutableListOf<String>()
+    var entriesSeen = 0
+    var dexFiles = 0
+    var nativeLibraries = 0
+    var totalExpanded = 0L
+    try {
+        ZipFile(file).use { zip ->
+            val entries = zip.entries()
+            while (entries.hasMoreElements()) {
+                val entry = entries.nextElement()
+                entriesSeen++
+                if (entriesSeen > 15000) return "ساختار آرشیو غیرعادی است: تعداد ورودی‌ها از سقف بررسی عبور کرد."
+                if (entry.name.startsWith("/") || entry.name.split('/').any { it == ".." }) findings += "مسیر غیرعادی در آرشیو: \${entry.name.take(100)}"
+                if (entry.name.matches(Regex("classes(\\d*)\\.dex"))) dexFiles++
+                if (entry.name.startsWith("lib/") && entry.name.endsWith(".so")) nativeLibraries++
+                if (entry.size > 0) {
+                    totalExpanded += entry.size
+                    if (totalExpanded > 500L * 1024L * 1024L) return "حجم بازشده آرشیو از سقف ایمن بررسی عبور کرد؛ نتیجه ناقص است."
+                }
+                if (!entry.isDirectory && entry.name.endsWith(".dex", true)) {
+                    val bytes = zip.getInputStream(entry).use { input ->
+                        val out = java.io.ByteArrayOutputStream()
+                        val buffer = ByteArray(8192)
+                        var readTotal = 0
+                        while (readTotal < 8 * 1024 * 1024) {
+                            val n = input.read(buffer, 0, minOf(buffer.size, 8 * 1024 * 1024 - readTotal))
+                            if (n < 0) break
+                            out.write(buffer, 0, n)
+                            readTotal += n
+                        }
+                        out.toByteArray()
+                    }
+                    val text = bytes.toString(Charsets.ISO_8859_1)
+                    suspiciousMarkers.forEach { marker -> if (text.contains(marker)) findings += "نشانه فنی قابل بازبینی در DEX: $marker" }
+                }
+            }
+        }
+    } catch (_: Exception) {
+        return "خواندن ساختار ZIP/APK ناموفق بود."
+    }
+    val summary = mutableListOf("ورودی‌های آرشیو: $entriesSeen", "فایل‌های DEX: $dexFiles", "کتابخانه‌های بومی: $nativeLibraries", "حجم بازشده ثبت‌شده: \${totalExpanded / 1024} کیلوبایت")
+    if (findings.isEmpty()) summary += "الگوی ساختاری برجسته‌ای از فهرست بررسی‌شده پیدا نشد؛ این به معنی امن بودن APK نیست."
+    else summary += findings.distinct().take(20).map { "نیازمند بازبینی: $it" }
+    summary += "این بررسی ایستا و محدود است؛ فایل اجرا نمی‌شود و هیچ امضای بدافزاری در آن تطبیق داده نمی‌شود."
+    return summary.joinToString("\\n")
 }
 
 private fun assessUrl(raw: String): String {
