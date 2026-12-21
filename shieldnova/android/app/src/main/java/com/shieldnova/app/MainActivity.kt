@@ -164,10 +164,10 @@ private fun ShieldNovaApp() {
                 })
                 2 -> LinkScreen(Modifier.padding(padding), urlInput, { urlInput = it }, urlResult, {
                     val localReport = assessUrl(urlInput)
-                    urlResult = "$localReport\\n\\nبررسی آنلاین اعتبار دامنه با Quad9 در حال انجام است…"
+                    urlResult = "$localReport\n\nبررسی آنلاین اعتبار دامنه با Quad9 در حال انجام است…"
                     scope.launch {
                         val onlineReport = withContext(Dispatchers.IO) { checkDomainWithQuad9(urlInput) }
-                        urlResult = "$localReport\\n\\n$onlineReport"
+                        urlResult = "$localReport\n\n$onlineReport"
                     }
                 })
                 3 -> LicenseScreen(Modifier.padding(padding), licenseCode, { licenseCode = it }, licenseStatus, {
@@ -284,6 +284,7 @@ private fun TurboJetScreen(modifier: Modifier) {
                         scanInstalledApps(context.packageManager, context.packageName, mode)
                     }
                     scanResult = result
+                    notifySecurityReview(context, result.size)
                     scanStatus = "بررسی تمام شد: ${result.size} برنامه دارای ترکیب مجوز نیازمند بازبینی‌اند. این نتیجه تشخیص قطعی بدافزار نیست."
                     scanning = false
                 }
@@ -308,10 +309,10 @@ private fun TurboJetScreen(modifier: Modifier) {
         OutlinedTextField(urlInput, { urlInput = it }, modifier = Modifier.fillMaxWidth(), label = { Text("دامنه یا لینک مشکوک") }, singleLine = true)
         Button(onClick = {
             val localReport = assessUrl(urlInput)
-            urlResult = "$localReport\\n\\nبررسی آنلاین Quad9 در حال انجام است…"
+            urlResult = "$localReport\n\nبررسی آنلاین Quad9 در حال انجام است…"
             scope.launch {
                 val onlineReport = withContext(Dispatchers.IO) { checkDomainWithQuad9(urlInput) }
-                urlResult = "$localReport\\n\\n$onlineReport"
+                urlResult = "$localReport\n\n$onlineReport"
             }
         }, enabled = urlInput.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("تحلیل محلی + اعتبارسنجی آنلاین دامنه") }
         urlResult?.let { InfoCard("گزارش لینک", it) }
@@ -355,7 +356,7 @@ private fun readNetworkSecuritySnapshot(context: Context): String {
         }
         val validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
         val vpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-        "نوع اتصال: $transport\\nتأیید دسترسی اینترنت توسط اندروید: ${if (validated) "بله" else "خیر/نامشخص"}\\nVPN فعال: ${if (vpn) "بله" else "خیر"}\\nاین بررسی فقط وضعیت اتصال را می‌خواند؛ امن یا مخرب بودن شبکه و ترافیک را تحلیل نمی‌کند."
+        "نوع اتصال: $transport\nتأیید دسترسی اینترنت توسط اندروید: ${if (validated) "بله" else "خیر/نامشخص"}\nVPN فعال: ${if (vpn) "بله" else "خیر"}\nاین بررسی فقط وضعیت اتصال را می‌خواند؛ امن یا مخرب بودن شبکه و ترافیک را تحلیل نمی‌کند."
     } catch (_: Exception) { "خواندن وضعیت شبکه ممکن نشد." }
 }
 
@@ -498,7 +499,7 @@ private fun HomeScreen(
                     Text("●", color = neon)
                     Text("مرکز ارزیابی امنیت دستگاه", fontWeight = FontWeight.Bold)
                     Spacer(Modifier.weight(1f))
-                    Text("0.3.0", style = MaterialTheme.typography.labelSmall, color = neon)
+                    Text("0.5.0", style = MaterialTheme.typography.labelSmall, color = neon)
                 }
                 Text("وضعیت دستگاه", fontWeight = FontWeight.Bold)
                 Text(performance, style = MaterialTheme.typography.bodySmall)
