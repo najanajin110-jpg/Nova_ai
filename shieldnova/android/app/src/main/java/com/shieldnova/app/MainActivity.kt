@@ -731,6 +731,52 @@ private fun scanInstalledApps(pm: PackageManager, ownPackage: String, mode: Stri
 }
 
 
+private fun scanApkOnServer(context: Context, uri: Uri): String {
+    val temp = File(context.cacheDir, "shieldnova-cloud-" + java.util.UUID.randomUUID() + ".apk")
+    return try {
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            temp.outputStream().use { output ->
+                val buffer = ByteArray(64 * 1024)
+                var total = 0L
+                while (true) {
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    total += count
+                    if (total > 30L * 1024L * 1024L) throw IllegalArgumentException("حجم فایل برای اسکن ابری نباید بیشتر از ۳۰ مگابایت باشد.")
+                    output.write(buffer, 0, count)
+                }
+            }
+        } ?: return "خواندن فایل انتخاب‌شده ممکن نشد."
+        if (temp.length() == 0L) return "فایل انتخاب‌شده خالی است."
+        val requestBody = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .addFormDataPart("file", "selected.apk", temp.asRequestBody("application/vnd.android.package-archive".toMediaType()))
+            .build()
+        val request = Request.Builder()
+            .url(API_BASE + "/scan/apk")
+            .header("X-Scan-Consent", "true")
+            .post(requestBody)
+            .build()
+        val client = OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(180, TimeUnit.SECONDS).callTimeout(210, TimeUnit.SECONDS).build()
+        client.newCall(request).execute().use { response ->
+            val json = JSONObject(response.body?.string() ?: "{}")
+            if (!response.isSuccessful || !json.optBoolean("ok")) {
+                return json.optString("error", json.optString("detail", "سرویس اسکن ابری در دسترس نیست."))
+            }
+            val hash = json.optString("sha256")
+            when (json.optString("status")) {
+                "infected" -> "هشدار: ClamAV یک مورد را شناسایی کرد.\nنام تشخیص: " + json.optString("detection", "نامشخص") + "\nنسخه موتور: " + json.optString("engineVersion") + "\nSHA-256: " + hash + "\nفایل را نصب یا اجرا نکن."
+                "clean" -> "در امضاهای فعلی ClamAV مورد شناخته‌شده‌ای شناسایی نشد. این نتیجه تضمین امن بودن APK نیست.\nنسخه موتور: " + json.optString("engineVersion") + "\nحجم بررسی‌شده: " + json.optLong("bytesScanned") + " بایت\nSHA-256: " + hash
+                else -> "موتور اسکن نتیجه قطعی برنگرداند؛ فایل را امن فرض نکن."
+            }
+        }
+    } catch (error: Exception) {
+        if (error is IllegalArgumentException) error.message ?: "فایل قابل ارسال نیست."
+        else "اسکن ابری انجام نشد؛ اتصال یا وضعیت سرویس را بررسی کن. هیچ نتیجه امنی صادر نشده است."
+    } finally {
+        temp.delete()
+    }
+}
 private fun inspectApk(context: android.content.Context, uri: Uri): String {
     val temp = File(context.cacheDir, "shieldnova-review.apk")
     return try {
