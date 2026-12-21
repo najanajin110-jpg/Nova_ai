@@ -63,6 +63,8 @@ These checks are triage aids, not malware verdicts. A SHA-256 value is useful fo
 
 ## Security integration work — completion branch
 
+- Installed-app review now also highlights selected risky permission combinations (for example SMS plus contacts, overlay plus package installation, and camera plus microphone plus location); this remains explainable heuristic triage, not machine-learning malware classification.
+
 - Added an online domain check through Quad9 Secure DNS-over-HTTPS. The app sends the hostname (not the full URL path or message body) to Quad9 and interprets Quad9's documented blocked-domain NXDOMAIN response. A successful DNS resolution is **not** a safety verdict; unknown, unavailable, and non-blocked responses must not be treated as proof that a site is safe.
 - Added an optional shortcut to Android Private DNS settings. A user can manually select the provider-hostname mode and enter `dns.quad9.net` to apply Quad9's threat-blocking resolver at the device DNS layer. ShieldNova does not change system DNS settings without user action.
 - Added opt-in notification permission flow for scan alerts. Manual and scheduled permission reviews can notify when review findings exist; findings are heuristic and may be false positives.
