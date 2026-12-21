@@ -259,9 +259,9 @@ private fun TurboJetScreen(modifier: Modifier) {
 
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("TurboJet Security Engine", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
-        Text("مرکز ترکیبی آنتی‌ویروس، تحلیل هوشمند و محافظت رویدادمحور.")
+        Text("مرکز تحلیل محلی مجوزها، بررسی دامنه با DNS امن و هشدارهای زمان‌بندی‌شده.")
         val score = (100 - scanResult.size * 4).coerceIn(20, 100)
-        InfoCard("Nova Security Score · $score/100", if (scanResult.isEmpty()) "امتیاز پایه تا پایان اسکن؛ برای ارزیابی دقیق‌تر اسکن را اجرا کن." else "برآورد آزمایشی بر اساس ${scanResult.size} مورد نیازمند بازبینی مجوزها. این امتیاز گواه امن بودن دستگاه نیست.")
+        InfoCard("Permission Review Score · $score/100", if (scanResult.isEmpty()) "امتیاز آزمایشی بررسی مجوزها تا پایان اسکن؛ این عدد معیار امنیت کل دستگاه نیست." else "برآورد آزمایشی بر اساس ${scanResult.size} مورد نیازمند بازبینی مجوزها. این امتیاز گواه امن بودن دستگاه نیست.")
         InfoCard("NetShield · وضعیت اتصال", networkStatus)
         OutlinedButton(onClick = { networkStatus = readNetworkSecuritySnapshot(context) }, modifier = Modifier.fillMaxWidth()) { Text("به‌روزرسانی وضعیت شبکه") }
         OutlinedButton(onClick = {
