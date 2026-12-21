@@ -1,0 +1,46 @@
+name: Scanner service checks
+
+on:
+  push:
+    paths:
+      - "shieldnova/scanner/**"
+      - "shieldnova/api/**"
+      - ".github/workflows/scanner-check.yml"
+  pull_request:
+    paths:
+      - "shieldnova/scanner/**"
+      - "shieldnova/api/**"
+      - ".github/workflows/scanner-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scanner-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shieldnova/scanner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scanner dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile scanner
+        run: python -m compileall -q app.py test_app.py
+      - name: Run scanner tests
+        run: python -m unittest -v
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build isolated ClamAV image
+        run: docker build -t shieldnova-clamav-test shieldnova/scanner
