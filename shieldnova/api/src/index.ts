@@ -2,12 +2,14 @@ export interface Env {
   DB: D1Database;
   ADMIN_TOKEN: string;
   LICENSE_PEPPER: string;
+  SCANNER_URL?: string;
+  SCANNER_TOKEN?: string;
 }
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type,Authorization",
+  "Access-Control-Allow-Headers": "Content-Type,Authorization,X-Scan-Consent",
   "Content-Type": "application/json; charset=utf-8",
 };
 
@@ -40,11 +42,76 @@ async function admin(request: Request, env: Env) {
   return authorized(request, env) ? null : jsonError("دسترسی مدیر مجاز نیست", 401);
 }
 
+
+const MAX_APK_BYTES = 30 * 1024 * 1024;
+async function allowApkScan(request: Request, env: Env): Promise<boolean> {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ipHash = await digest(ip + env.LICENSE_PEPPER);
+  const now = Math.floor(Date.now() / 1000);
+  const windowStart = Math.floor(now / 60) * 60;
+  await env.DB.prepare(
+    `INSERT INTO scan_rate_limits (ip_hash, window_start, requests) VALUES (?, ?, 1)
+     ON CONFLICT(ip_hash) DO UPDATE SET
+       requests = CASE WHEN scan_rate_limits.window_start < excluded.window_start THEN 1 ELSE scan_rate_limits.requests + 1 END,
+       window_start = CASE WHEN scan_rate_limits.window_start < excluded.window_start THEN excluded.window_start ELSE scan_rate_limits.window_start END`
+  ).bind(ipHash, windowStart).run();
+  const row = await env.DB.prepare(
+    "SELECT requests FROM scan_rate_limits WHERE ip_hash = ?"
+  ).bind(ipHash).first<{ requests: number }>();
+  return !!row && row.requests <= 5;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/$/, "") || "/";
+
+
+    if (request.method === "POST" && path === "/scan/apk") {
+      if (request.headers.get("X-Scan-Consent") !== "true") {
+        return jsonError("ارسال فایل بدون رضایت صریح مجاز نیست", 400);
+      }
+      if (!env.SCANNER_URL || !env.SCANNER_TOKEN) {
+        return jsonError("موتور اسکن ابری هنوز پیکربندی نشده است", 503);
+      }
+      const contentLength = Number(request.headers.get("Content-Length") || "0");
+      if (contentLength > MAX_APK_BYTES + 1024 * 1024) {
+        return jsonError("حجم درخواست از سقف ۳۰ مگابایت بیشتر است", 413);
+      }
+      let form: FormData;
+      try { form = await request.formData(); }
+      catch { return jsonError("فرمت ارسال فایل معتبر نیست"); }
+      const uploaded = form.get("file");
+      if (!(uploaded instanceof File)) return jsonError("فایل APK ارسال نشده است");
+      if (!uploaded.name.toLowerCase().endsWith(".apk")) return jsonError("فقط فایل APK پذیرفته می‌شود", 415);
+      if (uploaded.size < 1 || uploaded.size > MAX_APK_BYTES) return jsonError("حجم فایل باید بین ۱ بایت تا ۳۰ مگابایت باشد", 413);
+      if (uploaded.type && !["application/vnd.android.package-archive", "application/octet-stream"].includes(uploaded.type)) {
+        return jsonError("نوع فایل پشتیبانی نمی‌شود", 415);
+      }
+      try {
+        if (!(await allowApkScan(request, env))) return jsonError("سقف درخواست اسکن موقتاً پر شده است؛ یک دقیقه بعد تلاش کن", 429);
+      } catch {
+        return jsonError("محدودکننده درخواست اسکن در دسترس نیست", 503);
+      }
+      try {
+        const scannerForm = new FormData();
+        scannerForm.set("file", uploaded, "selected.apk");
+        const upstream = await fetch(env.SCANNER_URL.replace(/\\/$/, "") + "/scan", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.SCANNER_TOKEN}`,
+            "X-Scan-Consent": "true"
+          },
+          body: scannerForm
+        });
+        const payload = await upstream.json().catch(() => null);
+        if (!payload || typeof payload !== "object") return jsonError("پاسخ موتور اسکن قابل‌خواندن نیست", 502);
+        return response(payload, upstream.status);
+      } catch {
+        return jsonError("ارتباط امن با موتور اسکن برقرار نشد؛ نتیجه‌ای صادر نشده است", 502);
+      }
+    }
 
     if (request.method === "GET" && path === "/health") {
       return response({ ok: true, service: "ShieldNova API", version: 1 });
