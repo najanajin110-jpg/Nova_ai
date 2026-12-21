@@ -76,9 +76,18 @@ export default {
       if (!env.SCANNER_URL || !env.SCANNER_TOKEN) {
         return jsonError("موتور اسکن ابری هنوز پیکربندی نشده است", 503);
       }
-      const contentLength = Number(request.headers.get("Content-Length") || "0");
+      const contentLengthHeader = request.headers.get("Content-Length");
+      const contentLength = Number(contentLengthHeader || "0");
+      if (!contentLengthHeader || !Number.isFinite(contentLength) || contentLength < 1) {
+        return jsonError("طول درخواست باید مشخص باشد", 411);
+      }
       if (contentLength > MAX_APK_BYTES + 1024 * 1024) {
         return jsonError("حجم درخواست از سقف ۳۰ مگابایت بیشتر است", 413);
+      }
+      try {
+        if (!(await allowApkScan(request, env))) return jsonError("سقف درخواست اسکن موقتاً پر شده است؛ یک دقیقه بعد تلاش کن", 429);
+      } catch {
+        return jsonError("محدودکننده درخواست اسکن در دسترس نیست", 503);
       }
       let form: FormData;
       try { form = await request.formData(); }
@@ -89,11 +98,6 @@ export default {
       if (uploaded.size < 1 || uploaded.size > MAX_APK_BYTES) return jsonError("حجم فایل باید بین ۱ بایت تا ۳۰ مگابایت باشد", 413);
       if (uploaded.type && !["application/vnd.android.package-archive", "application/octet-stream"].includes(uploaded.type)) {
         return jsonError("نوع فایل پشتیبانی نمی‌شود", 415);
-      }
-      try {
-        if (!(await allowApkScan(request, env))) return jsonError("سقف درخواست اسکن موقتاً پر شده است؛ یک دقیقه بعد تلاش کن", 429);
-      } catch {
-        return jsonError("محدودکننده درخواست اسکن در دسترس نیست", 503);
       }
       try {
         const scannerForm = new FormData();
