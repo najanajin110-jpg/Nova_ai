@@ -1,4 +1,4 @@
-# ShieldNova Android (starter)
+# ShieldNova Android
 
 This is the first native Android client for the ShieldNova service.
 
@@ -22,7 +22,12 @@ Open this `android` folder in Android Studio (JDK 17, Android SDK 35), allow Gra
 The app deliberately avoids claiming that heuristic findings are confirmed malware.
 
 
-## Version 0.2.0 additions
+## Version 0.3.0 additions
+- Dashboard version label matches the Android package version.
+- APK inspection stops reading files larger than 200 MB to limit accidental storage and processing load.
+- APK inspection report displays readable line breaks.
+
+## Earlier additions
 - Select an APK from device storage using Android's document picker.
 - Compute SHA-256 and display package name and requested permissions.
 - The APK is copied to app cache for inspection only, never installed or executed, then the temporary copy is deleted.
