@@ -102,7 +102,8 @@ export default {
       try {
         const scannerForm = new FormData();
         scannerForm.set("file", uploaded, "selected.apk");
-        const upstream = await fetch(env.SCANNER_URL.replace(/\\/$/, "") + "/scan", {
+        const scannerBase = env.SCANNER_URL.endsWith("/") ? env.SCANNER_URL.slice(0, -1) : env.SCANNER_URL;
+        const upstream = await fetch(scannerBase + "/scan", {
           method: "POST",
           headers: {
             "Authorization": `Bearer ${env.SCANNER_TOKEN}`,
