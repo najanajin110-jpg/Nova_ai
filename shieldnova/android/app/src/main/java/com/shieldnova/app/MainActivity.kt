@@ -7,7 +7,6 @@ import android.app.ActivityManager
 import android.content.Intent
 import android.os.StatFs
 import android.provider.Settings
-import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
