@@ -156,20 +156,31 @@ private fun ShieldNovaApp() {
                     },
                     performance = performanceStatus
                 )
-                1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, scanHistory, apkResult, isCheckingApk, onPickApk = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) }, onScan = {
-                    scope.launch {
-                        isScanning = true
-                        scanDone = false
-                        scanMessage = "در حال بررسی اطلاعات برنامه‌های نصب‌شده…"
-                        val result = withContext(Dispatchers.IO) { scanInstalledApps(context.packageManager, context.packageName) }
-                        findings = result
-                        scanHistory = recordScanHistory(context, result.size)
-                        notifySecurityReview(context, result.size)
-                        isScanning = false
-                        scanDone = true
-                        scanMessage = "بررسی اولیه تمام شد؛ نتیجه‌ها بر اساس نشانه‌های مجوزها هستند و تشخیص قطعی بدافزار نیستند."
-                    }
-                })
+                1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, scanHistory, apkResult, isCheckingApk, selectedApkUri != null, cloudScanResult, isCloudScanning,
+                    onPickApk = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) },
+                    onCloudScan = {
+                        val uri = selectedApkUri
+                        if (uri != null) scope.launch {
+                            isCloudScanning = true
+                            cloudScanResult = "در حال ارسال فایل انتخاب‌شده به موتور ClamAV…"
+                            cloudScanResult = withContext(Dispatchers.IO) { scanApkOnServer(context, uri) }
+                            isCloudScanning = false
+                        }
+                    },
+                    onScan = {
+                        scope.launch {
+                            isScanning = true
+                            scanDone = false
+                            scanMessage = "در حال بررسی اطلاعات برنامه‌های نصب‌شده…"
+                            val result = withContext(Dispatchers.IO) { scanInstalledApps(context.packageManager, context.packageName) }
+                            findings = result
+                            scanHistory = recordScanHistory(context, result.size)
+                            notifySecurityReview(context, result.size)
+                            isScanning = false
+                            scanDone = true
+                            scanMessage = "بررسی اولیه تمام شد؛ نتیجه‌ها بر اساس نشانه‌های مجوزها هستند و تشخیص قطعی بدافزار نیستند."
+                        }
+                    })
                 2 -> LinkScreen(Modifier.padding(padding), urlInput, { urlInput = it }, urlResult, {
                     val localReport = assessUrl(urlInput)
                     urlResult = "$localReport\n\nبررسی آنلاین اعتبار دامنه با Quad9 در حال انجام است…"
