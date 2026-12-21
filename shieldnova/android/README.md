@@ -42,3 +42,12 @@ The app deliberately avoids claiming that heuristic findings are confirmed malwa
 - Existing package ID remains `com.shieldnova.app`.
 
 These checks are triage aids, not malware verdicts. A SHA-256 value is useful for matching a file against a trusted threat-intelligence source, but this app currently does not have such a feed or signature engine.
+
+
+## ShieldNova 0.5.0 — TurboJet expansion
+
+- Nova Security Score: an experimental review score based on flagged permission combinations, not a malware verdict.
+- NetShield: displays Android-reported active network transport, validated-internet state, and VPN transport state. It does not inspect packets or certify network safety.
+- Link Hunter is available inside TurboJet and uses local URL-pattern heuristics; it does not query a live reputation feed.
+- TurboJet keeps local message-pattern analysis, app-permission review, scan history, and opt-in package install/remove event observation while the screen is active.
+- This release does not yet include a signature-based malware engine, cloud threat-intelligence service, or persistent background protection.
