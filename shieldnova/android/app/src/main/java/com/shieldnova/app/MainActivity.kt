@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class ScanFinding(val appName: String, val packageName: String, val risk: String, val reasons: String)
+private data class ScanFinding(val appName: String, val packageName: String, val risk: String, val reasons: String, val sensitivePermissionCount: Int)
 
 @Composable
 private fun ShieldNovaApp() {
@@ -288,9 +288,9 @@ private fun HomeScreen(
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("●", color = neon)
-                    Text("هسته امنیتی آماده بررسی", fontWeight = FontWeight.Bold)
+                    Text("مرکز ارزیابی امنیت دستگاه", fontWeight = FontWeight.Bold)
                     Spacer(Modifier.weight(1f))
-                    Text("0.2.5", style = MaterialTheme.typography.labelSmall, color = neon)
+                    Text("0.2.7", style = MaterialTheme.typography.labelSmall, color = neon)
                 }
                 Text("وضعیت دستگاه", fontWeight = FontWeight.Bold)
                 Text(performance, style = MaterialTheme.typography.bodySmall)
@@ -301,6 +301,7 @@ private fun HomeScreen(
         }
         InfoCard("وضعیت اشتراک", licenseStatus)
         InfoCard("آخرین بررسی امنیتی", scanMessage)
+        InfoCard("شفافیت امنیتی", "نتایج اسکن، نشانه‌های نیازمند بازبینی هستند و به‌تنهایی اثبات آلودگی یا پاک بودن برنامه نیستند. برای تشخیص قطعی به موتور امضای بدافزار و داده تهدید معتبر نیاز است.")
     }
 }
 
@@ -351,7 +352,7 @@ private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, fin
                     Column(Modifier.fillMaxWidth().padding(14.dp)) {
                         Text(finding.appName, fontWeight = FontWeight.Bold)
                         Text(finding.packageName, style = MaterialTheme.typography.bodySmall)
-                        Text("سطح بررسی: ${finding.risk}", color = MaterialTheme.colorScheme.primary)
+                        Text("سطح بررسی: ${finding.risk} · ${finding.sensitivePermissionCount} مجوز حساس", color = MaterialTheme.colorScheme.primary)
                         Text(finding.reasons, style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -440,9 +441,9 @@ private fun scanInstalledApps(pm: PackageManager, ownPackage: String): List<Scan
             val hits = requested.intersect(dangerous)
             if (hits.size < 3) return@mapNotNull null
             val label = try { pm.getApplicationLabel(info.applicationInfo!!).toString() } catch (_: Exception) { info.packageName }
-            ScanFinding(label, info.packageName, if (hits.size >= 5) "نیازمند بررسی بیشتر" else "احتیاط", "مجوزهای حساس مشاهده‌شده: ${hits.joinToString()}")
+            ScanFinding(label, info.packageName, if (hits.size >= 5) "بازبینی اولویت‌دار" else "بازبینی پیشنهادی", "مجوزهای حساس مشاهده‌شده: ${hits.joinToString()}", hits.size)
         }
-        .sortedByDescending { it.risk }
+        .sortedByDescending { it.sensitivePermissionCount }
         .take(100)
         .toList()
 }
