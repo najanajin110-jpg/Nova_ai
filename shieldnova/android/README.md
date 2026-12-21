@@ -81,7 +81,7 @@ These checks are triage aids, not malware verdicts. A SHA-256 value is useful fo
 - The APK screen offers a separate cloud-scan action only after the user selects an APK. A disclosure dialog must be confirmed before the file is uploaded.
 - The Android client uploads only that selected APK over HTTPS to the existing API proxy. The original filename is replaced before forwarding.
 - The proxy requires explicit-consent header, validates APK type and a 30 MiB maximum, applies a five-requests-per-minute per-IP limit, and forwards with a server-only bearer token.
-- The scanner requires the same server-side token and consent header, limits concurrent scans, updates ClamAV signatures at startup and every 12 hours, and deletes its temporary file after scanning.
+- The scanner requires the same server-side token and consent header, limits concurrent scans, updates ClamAV signatures at startup and checks for updates 12 times per day (approximately every two hours), and deletes its temporary file after scanning.
 - The scanner returns the detection status, engine version, SHA-256, and byte count. It does not store APKs, upload them to a third-party malware analysis marketplace, execute them, or scan installed-app private data.
 - A clean verdict only means that the currently loaded ClamAV signatures did not detect the APK. It is not proof that the file is safe.
 - Cloud scanning remains unavailable until the separate container is deployed, the D1 migration `0002_scan_rate_limits.sql` is applied, and the Cloudflare Worker secrets/variables `SCANNER_TOKEN` and `SCANNER_URL` are configured.
