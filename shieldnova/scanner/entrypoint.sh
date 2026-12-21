@@ -31,7 +31,7 @@ EOF
 echo "Updating ClamAV signatures before accepting scans..."
 freshclam --stdout || echo "Initial signature update failed; health endpoint will report scanner availability."
 
-clamd --config-file=/etc/clamav/clamd.conf --foreground=true &
+clamd --config-file=/etc/clamav/clamd.conf &
 CLAMD_PID=$!
 
 python - <<'PY'
@@ -57,4 +57,6 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-exec uvicorn app:app --host 0.0.0.0 --port 8080 --no-access-log
+uvicorn app:app --host 0.0.0.0 --port 8080 --no-access-log &
+API_PID=$!
+wait "$API_PID"
