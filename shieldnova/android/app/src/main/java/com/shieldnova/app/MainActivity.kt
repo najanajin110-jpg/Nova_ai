@@ -859,11 +859,13 @@ private fun checkDomainWithQuad9(raw: String): String {
             if (responseId != id) return "شناسه پاسخ DNS مطابقت ندارد؛ نتیجه نامشخص است."
             val flags = ((body[2].toInt() and 0xff) shl 8) or (body[3].toInt() and 0xff)
             val rcode = flags and 0x0f
+            val answerCount = ((body[6].toInt() and 0xff) shl 8) or (body[7].toInt() and 0xff)
             val authorityCount = ((body[8].toInt() and 0xff) shl 8) or (body[9].toInt() and 0xff)
             when {
                 rcode == 3 && authorityCount == 0 -> "هشدار جدی: Quad9 این دامنه را در فهرست تهدیدات خود مسدود کرده است. از باز کردن آن خودداری کن."
                 rcode == 3 -> "دامنه در DNS پیدا نشد؛ پاسخ Quad9 آن را به‌عنوان دامنه مسدودشده گزارش نکرد. این نتیجه تأیید امنیت نیست."
-                rcode == 0 -> "Quad9 دامنه را از طریق DNS حل کرد و در این پاسخ علامت مسدودسازی دیده نشد. این نتیجه تضمین امن بودن سایت نیست."
+                rcode == 0 && answerCount > 0 -> "Quad9 پاسخ DNS ارائه کرد و در این پاسخ علامت مسدودسازی دیده نشد. این نتیجه تضمین امن بودن سایت نیست."
+                rcode == 0 -> "Quad9 علامت مسدودسازی گزارش نکرد، اما برای این نوع رکورد پاسخ آدرس نداد. نتیجه امنیتی نامشخص است."
                 else -> "پاسخ DNS قابل تفسیر نبود (کد " + rcode + "). نتیجه نامشخص است."
             }
         }
