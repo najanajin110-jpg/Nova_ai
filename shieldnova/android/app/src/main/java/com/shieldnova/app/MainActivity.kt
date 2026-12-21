@@ -3,6 +3,10 @@ package com.shieldnova.app
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.app.ActivityManager
+import android.content.Intent
+import android.os.StatFs
+import android.provider.Settings
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -101,7 +105,18 @@ private fun ShieldNovaApp() {
             }
         ) { padding ->
             when (selectedTab) {
-                0 -> HomeScreen(Modifier.padding(padding), licenseStatus, scanMessage) { selectedTab = 1 }
+                0 -> HomeScreen(
+                    Modifier.padding(padding), licenseStatus, scanMessage,
+                    onScan = { selectedTab = 1 },
+                    onPerformanceHelp = {
+                        try {
+                            context.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+                        } catch (_: Exception) {
+                            context.startActivity(Intent(Settings.ACTION_SETTINGS))
+                        }
+                    },
+                    performance = readPerformanceSnapshot(context)
+                )
                 1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, apkResult, isCheckingApk, onPickApk = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) }, onScan = {
                     scope.launch {
                         isScanning = true
@@ -180,18 +195,25 @@ private fun LicenseScreen(modifier: Modifier, code: String, onCode: (String) -> 
 }
 
 @Composable
-private fun HomeScreen(modifier: Modifier, licenseStatus: String, scanMessage: String, onScan: () -> Unit) {
+private fun HomeScreen(
+    modifier: Modifier, licenseStatus: String, scanMessage: String,
+    onScan: () -> Unit, onPerformanceHelp: () -> Unit, performance: String
+) {
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("وضعیت محافظت", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("ShieldNova آماده بررسی اولیه دستگاه است.", color = MaterialTheme.colorScheme.onSurface.copy(alpha = .8f))
-                Button(onClick = onScan, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("شروع اسکن برنامه‌ها") }
+                Text("بررسی اولیه برنامه‌ها و فایل‌های انتخابی", color = MaterialTheme.colorScheme.onSurface.copy(alpha = .8f))
+                Button(onClick = onScan, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("شروع اسکن امنیتی") }
             }
+        }
+        InfoCard("وضعیت حافظه و عملکرد", performance)
+        OutlinedButton(onClick = onPerformanceHelp, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text("کمک به رفع کندی گوشی و مدیریت حافظه")
         }
         InfoCard("وضعیت اشتراک", licenseStatus)
         InfoCard("آخرین بررسی", scanMessage)
-        Text("تحلیل مجوزها و هش، نشانه‌های اولیه‌اند و تشخیص قطعی بدافزار نیستند. فایل انتخابی نصب یا اجرا نمی‌شود.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
+        Text("این ابزار نمی‌تواند هنگ کامل سیستم‌عامل را از داخل برنامه برطرف کند یا برنامه‌های دیگر را به‌زور ببندد. برای آزادسازی فضا، تنظیمات خود اندروید باز می‌شود.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
     }
 }
 
@@ -249,6 +271,24 @@ private fun InfoCard(title: String, body: String) {
             Text(title, fontWeight = FontWeight.Bold)
             Text(body)
         }
+    }
+}
+
+
+private fun readPerformanceSnapshot(context: android.content.Context): String {
+    return try {
+        val manager = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as ActivityManager
+        val memory = ActivityManager.MemoryInfo()
+        manager.getMemoryInfo(memory)
+        val totalRam = memory.totalMem / (1024L * 1024L)
+        val freeRam = memory.availMem / (1024L * 1024L)
+        val usedPercent = if (totalRam > 0) ((totalRam - freeRam) * 100 / totalRam).coerceIn(0, 100) else 0
+        val stat = StatFs(android.os.Environment.getDataDirectory().path)
+        val freeStorage = stat.availableBytes / (1024L * 1024L * 1024L)
+        val ramState = if (memory.lowMemory) "حافظه RAM در سطح پایین سیستم است" else "وضعیت RAM بحرانی گزارش نشده"
+        "RAM کل: ${totalRam} MB\nRAM در دسترس: ${freeRam} MB (حدود ${100 - usedPercent}% آزاد)\nفضای ذخیره‌سازی آزاد: ${freeStorage} GB\nوضعیت: $ramState"
+    } catch (_: Exception) {
+        "اطلاعات عملکرد دستگاه در این نسخه قابل خواندن نیست."
     }
 }
 
