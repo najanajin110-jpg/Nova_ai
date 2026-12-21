@@ -73,3 +73,15 @@ These checks are triage aids, not malware verdicts. A SHA-256 value is useful fo
 - The local analysis is deterministic heuristic triage, not a trained on-device AI model. No user messages or APK contents are uploaded for this analysis.
 - ClamAV is not embedded in this Android client. Its documented/tested platforms are desktop/server operating systems, and libclamav is GPL-2.0 licensed; embedding it in a closed-source distributed Android client requires a separate licensing and architecture review. A production signature engine remains a distinct integration task.
 - Quad9 provides domain-level DNS threat blocking, not full URL/path reputation, file scanning, packet inspection, or universal phishing detection. Private DNS setup is optional and must be confirmed by the device owner in Android settings.
+
+
+## Consent-based cloud APK scanning — completion branch
+
+- Added an isolated ClamAV container under `shieldnova/scanner`; the Android client does not embed the ClamAV engine.
+- The APK screen offers a separate cloud-scan action only after the user selects an APK. A disclosure dialog must be confirmed before the file is uploaded.
+- The Android client uploads only that selected APK over HTTPS to the existing API proxy. The original filename is replaced before forwarding.
+- The proxy requires explicit-consent header, validates APK type and a 30 MiB maximum, applies a five-requests-per-minute per-IP limit, and forwards with a server-only bearer token.
+- The scanner requires the same server-side token and consent header, limits concurrent scans, updates ClamAV signatures at startup and every 12 hours, and deletes its temporary file after scanning.
+- The scanner returns the detection status, engine version, SHA-256, and byte count. It does not store APKs, upload them to a third-party malware analysis marketplace, execute them, or scan installed-app private data.
+- A clean verdict only means that the currently loaded ClamAV signatures did not detect the APK. It is not proof that the file is safe.
+- Cloud scanning remains unavailable until the separate container is deployed, the D1 migration `0002_scan_rate_limits.sql` is applied, and the Cloudflare Worker secrets/variables `SCANNER_TOKEN` and `SCANNER_URL` are configured.
