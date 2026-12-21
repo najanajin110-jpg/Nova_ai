@@ -46,6 +46,8 @@ import java.net.URI
 import java.net.IDN
 import java.util.Random
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.OkHttpClient
@@ -97,8 +99,14 @@ private fun ShieldNovaApp() {
     var orderStatus by remember { mutableStateOf("برای ثبت سفارش، اطلاعات پرداخت را پس از پرداخت وارد کن.") }
     var apkResult by remember { mutableStateOf("هنوز فایلی انتخاب نشده است.") }
     var isCheckingApk by remember { mutableStateOf(false) }
+    var selectedApkUri by remember { mutableStateOf<Uri?>(null) }
+    var cloudScanResult by remember { mutableStateOf<String?>(null) }
+    var isCloudScanning by remember { mutableStateOf(false) }
     val apkPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
+            selectedApkUri = uri
+            cloudScanResult = null
+            try { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (_: Exception) { }
             scope.launch {
                 isCheckingApk = true
                 apkResult = "در حال بررسی فایل انتخاب‌شده…"
