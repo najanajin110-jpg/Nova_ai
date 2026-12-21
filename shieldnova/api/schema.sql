@@ -34,3 +34,13 @@ CREATE TABLE IF NOT EXISTS license_events (
 
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status, created_at);
 CREATE INDEX IF NOT EXISTS idx_licenses_device ON licenses(device_id);
+
+ 
+CREATE TABLE IF NOT EXISTS scan_rate_limits (
+  ip_hash TEXT PRIMARY KEY,
+  window_start INTEGER NOT NULL,
+  requests INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_scan_rate_limits_window
+  ON scan_rate_limits(window_start);
