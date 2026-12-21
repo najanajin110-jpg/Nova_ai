@@ -46,7 +46,7 @@ async function admin(request: Request, env: Env) {
 const MAX_APK_BYTES = 30 * 1024 * 1024;
 async function allowApkScan(request: Request, env: Env): Promise<boolean> {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const ipHash = await digest(ip + env.LICENSE_PEPPER);
+  const ipHash = await digest(ip + (env.SCANNER_TOKEN || ""));
   const now = Math.floor(Date.now() / 1000);
   const windowStart = Math.floor(now / 60) * 60;
   await env.DB.prepare(
