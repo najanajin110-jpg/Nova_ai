@@ -726,7 +726,7 @@ private fun inspectApkArchive(file: File): String {
                 val entry = entries.nextElement()
                 entriesSeen++
                 if (entriesSeen > 15000) return "ساختار آرشیو غیرعادی است: تعداد ورودی‌ها از سقف بررسی عبور کرد."
-                if (entry.name.startsWith("/") || entry.name.split('/').any { it == ".." }) findings += "مسیر غیرعادی در آرشیو: \${entry.name.take(100)}"
+                if (entry.name.startsWith("/") || entry.name.split('/').any { it == ".." }) findings += "مسیر غیرعادی در آرشیو: ${entry.name.take(100)}"
                 if (entry.name.matches(Regex("classes(\\d*)\\.dex"))) dexFiles++
                 if (entry.name.startsWith("lib/") && entry.name.endsWith(".so")) nativeLibraries++
                 if (entry.size > 0) {
@@ -754,11 +754,11 @@ private fun inspectApkArchive(file: File): String {
     } catch (_: Exception) {
         return "خواندن ساختار ZIP/APK ناموفق بود."
     }
-    val summary = mutableListOf("ورودی‌های آرشیو: $entriesSeen", "فایل‌های DEX: $dexFiles", "کتابخانه‌های بومی: $nativeLibraries", "حجم بازشده ثبت‌شده: \${totalExpanded / 1024} کیلوبایت")
+    val summary = mutableListOf("ورودی‌های آرشیو: $entriesSeen", "فایل‌های DEX: $dexFiles", "کتابخانه‌های بومی: $nativeLibraries", "حجم بازشده ثبت‌شده: ${totalExpanded / 1024} کیلوبایت")
     if (findings.isEmpty()) summary += "الگوی ساختاری برجسته‌ای از فهرست بررسی‌شده پیدا نشد؛ این به معنی امن بودن APK نیست."
     else summary += findings.distinct().take(20).map { "نیازمند بازبینی: $it" }
     summary += "این بررسی ایستا و محدود است؛ فایل اجرا نمی‌شود و هیچ امضای بدافزاری در آن تطبیق داده نمی‌شود."
-    return summary.joinToString("\\n")
+    return summary.joinToString("\n")
 }
 
 private fun assessUrl(raw: String): String {
