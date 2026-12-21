@@ -27,6 +27,8 @@ def health():
         client = scanner_client()
         client.ping()
         version = client.version()
+        if "/" not in version:
+            raise RuntimeError("ClamAV signature database is not loaded")
         return {"ok": True, "engine": "ClamAV", "version": version}
     except Exception:
         return JSONResponse(
