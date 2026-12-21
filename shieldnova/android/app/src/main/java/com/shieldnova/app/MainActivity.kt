@@ -3,6 +3,7 @@ package com.shieldnova.app
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Build
 import android.app.ActivityManager
 import android.content.Intent
 import android.os.StatFs
@@ -494,8 +495,21 @@ private fun inspectApk(context: android.content.Context, uri: Uri): String {
             digest.digest().joinToString("") { "%02x".format(it) }
         }
         @Suppress("DEPRECATION")
-        val info = context.packageManager.getPackageArchiveInfo(temp.absolutePath, PackageManager.GET_PERMISSIONS)
+        val archiveFlags = PackageManager.GET_PERMISSIONS or
+            (if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES)
+        @Suppress("DEPRECATION")
+        val info = context.packageManager.getPackageArchiveInfo(temp.absolutePath, archiveFlags)
             ?: return "فایل انتخاب‌شده ساختار APK قابل‌شناسایی ندارد."
+        @Suppress("DEPRECATION")
+        val signerCertificates = if (Build.VERSION.SDK_INT >= 28) {
+            info.signingInfo?.apkContentsSigners?.toList().orEmpty()
+        } else {
+            info.signatures?.toList().orEmpty()
+        }
+        val signerFingerprints = signerCertificates.map { signature ->
+            MessageDigest.getInstance("SHA-256").digest(signature.toByteArray())
+                .joinToString("") { "%02x".format(it) }
+        }
         val appInfo = info.applicationInfo
         appInfo?.sourceDir = temp.absolutePath
         appInfo?.publicSourceDir = temp.absolutePath
@@ -507,7 +521,12 @@ private fun inspectApk(context: android.content.Context, uri: Uri): String {
             "android.permission.REQUEST_INSTALL_PACKAGES", "android.permission.SYSTEM_ALERT_WINDOW",
             "android.permission.READ_CALL_LOG", "android.permission.ACCESS_FINE_LOCATION"
         ))
-        "نام برنامه: $label\nشناسه بسته: ${info.packageName}\nمجوزهای درخواستی: ${permissions.size}\nمجوزهای حساس برای بازبینی: ${sensitive.size}\n${sensitive.joinToString("\n")}\nSHA-256: $hash\n\nاین گزارش صرفاً تحلیل ساختار و مجوزهاست؛ فایل با امضای بدافزار تطبیق داده نشده و نتیجه امن/آلوده قطعی نیست."
+        val signatureSummary = if (signerFingerprints.isEmpty()) {
+            "گواهی امضاکننده: در دسترس نیست یا قابل‌خواندن نیست"
+        } else {
+            "SHA-256 گواهی امضاکننده:\\n" + signerFingerprints.joinToString("\\n")
+        }
+        "نام برنامه: $label\\nشناسه بسته: ${info.packageName}\\nمجوزهای درخواستی: ${permissions.size}\\nمجوزهای حساس برای بازبینی: ${sensitive.size}\\n${sensitive.joinToString("\\n")}\\nSHA-256 فایل: $hash\\n$signatureSummary\\n\\nاثر انگشت گواهی فقط اطلاعات هویتی امضاست و به‌تنهایی معتبر یا امن بودن ناشر را تأیید نمی‌کند. این گزارش تشخیص قطعی بدافزار نیست."
     } catch (_: Exception) {
         "بررسی فایل انجام نشد. مطمئن شو فایل APK معتبر و قابل‌خواندن است."
     } finally {
