@@ -562,7 +562,7 @@ private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, fin
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("بررسی فایل APK", fontWeight = FontWeight.Bold)
-                Text("یک فایل APK انتخاب کن تا امضای هش، نام بسته و مجوزهای درخواستی آن بررسی شود. فایل نصب یا اجرا نمی‌شود.")
+                Text("یک APK را برای تحلیل محلی انتخاب کن. فایل نصب یا اجرا نمی‌شود؛ اسکن ابری ClamAV جداگانه و فقط پس از تأیید ارسال می‌شود.")
                 OutlinedButton(onClick = onPickApk, enabled = !checkingApk, modifier = Modifier.fillMaxWidth()) {
                     Text(if (checkingApk) "در حال بررسی…" else "انتخاب فایل APK از گوشی")
                 }
@@ -616,7 +616,7 @@ private fun LinkScreen(modifier: Modifier, value: String, onValue: (String) -> U
         OutlinedTextField(value, onValue, modifier = Modifier.fillMaxWidth(), label = { Text("آدرس سایت") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
         Button(onClick = onCheck, modifier = Modifier.fillMaxWidth().height(50.dp), enabled = value.isNotBlank()) { Text("بررسی نشانه‌های خطر") }
         result?.let { InfoCard("نتیجه بررسی", it) }
-        Text("این بررسی اولیه و آفلاین است و جایگزین پایگاه داده به‌روز سایت‌های فیشینگ یا سرویس اعتبارسنجی لینک نیست.", style = MaterialTheme.typography.bodySmall)
+        Text("این بررسی شامل تحلیل محلی و اعتبارسنجی دامنه با Quad9 است؛ مسیر کامل URL یا محتوای صفحه بررسی نمی‌شود و نتیجه، تضمین امنیت نیست.", style = MaterialTheme.typography.bodySmall)
     }
 }
 
