@@ -20,7 +20,7 @@ Build from the repository root and set the service root directory to `/shieldnov
 Required secret:
 - `SCANNER_TOKEN`: a unique random value of at least 32 characters. Store it as a secret in both this service and the Cloudflare Worker. Never commit it or put it in the Android app.
 
-The container downloads ClamAV signatures at startup and then checks for updates every 12 hours. If the initial update is unavailable, health checks and scans will fail until the engine is ready; do not treat that state as clean.
+The container downloads ClamAV signatures at startup and then checks for updates 12 times per day (approximately every two hours). If the initial update is unavailable, health checks and scans will fail until the engine is ready; do not treat that state as clean.
 
 Expose port `8080`. Configure a persistent volume only for `/var/lib/clamav` if desired to retain signature databases between restarts. Do not mount a volume for `/tmp/clamav-upload`.
 
