@@ -32,6 +32,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URI
 import java.util.Locale
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.security.MessageDigest
 import java.io.File
 import android.net.Uri
@@ -58,6 +60,7 @@ private fun ShieldNovaApp() {
     var scanDone by remember { mutableStateOf(false) }
     var findings by remember { mutableStateOf<List<ScanFinding>>(emptyList()) }
     var scanMessage by remember { mutableStateOf("هنوز اسکن انجام نشده است.") }
+    var scanHistory by remember { mutableStateOf(loadScanHistory(context)) }
     var performanceStatus by remember { mutableStateOf(readPerformanceSnapshot(context)) }
     var urlInput by remember { mutableStateOf("") }
     var urlResult by remember { mutableStateOf<String?>(null) }
@@ -118,13 +121,14 @@ private fun ShieldNovaApp() {
                     },
                     performance = performanceStatus
                 )
-                1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, apkResult, isCheckingApk, onPickApk = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) }, onScan = {
+                1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, scanHistory, apkResult, isCheckingApk, onPickApk = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) }, onScan = {
                     scope.launch {
                         isScanning = true
                         scanDone = false
                         scanMessage = "در حال بررسی اطلاعات برنامه‌های نصب‌شده…"
                         val result = withContext(Dispatchers.IO) { scanInstalledApps(context.packageManager, context.packageName) }
                         findings = result
+                        scanHistory = recordScanHistory(context, result.size)
                         isScanning = false
                         scanDone = true
                         scanMessage = "بررسی اولیه تمام شد؛ نتیجه‌ها بر اساس نشانه‌های مجوزها هستند و تشخیص قطعی بدافزار نیستند."
@@ -326,7 +330,7 @@ private fun NeonMenuItem(
 }
 
 @Composable
-private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, findings: List<ScanFinding>, message: String, apkResult: String, checkingApk: Boolean, onPickApk: () -> Unit, onScan: () -> Unit) {
+private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, findings: List<ScanFinding>, message: String, history: List<String>, apkResult: String, checkingApk: Boolean, onPickApk: () -> Unit, onScan: () -> Unit) {
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("اسکن برنامه‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("مجوزهای حساس برنامه‌های نصب‌شده به‌صورت محلی بررسی می‌شوند.")
@@ -346,6 +350,10 @@ private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, fin
         if (scanning) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (done) Text("تعداد موارد نیازمند بررسی: ${findings.size}", fontWeight = FontWeight.Bold)
         Text(message, style = MaterialTheme.typography.bodySmall)
+        if (history.isNotEmpty()) {
+            Text("تاریخچه بررسی‌ها", fontWeight = FontWeight.Bold)
+            history.forEach { entry -> Text("• $entry", style = MaterialTheme.typography.bodySmall) }
+        }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(findings) { finding ->
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
@@ -382,6 +390,26 @@ private fun InfoCard(title: String, body: String) {
     }
 }
 
+
+private fun loadScanHistory(context: android.content.Context): List<String> {
+    val raw = context.getSharedPreferences("shieldnova_security", android.content.Context.MODE_PRIVATE)
+        .getString("scan_history", "[]") ?: "[]"
+    return try {
+        val array = org.json.JSONArray(raw)
+        (0 until array.length()).mapNotNull { array.optString(it).takeIf { value -> value.isNotBlank() } }
+    } catch (_: Exception) { emptyList() }
+}
+
+private fun recordScanHistory(context: android.content.Context, flaggedCount: Int): List<String> {
+    val timestamp = SimpleDateFormat("yyyy/MM/dd  HH:mm", Locale.getDefault()).format(Date())
+    val entry = "$timestamp — $flaggedCount مورد نیازمند بازبینی"
+    val updated = (listOf(entry) + loadScanHistory(context)).take(20)
+    val array = org.json.JSONArray()
+    updated.forEach { array.put(it) }
+    context.getSharedPreferences("shieldnova_security", android.content.Context.MODE_PRIVATE)
+        .edit().putString("scan_history", array.toString()).apply()
+    return updated
+}
 
 private fun cleanAppCacheAndRefresh(context: android.content.Context): String {
     return try {
