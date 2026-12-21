@@ -524,9 +524,9 @@ private fun inspectApk(context: android.content.Context, uri: Uri): String {
         val signatureSummary = if (signerFingerprints.isEmpty()) {
             "گواهی امضاکننده: در دسترس نیست یا قابل‌خواندن نیست"
         } else {
-            "SHA-256 گواهی امضاکننده:\\n" + signerFingerprints.joinToString("\\n")
+            "SHA-256 گواهی امضاکننده:\n" + signerFingerprints.joinToString("\n")
         }
-        "نام برنامه: $label\\nشناسه بسته: ${info.packageName}\\nمجوزهای درخواستی: ${permissions.size}\\nمجوزهای حساس برای بازبینی: ${sensitive.size}\\n${sensitive.joinToString("\\n")}\\nSHA-256 فایل: $hash\\n$signatureSummary\\n\\nاثر انگشت گواهی فقط اطلاعات هویتی امضاست و به‌تنهایی معتبر یا امن بودن ناشر را تأیید نمی‌کند. این گزارش تشخیص قطعی بدافزار نیست."
+        "نام برنامه: $label\\nشناسه بسته: ${info.packageName}\\nمجوزهای درخواستی: ${permissions.size}\\nمجوزهای حساس برای بازبینی: ${sensitive.size}\\n${sensitive.joinToString("\n")}\\nSHA-256 فایل: $hash\\n$signatureSummary\\n\\nاثر انگشت گواهی فقط اطلاعات هویتی امضاست و به‌تنهایی معتبر یا امن بودن ناشر را تأیید نمی‌کند. این گزارش تشخیص قطعی بدافزار نیست."
     } catch (_: Exception) {
         "بررسی فایل انجام نشد. مطمئن شو فایل APK معتبر و قابل‌خواندن است."
     } finally {
