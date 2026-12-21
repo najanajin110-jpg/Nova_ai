@@ -1,0 +1,35 @@
+name: Cloudflare Worker checks
+
+on:
+  push:
+    paths:
+      - "shieldnova/api/**"
+      - ".github/workflows/worker-check.yml"
+  pull_request:
+    paths:
+      - "shieldnova/api/**"
+      - ".github/workflows/worker-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shieldnova/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Cloudflare Worker type definitions
+        run: npm install --no-save typescript @cloudflare/workers-types
+      - name: Type-check Worker
+        run: ./node_modules/.bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --types @cloudflare/workers-types --skipLibCheck src/index.ts
