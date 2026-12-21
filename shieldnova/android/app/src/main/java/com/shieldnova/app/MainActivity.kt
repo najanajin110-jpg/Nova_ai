@@ -195,28 +195,74 @@ private fun HomeScreen(
     modifier: Modifier, licenseStatus: String, scanMessage: String,
     onScan: () -> Unit, onPerformanceHelp: () -> Unit, performance: String
 ) {
-    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Card(shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-            Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("مرکز امنیت ShieldNova", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("بررسی اولیه برنامه‌ها، فایل‌ها و نشانه‌های مشکوک", color = MaterialTheme.colorScheme.onSurface.copy(alpha = .78f))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primary.copy(alpha = .14f)) {
-                        Text("● آماده بررسی", modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+    var menuOpen by remember { mutableStateOf(false) }
+    val neon = androidx.compose.ui.graphics.Color(0xFF45F5E2)
+    val violet = androidx.compose.ui.graphics.Color(0xFF9B7BFF)
+    Column(modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("مرکز فرماندهی", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("برای نمایش ابزارهای امنیتی، هسته مرکزی را لمس کن", color = MaterialTheme.colorScheme.onBackground.copy(alpha = .7f), style = MaterialTheme.typography.bodySmall)
+        Box(Modifier.fillMaxWidth().height(342.dp), contentAlignment = Alignment.Center) {
+            // Radial menu actions
+            if (menuOpen) {
+                NeonMenuItem("اسکن امنیتی", "◉", neon, Modifier.align(Alignment.TopCenter).offset(y = 8.dp), onScan)
+                NeonMenuItem("بررسی لینک", "↗", violet, Modifier.align(Alignment.CenterStart).offset(x = 2.dp, y = 8.dp)) { menuOpen = false; /* link tab is available below */ }
+                NeonMenuItem("اشتراک", "◇", neon, Modifier.align(Alignment.CenterEnd).offset(x = (-2).dp, y = 8.dp)) { menuOpen = false }
+                NeonMenuItem("خرید", "＋", violet, Modifier.align(Alignment.BottomCenter).offset(y = (-8).dp)) { menuOpen = false }
+            }
+            Surface(
+                onClick = { menuOpen = !menuOpen },
+                modifier = Modifier.size(142.dp),
+                shape = androidx.compose.foundation.shape.CircleShape,
+                color = androidx.compose.ui.graphics.Color(0xFF102B35),
+                border = androidx.compose.foundation.BorderStroke(2.dp, neon),
+                shadowElevation = 22.dp
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("✦", color = neon, style = MaterialTheme.typography.headlineMedium)
+                        Text(if (menuOpen) "بستن منو" else "SHIELD", color = androidx.compose.ui.graphics.Color.White, fontWeight = FontWeight.Black)
+                        Text(if (menuOpen) "لمس برای جمع‌کردن" else "لمس برای شروع", color = neon, style = MaterialTheme.typography.labelSmall)
                     }
-                    Text("نسخه 0.2.4", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .6f))
                 }
-                Button(onClick = onScan, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) { Text("شروع اسکن امنیتی") }
             }
         }
-        Text("وضعیت دستگاه", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        InfoCard("حافظه و فضای ذخیره‌سازی", performance)
-        Button(onClick = onPerformanceHelp, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
-            Text("⚡ پاک‌سازی حافظه موقت و تازه‌سازی وضعیت")
+        Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("●", color = neon)
+                    Text("هسته امنیتی آماده بررسی", fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.weight(1f))
+                    Text("0.2.5", style = MaterialTheme.typography.labelSmall, color = neon)
+                }
+                Text("وضعیت دستگاه", fontWeight = FontWeight.Bold)
+                Text(performance, style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = onPerformanceHelp, modifier = Modifier.fillMaxWidth()) {
+                    Text("⚡ پاک‌سازی حافظه موقت و تازه‌سازی")
+                }
+            }
         }
-        Text("این عملیات حافظه موقت خود ShieldNova را پاک می‌کند؛ به فایل‌های شخصی یا داده برنامه‌های دیگر دست نمی‌زند.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
         InfoCard("وضعیت اشتراک", licenseStatus)
         InfoCard("آخرین بررسی امنیتی", scanMessage)
+    }
+}
+
+@Composable
+private fun NeonMenuItem(
+    label: String, symbol: String, glow: androidx.compose.ui.graphics.Color,
+    modifier: Modifier, onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.size(width = 104.dp, height = 78.dp),
+        shape = RoundedCornerShape(22.dp),
+        color = androidx.compose.ui.graphics.Color(0xFF142833),
+        border = androidx.compose.foundation.BorderStroke(1.dp, glow),
+        shadowElevation = 12.dp
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Text(symbol, color = glow, style = MaterialTheme.typography.titleLarge)
+            Text(label, color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+        }
     }
 }
 
