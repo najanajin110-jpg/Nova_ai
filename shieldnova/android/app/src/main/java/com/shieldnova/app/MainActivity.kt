@@ -554,7 +554,8 @@ private fun NeonMenuItem(
 }
 
 @Composable
-private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, findings: List<ScanFinding>, message: String, history: List<String>, apkResult: String, checkingApk: Boolean, onPickApk: () -> Unit, onScan: () -> Unit) {
+private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, findings: List<ScanFinding>, message: String, history: List<String>, apkResult: String, checkingApk: Boolean, hasSelectedApk: Boolean, cloudResult: String?, cloudScanning: Boolean, onPickApk: () -> Unit, onCloudScan: () -> Unit, onScan: () -> Unit) {
+    var showCloudConsent by remember { mutableStateOf(false) }
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("اسکن برنامه‌ها", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("مجوزهای حساس برنامه‌های نصب‌شده به‌صورت محلی بررسی می‌شوند.")
@@ -566,7 +567,22 @@ private fun ScanScreen(modifier: Modifier, scanning: Boolean, done: Boolean, fin
                     Text(if (checkingApk) "در حال بررسی…" else "انتخاب فایل APK از گوشی")
                 }
                 Text(apkResult, style = MaterialTheme.typography.bodySmall)
+                if (hasSelectedApk) {
+                    OutlinedButton(onClick = { showCloudConsent = true }, enabled = !cloudScanning, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (cloudScanning) "در حال اسکن ابری…" else "اسکن با موتور ClamAV ابری")
+                    }
+                }
+                cloudResult?.let { InfoCard("نتیجه موتور ClamAV", it) }
             }
+        }
+        if (showCloudConsent) {
+            AlertDialog(
+                onDismissRequest = { showCloudConsent = false },
+                title = { Text("رضایت برای ارسال APK") },
+                text = { Text("با تأیید، کل فایل APK انتخاب‌شده از طریق اتصال HTTPS به سرور اسکن ShieldNova فرستاده می‌شود تا ClamAV آن را بررسی کند. فایل فقط موقتاً روی سرور نگهداری و پس از اسکن حذف می‌شود. نام اصلی فایل در گزارش ذخیره نمی‌شود. نتیجه ممکن است مثبت یا منفی کاذب داشته باشد و پاک بودن، امنیت قطعی را تضمین نمی‌کند. بدون تأیید تو هیچ فایلی ارسال نمی‌شود.") },
+                confirmButton = { TextButton(onClick = { showCloudConsent = false; onCloudScan() }) { Text("تأیید و ارسال فایل") } },
+                dismissButton = { TextButton(onClick = { showCloudConsent = false }) { Text("انصراف") } }
+            )
         }
         Button(onClick = onScan, enabled = !scanning, modifier = Modifier.fillMaxWidth().height(50.dp)) {
             Text(if (scanning) "در حال اسکن…" else "اسکن دوباره")
