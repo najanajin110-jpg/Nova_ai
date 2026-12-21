@@ -5,6 +5,8 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Build
 import android.app.ActivityManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.content.Intent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -193,6 +195,10 @@ private fun TurboJetScreen(modifier: Modifier) {
     var messageResult by remember { mutableStateOf<String?>(null) }
     var monitoring by remember { mutableStateOf(false) }
     var monitorStatus by remember { mutableStateOf("پایش خاموش است.") }
+    var networkStatus by remember { mutableStateOf(readNetworkSecuritySnapshot(context)) }
+    var urlInput by remember { mutableStateOf("") }
+    var urlResult by remember { mutableStateOf<String?>(null) }
+    val history = remember { loadScanHistory(context) }
 
     DisposableEffect(context, monitoring) {
         if (!monitoring) {
@@ -227,7 +233,11 @@ private fun TurboJetScreen(modifier: Modifier) {
 
     Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("TurboJet Security Engine", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
-        Text("اسکن محلی چندسطحی، بررسی پیام‌های مشکوک و پایش رویدادهای برنامه‌ها.")
+        Text("مرکز ترکیبی آنتی‌ویروس، تحلیل هوشمند و محافظت رویدادمحور.")
+        val score = (100 - scanResult.size * 4).coerceIn(20, 100)
+        InfoCard("Nova Security Score · $score/100", if (scanResult.isEmpty()) "امتیاز پایه تا پایان اسکن؛ برای ارزیابی دقیق‌تر اسکن را اجرا کن." else "برآورد آزمایشی بر اساس ${scanResult.size} مورد نیازمند بازبینی مجوزها. این امتیاز گواه امن بودن دستگاه نیست.")
+        InfoCard("NetShield · وضعیت اتصال", networkStatus)
+        OutlinedButton(onClick = { networkStatus = readNetworkSecuritySnapshot(context) }, modifier = Modifier.fillMaxWidth()) { Text("به‌روزرسانی وضعیت شبکه") }
         Text("حالت اسکن", fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = mode == "quick", onClick = { mode = "quick" }, label = { Text("فوری") })
@@ -263,6 +273,11 @@ private fun TurboJetScreen(modifier: Modifier) {
             }
         }
         Divider()
+        Text("Link Hunter · تحلیل نشانه‌های لینک", fontWeight = FontWeight.Bold)
+        OutlinedTextField(urlInput, { urlInput = it }, modifier = Modifier.fillMaxWidth(), label = { Text("دامنه یا لینک مشکوک") }, singleLine = true)
+        Button(onClick = { urlResult = assessUrl(urlInput) }, enabled = urlInput.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("تحلیل لینک") }
+        urlResult?.let { InfoCard("گزارش لینک", it) }
+        Divider()
         Text("آنتی‌اسپم و ضد فیشینگ پیام", fontWeight = FontWeight.Bold)
         OutlinedTextField(message, { message = it }, modifier = Modifier.fillMaxWidth(), minLines = 3, label = { Text("متن پیام یا لینک مشکوک را اینجا وارد کن") })
         Button(onClick = { messageResult = assessMessage(message) }, enabled = message.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
@@ -276,9 +291,30 @@ private fun TurboJetScreen(modifier: Modifier) {
             Text(if (monitoring) "فعال" else "خاموش")
         }
         InfoCard("وضعیت پایش", monitorStatus)
+        if (history.isNotEmpty()) {
+            Text("Threat History · آخرین اسکن‌ها", fontWeight = FontWeight.Bold)
+            history.take(5).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+        }
         Text("محدودیت فنی: پایش این نسخه فقط رویداد نصب و حذف برنامه‌ها را هنگام فعال بودن صفحه دریافت می‌کند؛ اندروید اجازه نظارت نامحدود و مخفی بر همه فعالیت‌ها یا پیامک‌ها را به برنامه عادی نمی‌دهد.", style = MaterialTheme.typography.bodySmall)
         Text("موتور فعلی از تحلیل محلی مجوزها و الگوهای متنی استفاده می‌کند. برای تشخیص واقعی بدافزار و اعتبارسنجی زنده لینک‌ها باید موتور امضای معتبر و سرویس اطلاعات تهدیدات امن اضافه و جداگانه آزمایش شود.", style = MaterialTheme.typography.bodySmall)
     }
+}
+
+private fun readNetworkSecuritySnapshot(context: Context): String {
+    return try {
+        val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = manager.activeNetwork ?: return "اتصال فعالی شناسایی نشد."
+        val caps = manager.getNetworkCapabilities(network) ?: return "جزئیات اتصال در دسترس نیست."
+        val transport = when {
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi‑Fi"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "داده همراه"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
+            else -> "شبکه دیگر"
+        }
+        val validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        val vpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+        "نوع اتصال: $transport\\nتأیید دسترسی اینترنت توسط اندروید: ${if (validated) "بله" else "خیر/نامشخص"}\\nVPN فعال: ${if (vpn) "بله" else "خیر"}\\nاین بررسی فقط وضعیت اتصال را می‌خواند؛ امن یا مخرب بودن شبکه و ترافیک را تحلیل نمی‌کند."
+    } catch (_: Exception) { "خواندن وضعیت شبکه ممکن نشد." }
 }
 
 private fun assessMessage(raw: String): String {
