@@ -34,3 +34,37 @@ Set `SCANNER_URL` to the private or HTTPS base URL of this service and add the `
 - `POST /scan`: multipart field `file`; requires the two consent/auth headers.
 
 Do not deploy this scanner publicly without a long random token, HTTPS, resource limits, and a configured Cloudflare proxy.
+
+## Free-host deployment target: Altare Always Free
+
+The selected free tier currently advertises one always-on server with a shared pool of 4 GiB RAM, 125% CPU, and 15 GiB disk, with no trial expiry or payment details. It has no uptime SLA, and its resource limits or availability can change. Keep the scanner's use modest and never treat an unavailable service as a clean scan.
+
+Altare's terms require a parent or guardian's permission for anyone under 18. A parent or guardian must review and approve the account and service setup before it is used.
+
+### Publish the image
+
+The repository workflow `.github/workflows/scanner-publish.yml` builds the scanner for `linux/amd64` and publishes a private GitHub Container Registry image after changes to `shieldnova/scanner/**` on `shieldnova-completion` (or a manual workflow run):
+
+`ghcr.io/najanajin110-jpg/shieldnova-clamav:latest`
+
+Wait for the **Publish ShieldNova scanner image** workflow to succeed. The package is private; do not make it public just to avoid registry authentication. In GitHub, create a narrowly scoped package-read token for the adult-managed deployment, and enter the GitHub username and that token in Altare's private-registry settings. Never paste registry tokens into chat, source files, or app logs.
+
+### Create the Docker App
+
+In Altare Console, create a Docker App using the image above and the private-registry credentials. Configure:
+
+- Port: `8080` (HTTPS is provided by the platform).
+- Memory: the full `4096 MiB` free pool for this one app.
+- CPU: up to the included `125%`.
+- Disk: leave room for the image and ClamAV signature database within the included `15 GiB`.
+- Environment variable: `SCANNER_TOKEN`, a unique random secret of at least 32 characters.
+
+Do not create a paid instance, enable a paid upgrade, or add billing details. If the console does not offer the stated free resources, stop rather than selecting a paid size. Keep `/tmp/clamav-upload` ephemeral; do not persist uploaded APKs.
+
+After creation, wait for the initial ClamAV signature download to finish and confirm `GET /health` returns HTTP 200 with an engine version. The platform's HTTPS app URL becomes `SCANNER_URL` in the Cloudflare Worker.
+
+### Connect Cloudflare
+
+Set the Worker variable `SCANNER_URL` to the app's HTTPS base URL and set the Worker secret `SCANNER_TOKEN` to the exact same secret configured on the scanner. Apply D1 migration `migrations/0002_scan_rate_limits.sql` if it has not already been applied. Only then should `POST /scan/apk` be expected to work.
+
+Never send the secret to anyone or commit it. The scanner must return unavailable until ClamAV signatures are loaded; a failed health check is not a clean verdict.
