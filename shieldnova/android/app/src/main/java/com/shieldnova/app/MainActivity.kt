@@ -253,7 +253,7 @@ private fun TurboJetScreen(modifier: Modifier) {
                         scanInstalledApps(context.packageManager, context.packageName, mode)
                     }
                     scanResult = result
-                    scanStatus = "بررسی تمام شد: \${result.size} برنامه دارای ترکیب مجوز نیازمند بازبینی‌اند. این نتیجه تشخیص قطعی بدافزار نیست."
+                    scanStatus = "بررسی تمام شد: ${result.size} برنامه دارای ترکیب مجوز نیازمند بازبینی‌اند. این نتیجه تشخیص قطعی بدافزار نیست."
                     scanning = false
                 }
             },
@@ -267,7 +267,7 @@ private fun TurboJetScreen(modifier: Modifier) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(finding.appName, fontWeight = FontWeight.Bold)
                     Text(finding.packageName, style = MaterialTheme.typography.bodySmall)
-                    Text("\${finding.risk} · \${finding.sensitivePermissionCount} مجوز حساس", color = MaterialTheme.colorScheme.primary)
+                    Text("${finding.risk} · ${finding.sensitivePermissionCount} مجوز حساس", color = MaterialTheme.colorScheme.primary)
                     Text(finding.reasons, style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -327,7 +327,7 @@ private fun assessMessage(raw: String): String {
     if (credential.any { it in text }) flags += "درخواست یا اشاره به رمز و کد تأیید دیده شد"
     if (payment.any { it in text }) flags += "عبارت‌های مالی یا وعده جایزه دیده شد"
     val urlMatches = Regex("""(?i)\b(?:https?://|www\.)[^\s]+""").findAll(raw).map { it.value }.toList()
-    if (urlMatches.isNotEmpty()) flags += "پیام شامل \${urlMatches.size} نشانی وب است؛ دامنه‌ها را جداگانه بررسی کن"
+    if (urlMatches.isNotEmpty()) flags += "پیام شامل ${urlMatches.size} نشانی وب است؛ دامنه‌ها را جداگانه بررسی کن"
     if (Regex("""(?i)\b\d{4,8}\b""").containsMatchIn(raw) && credential.any { it in text }) flags += "ترکیب عدد کوتاه و عبارت کد تأیید مشاهده شد"
     return if (flags.isEmpty()) {
         "الگوی آشکار اسپم در متن پیدا نشد؛ این پیام تضمین‌شده امن نیست."
