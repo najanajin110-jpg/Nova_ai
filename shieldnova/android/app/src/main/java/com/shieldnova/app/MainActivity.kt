@@ -518,7 +518,7 @@ private fun HomeScreen(
                     Text("●", color = neon)
                     Text("مرکز ارزیابی امنیت دستگاه", fontWeight = FontWeight.Bold)
                     Spacer(Modifier.weight(1f))
-                    Text("0.5.0", style = MaterialTheme.typography.labelSmall, color = neon)
+                    Text("0.6.0", style = MaterialTheme.typography.labelSmall, color = neon)
                 }
                 Text("وضعیت دستگاه", fontWeight = FontWeight.Bold)
                 Text(performance, style = MaterialTheme.typography.bodySmall)
