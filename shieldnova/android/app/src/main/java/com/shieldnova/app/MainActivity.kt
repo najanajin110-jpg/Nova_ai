@@ -58,6 +58,7 @@ private fun ShieldNovaApp() {
     var scanDone by remember { mutableStateOf(false) }
     var findings by remember { mutableStateOf<List<ScanFinding>>(emptyList()) }
     var scanMessage by remember { mutableStateOf("هنوز اسکن انجام نشده است.") }
+    var performanceStatus by remember { mutableStateOf(readPerformanceSnapshot(context)) }
     var urlInput by remember { mutableStateOf("") }
     var urlResult by remember { mutableStateOf<String?>(null) }
     var customerName by remember { mutableStateOf("") }
@@ -108,13 +109,9 @@ private fun ShieldNovaApp() {
                     Modifier.padding(padding), licenseStatus, scanMessage,
                     onScan = { selectedTab = 1 },
                     onPerformanceHelp = {
-                        try {
-                            context.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
-                        } catch (_: Exception) {
-                            context.startActivity(Intent(Settings.ACTION_SETTINGS))
-                        }
+                        performanceStatus = cleanAppCacheAndRefresh(context)
                     },
-                    performance = readPerformanceSnapshot(context)
+                    performance = performanceStatus
                 )
                 1 -> ScanScreen(Modifier.padding(padding), isScanning, scanDone, findings, scanMessage, apkResult, isCheckingApk, onPickApk = { apkPicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream")) }, onScan = {
                     scope.launch {
@@ -199,20 +196,27 @@ private fun HomeScreen(
     onScan: () -> Unit, onPerformanceHelp: () -> Unit, performance: String
 ) {
     Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-            Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("وضعیت محافظت", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("بررسی اولیه برنامه‌ها و فایل‌های انتخابی", color = MaterialTheme.colorScheme.onSurface.copy(alpha = .8f))
-                Button(onClick = onScan, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("شروع اسکن امنیتی") }
+        Card(shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Column(Modifier.fillMaxWidth().padding(22.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("مرکز امنیت ShieldNova", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("بررسی اولیه برنامه‌ها، فایل‌ها و نشانه‌های مشکوک", color = MaterialTheme.colorScheme.onSurface.copy(alpha = .78f))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primary.copy(alpha = .14f)) {
+                        Text("● آماده بررسی", modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+                    }
+                    Text("نسخه 0.2.4", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .6f))
+                }
+                Button(onClick = onScan, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) { Text("شروع اسکن امنیتی") }
             }
         }
-        InfoCard("وضعیت حافظه و عملکرد", performance)
-        OutlinedButton(onClick = onPerformanceHelp, modifier = Modifier.fillMaxWidth().height(50.dp)) {
-            Text("کمک به رفع کندی گوشی و مدیریت حافظه")
+        Text("وضعیت دستگاه", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        InfoCard("حافظه و فضای ذخیره‌سازی", performance)
+        Button(onClick = onPerformanceHelp, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
+            Text("⚡ پاک‌سازی حافظه موقت و تازه‌سازی وضعیت")
         }
+        Text("این عملیات حافظه موقت خود ShieldNova را پاک می‌کند؛ به فایل‌های شخصی یا داده برنامه‌های دیگر دست نمی‌زند.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
         InfoCard("وضعیت اشتراک", licenseStatus)
-        InfoCard("آخرین بررسی", scanMessage)
-        Text("این ابزار نمی‌تواند هنگ کامل سیستم‌عامل را از داخل برنامه برطرف کند یا برنامه‌های دیگر را به‌زور ببندد. برای آزادسازی فضا، تنظیمات خود اندروید باز می‌شود.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
+        InfoCard("آخرین بررسی امنیتی", scanMessage)
     }
 }
 
@@ -273,6 +277,20 @@ private fun InfoCard(title: String, body: String) {
     }
 }
 
+
+private fun cleanAppCacheAndRefresh(context: android.content.Context): String {
+    return try {
+        val cache = context.cacheDir
+        val before = cache.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+        cache.listFiles()?.forEach { child -> child.deleteRecursively() }
+        System.gc()
+        val freedMb = before / (1024L * 1024L)
+        val snapshot = readPerformanceSnapshot(context)
+        "پاک‌سازی حافظه موقت برنامه انجام شد.\nفضای آزادشده از کش برنامه: ${freedMb} MB\n\n$snapshot"
+    } catch (_: Exception) {
+        "پاک‌سازی کامل نشد؛ دوباره تلاش کن.\n\n${readPerformanceSnapshot(context)}"
+    }
+}
 
 private fun readPerformanceSnapshot(context: android.content.Context): String {
     return try {
