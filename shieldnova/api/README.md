@@ -4,7 +4,7 @@ Cloudflare Worker for licensing and order management. APK malware scanning is pr
 
 ## APK scan route
 
-`POST /scan/apk` accepts multipart form data with one `file` field. It requires `X-Scan-Consent: true`, accepts only `.apk` files up to 30 MiB, and applies a five-requests-per-minute per-source-IP limit. D1 stores only a salted SHA-256 hash of the source IP and the rolling window counter, not the raw IP or file contents.
+`POST /scan/apk` accepts multipart form data with one `file` field. It requires `X-Scan-Consent: true`, accepts only `.apk` files up to 30 MiB, and applies a five-requests-per-minute per-source-IP limit. D1 stores only a salted SHA-256 hash of the source IP and the rolling window counter, not the raw IP or file contents. Hashed rate-limit rows older than 24 hours are purged during subsequent scan requests.
 
 The Worker forwards the selected APK to the isolated scanner over HTTPS using a server-side `SCANNER_TOKEN`. It renames the forwarded multipart filename to `selected.apk`. The token is never shipped in the Android client.
 
