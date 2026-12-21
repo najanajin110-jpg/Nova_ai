@@ -45,12 +45,19 @@ import java.security.MessageDigest
 import java.io.File
 import java.util.zip.ZipFile
 import android.net.Uri
+import androidx.work.Worker
+import androidx.work.WorkerParameters
+import androidx.work.WorkManager
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.ExistingPeriodicWorkPolicy
+import java.util.concurrent.TimeUnit
 
 private const val API_BASE = "https://shieldnova-api.shieldguard-app.workers.dev"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        schedulePeriodicSecurityReview(this)
         setContent { ShieldNovaApp() }
     }
 }
@@ -827,4 +834,26 @@ private fun activateLicense(code: String, deviceId: String): String {
             json.optString("error", "فعال‌سازی انجام نشد.")
         }
     } catch (_: Exception) { "ارتباط با سرور برقرار نشد؛ اینترنت را بررسی کنید." }
+}
+
+
+class PeriodicSecurityReviewWorker(appContext: Context, params: WorkerParameters) : Worker(appContext, params) {
+    override fun doWork(): Result = try {
+        val findings = scanInstalledApps(applicationContext.packageManager, applicationContext.packageName, "quick")
+        val prefs = applicationContext.getSharedPreferences("shieldnova_security", Context.MODE_PRIVATE)
+        val stamp = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
+        val line = "${stamp} — بررسی زمان‌بندی‌شده: ${findings.size} مورد نیازمند بازبینی مجوز"
+        val old = prefs.getString("scan_history", "").orEmpty()
+        val next = (listOf(line) + old.split("\\n").filter { it.isNotBlank() }).take(30).joinToString("\\n")
+        prefs.edit().putString("scan_history", next).apply()
+        Result.success()
+    } catch (_: Exception) { Result.retry() }
+}
+
+private fun schedulePeriodicSecurityReview(context: Context) {
+    val request = PeriodicWorkRequestBuilder<PeriodicSecurityReviewWorker>(24, TimeUnit.HOURS)
+        .addTag("shieldnova-periodic-review").build()
+    WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+        "shieldnova-daily-security-review", ExistingPeriodicWorkPolicy.KEEP, request
+    )
 }
