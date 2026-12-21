@@ -5,5 +5,5 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "shieldnova"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "071146a0-c8c3-40bd-906d-62e318cda5cb"
 migrations_dir = "migrations"
