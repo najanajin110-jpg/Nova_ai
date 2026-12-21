@@ -59,3 +59,15 @@ These checks are triage aids, not malware verdicts. A SHA-256 value is useful fo
 - Results are stored in the existing local scan-history store. Android may defer periodic work due to battery and system scheduling policies.
 - This scheduled task reviews package permission metadata only. It does not inspect app-private files, network packets, process behavior, or ransomware activity, and it is not a malware verdict.
 - APK selection remains user-initiated through the Android document picker; the archive is inspected statically and never executed.
+
+
+## Security integration work — completion branch
+
+- Added an online domain check through Quad9 Secure DNS-over-HTTPS. The app sends the hostname (not the full URL path or message body) to Quad9 and interprets Quad9's documented blocked-domain NXDOMAIN response. A successful DNS resolution is **not** a safety verdict; unknown, unavailable, and non-blocked responses must not be treated as proof that a site is safe.
+- Added an optional shortcut to Android Private DNS settings. A user can manually select the provider-hostname mode and enter `dns.quad9.net` to apply Quad9's threat-blocking resolver at the device DNS layer. ShieldNova does not change system DNS settings without user action.
+- Added opt-in notification permission flow for scan alerts. Manual and scheduled permission reviews can notify when review findings exist; findings are heuristic and may be false positives.
+- Existing WorkManager review remains best-effort and may be deferred by Android. Package install/remove observation remains foreground-only; it is not a continuous VPN or packet-inspection service.
+- APK inspection remains bounded static inspection (archive structure, DEX marker strings, requested permissions, SHA-256 and signer-certificate fingerprint). It does not run the APK, match a maintained malware signature database, or establish that the app is safe.
+- The local analysis is deterministic heuristic triage, not a trained on-device AI model. No user messages or APK contents are uploaded for this analysis.
+- ClamAV is not embedded in this Android client. Its documented/tested platforms are desktop/server operating systems, and libclamav is GPL-2.0 licensed; embedding it in a closed-source distributed Android client requires a separate licensing and architecture review. A production signature engine remains a distinct integration task.
+- Quad9 provides domain-level DNS threat blocking, not full URL/path reputation, file scanning, packet inspection, or universal phishing detection. Private DNS setup is optional and must be confirmed by the device owner in Android settings.
