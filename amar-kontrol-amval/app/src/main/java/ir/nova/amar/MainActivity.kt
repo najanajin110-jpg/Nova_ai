@@ -66,7 +66,7 @@ class MainActivity : Activity() {
             gravity = if (isEnglish) Gravity.START else Gravity.END
             layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         }
-        scroll.addView(table, android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.RIGHT))
+        scroll.addView(table, android.widget.FrameLayout.LayoutParams(-2, -2, if (isEnglish) Gravity.LEFT else Gravity.RIGHT))
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val bottom = LinearLayout(this).apply { gravity = Gravity.CENTER }
@@ -242,7 +242,7 @@ class MainActivity : Activity() {
                     gravity = Gravity.CENTER
                     textSize = 14f
                     setText(row.getOrElse(ci) { "" })
-                    inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED
+                    inputType = InputType.TYPE_CLASS_TEXT
                     setBackgroundColor(prefs.getInt("cell_color_${ri}_$ci", prefs.getInt("column_color_$ci", prefs.getInt("row_color_$ri", if (ri % 2 == 0) Color.WHITE else Color.rgb(238, 243, 248)))))
                     setPadding(5, 8, 5, 8)
                     setOnLongClickListener {
