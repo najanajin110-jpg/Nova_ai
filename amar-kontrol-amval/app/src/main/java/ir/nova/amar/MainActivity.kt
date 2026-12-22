@@ -24,6 +24,8 @@ class MainActivity : Activity() {
     private var isEnglish = false
     private val fmt = DecimalFormat("#,##0.##")
     private var pendingCsv = ""
+    private var selectedRow = 0
+    private var selectedColumn = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -97,13 +99,14 @@ class MainActivity : Activity() {
 
         val actions = root.getChildAt(2) as LinearLayout
         actions.removeAllViews()
-        button(actions, if (isEnglish) "+ Row" else "＋ ردیف") { rows.add(MutableList(headers.size) { "" }); save(); renderTable() }
-        button(actions, if (isEnglish) "+ Column" else "＋ ستون") { chooseColumnPosition() }
-        button(actions, if (isEnglish) "− Row" else "− ردیف") { if (rows.size > 1) rows.removeAt(rows.lastIndex); save(); renderTable() }
+        button(actions, if (isEnglish) "+ Row" else "＋ ردیف") { val at = (selectedRow + 1).coerceIn(0, rows.size); rows.add(at, MutableList(headers.size) { "" }); selectedRow = at; save(); renderTable() }
+        button(actions, if (isEnglish) "+ Column" else "＋ ستون") { val at = (selectedColumn + 1).coerceIn(0, headers.size); headers.add(at, if (isEnglish) "Column ${headers.size + 1}" else "ستون ${headers.size + 1}"); rows.forEach { it.add(at, "") }; selectedColumn = at; save(); renderTable() }
+        button(actions, if (isEnglish) "− Row" else "− ردیف") { if (rows.size > 1) rows.removeAt(selectedRow.coerceIn(0, rows.lastIndex)); selectedRow = (selectedRow - 1).coerceAtLeast(0); save(); renderTable() }
         button(actions, if (isEnglish) "− Column" else "− ستون") {
             if (headers.size > 1) {
-                headers.removeAt(headers.lastIndex)
-                rows.forEach { if (it.isNotEmpty()) it.removeAt(it.lastIndex) }
+                headers.removeAt(selectedColumn.coerceIn(0, headers.lastIndex))
+                rows.forEach { if (it.isNotEmpty()) it.removeAt(selectedColumn.coerceIn(0, it.lastIndex)) }
+                selectedColumn = (selectedColumn - 1).coerceAtLeast(0)
                 save()
                 renderTable()
             }
@@ -138,6 +141,9 @@ class MainActivity : Activity() {
     private fun header(s: String, index: Int) = EditText(this).apply {
         setText(s)
         setSingleLine(true)
+        isFocusable = true
+        isFocusableInTouchMode = true
+        isClickable = true
         gravity = Gravity.CENTER
         textSize = 13f
         typeface = Typeface.DEFAULT_BOLD
@@ -146,6 +152,7 @@ class MainActivity : Activity() {
         setBackgroundColor(prefs.getInt("column_color_$index", Color.rgb(37, 64, 91)))
         setPadding(6, 12, 6, 12)
         inputType = InputType.TYPE_CLASS_TEXT
+        setOnClickListener { selectedColumn = index }
         setOnLongClickListener {
             chooseColor("column_color_$index") { renderTable() }
             true
@@ -266,9 +273,14 @@ class MainActivity : Activity() {
                 headers.forEachIndexed { ci, _ ->
                     val edit = EditText(this).apply {
                         setSingleLine(true)
+                        isFocusable = true
+                        isFocusableInTouchMode = true
+                        isClickable = true
                         gravity = Gravity.CENTER
                         textSize = 14f
                         setText(row.getOrElse(ci) { "" })
+                        setOnClickListener { selectedRow = ri; selectedColumn = ci }
+                        setOnFocusChangeListener { _, focused -> if (focused) { selectedRow = ri; selectedColumn = ci } }
                         inputType = InputType.TYPE_CLASS_TEXT
                         setBackgroundColor(prefs.getInt("cell_color_${ri}_${ci}", prefs.getInt("column_color_$ci", if (ri % 2 == 0) Color.rgb(255, 250, 235) else Color.rgb(245, 238, 220))))
                         setPadding(5, 8, 5, 8)
@@ -347,10 +359,10 @@ class MainActivity : Activity() {
         rows.forEachIndexed { ri, row ->
             (table.getChildAt(ri + 1) as? LinearLayout)?.let { line ->
                 (line.getChildAt(1) as? TextView)?.text =
-                    fmt.format(row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 })
+                    fmt.format(row.sumOf { it.toDoubleOrNull() ?: 0.0 })
             }
         }
-        val total = rows.sumOf { row -> row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 } }
+        val total = rows.sumOf { row -> row.sumOf { it.toDoubleOrNull() ?: 0.0 } }
         (table.getChildAt(table.childCount - 1) as? TextView)?.text =
             (if (isEnglish) "Grand Total:  " else "جمع کل:  ") + fmt.format(total)
     }
