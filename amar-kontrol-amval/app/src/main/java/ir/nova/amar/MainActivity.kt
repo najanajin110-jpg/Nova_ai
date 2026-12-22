@@ -236,7 +236,7 @@ class MainActivity : Activity() {
 
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            layoutDirection = View.LAYOUT_DIRECTION_RTL
             gravity = Gravity.RIGHT
         }
         top.addView(dataStrip { content ->
@@ -265,7 +265,7 @@ class MainActivity : Activity() {
         rows.forEachIndexed { ri, row ->
             val line = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
-                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                layoutDirection = View.LAYOUT_DIRECTION_RTL
                 gravity = Gravity.RIGHT
                 setBackgroundColor(prefs.getInt("row_color_$ri", Color.rgb(238, 190, 55)))
             }
