@@ -112,6 +112,7 @@ class MainActivity : Activity() {
         bottom.removeAllViews()
         button(bottom, if (isEnglish) "Export Excel" else "خروجی اکسل") { exportCsv() }
         button(bottom, if (isEnglish) "Share Image" else "تصویر و اشتراک") { exportImage() }
+        button(bottom, if (isEnglish) "Table Color" else "رنگ جدول") { chooseColor("table_color") { renderTable() } }
         renderTable()
     }
 
@@ -141,9 +142,13 @@ class MainActivity : Activity() {
         typeface = Typeface.DEFAULT_BOLD
         setTextColor(Color.WHITE)
         setHintTextColor(Color.LTGRAY)
-        setBackgroundColor(Color.rgb(37, 64, 91))
+        setBackgroundColor(prefs.getInt("column_color_$index", Color.rgb(37, 64, 91)))
         setPadding(6, 12, 6, 12)
         inputType = InputType.TYPE_CLASS_TEXT
+        setOnLongClickListener {
+            chooseColor("column_color_$index") { renderTable() }
+            true
+        }
         addTextChangedListener(object : android.text.TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -151,6 +156,29 @@ class MainActivity : Activity() {
             }
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
+    }
+
+
+    private fun chooseColor(key: String, onChanged: () -> Unit) {
+        val labels = if (isEnglish)
+            arrayOf("White", "Light gray", "Light blue", "Blue", "Light green", "Green", "Light yellow", "Yellow", "Pink", "Purple", "Dark navy", "Reset")
+        else
+            arrayOf("سفید", "خاکستری روشن", "آبی روشن", "آبی", "سبز روشن", "سبز", "زرد روشن", "زرد", "صورتی", "بنفش", "سرمه‌ای", "بازگشت به رنگ پیش‌فرض")
+        val colors = intArrayOf(
+            Color.WHITE, Color.rgb(238, 238, 238), Color.rgb(210, 230, 250),
+            Color.rgb(90, 150, 220), Color.rgb(215, 240, 220), Color.rgb(90, 170, 115),
+            Color.rgb(255, 248, 200), Color.rgb(245, 210, 90), Color.rgb(250, 215, 225),
+            Color.rgb(190, 160, 220), Color.rgb(37, 64, 91), Color.TRANSPARENT
+        )
+        AlertDialog.Builder(this)
+            .setTitle(if (isEnglish) "Choose a color" else "انتخاب رنگ")
+            .setItems(labels) { _, which ->
+                if (which == colors.lastIndex) prefs.edit().remove(key).apply()
+                else prefs.edit().putInt(key, colors[which]).apply()
+                onChanged()
+            }
+            .setNegativeButton(if (isEnglish) "Cancel" else "انصراف", null)
+            .show()
     }
 
     private fun editTextDialog(title: String, initial: String, onSave: (String) -> Unit) {
@@ -173,6 +201,7 @@ class MainActivity : Activity() {
 
     private fun renderTable() {
         table.removeAllViews()
+        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(247, 248, 250)))
         table.layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         table.gravity = if (isEnglish) Gravity.START else Gravity.END
 
@@ -184,7 +213,7 @@ class MainActivity : Activity() {
         top.addView(TextView(this).apply {
             text = prefs.getString("row_total_label", if (isEnglish) "Row Total" else "جمع ردیف")
             gravity = Gravity.CENTER; textSize = 13f; typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(37, 64, 91)); setPadding(8, 14, 8, 14)
+            setTextColor(Color.WHITE); setBackgroundColor(prefs.getInt("row_total_color", Color.rgb(37, 64, 91))); setPadding(8, 14, 8, 14)
         }, cellParams())
         table.addView(top)
         top.getChildAt(headers.size)?.let { totalHeader ->
@@ -196,6 +225,9 @@ class MainActivity : Activity() {
                 }
                 true
             }
+        }
+        top.getChildAt(headers.size)?.setOnClickListener {
+            chooseColor("row_total_color") { renderTable() }
         }
 
         rows.forEachIndexed { ri, row ->
@@ -211,8 +243,12 @@ class MainActivity : Activity() {
                     setText(row.getOrElse(ci) { "" })
                     inputType = if (ci == 0) InputType.TYPE_CLASS_TEXT
                     else InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED
-                    setBackgroundColor(if (ri % 2 == 0) Color.WHITE else Color.rgb(238, 243, 248))
+                    setBackgroundColor(prefs.getInt("cell_color_${ri}_$ci", prefs.getInt("column_color_$ci", if (ri % 2 == 0) Color.WHITE else Color.rgb(238, 243, 248))))
                     setPadding(5, 8, 5, 8)
+                    setOnLongClickListener {
+                        chooseColor("cell_color_${ri}_$ci") { renderTable() }
+                        true
+                    }
                     addTextChangedListener(object : android.text.TextWatcher {
                         override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -233,8 +269,12 @@ class MainActivity : Activity() {
                 textSize = 14f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(Color.rgb(20, 92, 70))
-                setBackgroundColor(Color.rgb(225, 241, 235))
+                setBackgroundColor(prefs.getInt("row_sum_color_$ri", Color.rgb(225, 241, 235)))
                 setPadding(8, 14, 8, 14)
+                setOnLongClickListener {
+                    chooseColor("row_sum_color_$ri") { renderTable() }
+                    true
+                }
             }, cellParams())
             table.addView(line)
         }
