@@ -55,9 +55,17 @@ class MainActivity : Activity() {
         val actions = LinearLayout(this).apply { gravity = Gravity.CENTER }
         root.addView(actions)
 
-        val scroll = HorizontalScrollView(this)
-        table = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        scroll.addView(table)
+        val scroll = HorizontalScrollView(this).apply {
+            fillViewport = true
+            isHorizontalScrollBarEnabled = true
+            layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+        }
+        table = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = if (isEnglish) Gravity.START else Gravity.END
+            layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+        }
+        scroll.addView(table, HorizontalScrollView.LayoutParams(-1, -2))
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val bottom = LinearLayout(this).apply { gravity = Gravity.CENTER }
@@ -70,7 +78,13 @@ class MainActivity : Activity() {
     private fun renderScreen() {
         val direction = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         root.layoutDirection = direction
-        root.getChildAt(0).let { (it as TextView).text = if (isEnglish) "▦  Property Control Statistics" else "▦  آمار کنترل اموال" }
+        root.getChildAt(0).let { titleView ->
+            (titleView as TextView).text = prefs.getString("table_title", if (isEnglish) "▦  Property Control Statistics" else "▦  آمار کنترل اموال")
+            titleView.setOnLongClickListener { editTextDialog(if (isEnglish) "Edit table title" else "ویرایش عنوان جدول", titleView.text.toString()) { value ->
+                prefs.edit().putString("table_title", value).apply()
+                titleView.text = value
+            }; true }
+        }
 
         val languageBar = root.getChildAt(1) as LinearLayout
         languageBar.removeAllViews()
@@ -111,14 +125,32 @@ class MainActivity : Activity() {
 
     private fun cellParams() = LinearLayout.LayoutParams(145, -2).apply { setMargins(2, 2, 2, 2) }
 
-    private fun header(s: String) = TextView(this).apply {
-        text = s
+    private fun header(s: String, index: Int) = EditText(this).apply {
+        setText(s)
+        setSingleLine(true)
         gravity = Gravity.CENTER
         textSize = 13f
         typeface = Typeface.DEFAULT_BOLD
         setTextColor(Color.WHITE)
+        setHintTextColor(Color.LTGRAY)
         setBackgroundColor(Color.rgb(37, 64, 91))
-        setPadding(8, 14, 8, 14)
+        setPadding(6, 12, 6, 12)
+        inputType = InputType.TYPE_CLASS_TEXT
+        addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (index in headers.indices) { headers[index] = s.toString(); save() }
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+    }
+
+    private fun editTextDialog(title: String, initial: String, onSave: (String) -> Unit) {
+        val input = EditText(this).apply { setText(initial); setSelection(text.length) }
+        AlertDialog.Builder(this).setTitle(title).setView(input)
+            .setNegativeButton(if (isEnglish) "Cancel" else "انصراف", null)
+            .setPositiveButton(if (isEnglish) "Save" else "ذخیره") { _, _ -> onSave(input.text.toString()) }
+            .show()
     }
 
     private fun shownHeader(value: String): String {
@@ -134,13 +166,18 @@ class MainActivity : Activity() {
     private fun renderTable() {
         table.removeAllViews()
         table.layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+        table.gravity = if (isEnglish) Gravity.START else Gravity.END
 
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         }
-        headers.forEach { top.addView(header(shownHeader(it)), cellParams()) }
-        top.addView(header(if (isEnglish) "Row Total" else "جمع ردیف"), cellParams())
+        headers.forEachIndexed { index, value -> top.addView(header(shownHeader(value), index), cellParams()) }
+        top.addView(TextView(this).apply {
+            text = if (isEnglish) "Row Total" else "جمع ردیف"
+            gravity = Gravity.CENTER; textSize = 13f; typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(37, 64, 91)); setPadding(8, 14, 8, 14)
+        }, cellParams())
         table.addView(top)
 
         rows.forEachIndexed { ri, row ->
