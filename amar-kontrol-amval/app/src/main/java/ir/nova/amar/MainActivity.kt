@@ -1,6 +1,7 @@
 package ir.nova.amar
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.os.Bundle
 import android.graphics.Color
 import android.graphics.Typeface
@@ -56,7 +57,7 @@ class MainActivity : Activity() {
         root.addView(actions)
 
         val scroll = HorizontalScrollView(this).apply {
-            fillViewport = true
+            isFillViewport = true
             isHorizontalScrollBarEnabled = true
             layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         }
@@ -65,7 +66,7 @@ class MainActivity : Activity() {
             gravity = if (isEnglish) Gravity.START else Gravity.END
             layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         }
-        scroll.addView(table, HorizontalScrollView.LayoutParams(-1, -2))
+        scroll.addView(table, android.widget.FrameLayout.LayoutParams(-1, -2))
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val bottom = LinearLayout(this).apply { gravity = Gravity.CENTER }
