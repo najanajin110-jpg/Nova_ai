@@ -430,7 +430,7 @@ class MainActivity : Activity() {
                     Character.digit(ch, 10) in 0..9 -> append(Character.digit(ch, 10))
                     ch == '.' || ch == '٫' -> append('.')
                     ch == '-' || ch == '−' -> append('-')
-                    ch == ',' || ch == '٬' || ch == ' ' || ch == '\\u00A0' -> Unit
+                    ch == ',' || ch == '٬' || ch == ' ' || ch.code == 160 -> Unit
                     else -> Unit
                 }
             }
