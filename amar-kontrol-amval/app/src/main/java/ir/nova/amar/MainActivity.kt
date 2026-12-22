@@ -98,7 +98,7 @@ class MainActivity : Activity() {
         val actions = root.getChildAt(2) as LinearLayout
         actions.removeAllViews()
         button(actions, if (isEnglish) "+ Row" else "＋ ردیف") { rows.add(MutableList(headers.size) { "" }); save(); renderTable() }
-        button(actions, if (isEnglish) "+ Column" else "＋ ستون") { headers.add("ستون ${headers.size + 1}"); rows.forEach { it.add("") }; save(); renderTable() }
+        button(actions, if (isEnglish) "+ Column" else "＋ ستون") { chooseColumnPosition() }
         button(actions, if (isEnglish) "− Row" else "− ردیف") { if (rows.size > 1) rows.removeAt(rows.lastIndex); save(); renderTable() }
         button(actions, if (isEnglish) "− Column" else "− ستون") {
             if (headers.size > 1) {
@@ -202,96 +202,140 @@ class MainActivity : Activity() {
 
     private fun renderTable() {
         table.removeAllViews()
-        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(247, 248, 250)))
-        table.layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
-        table.gravity = if (isEnglish) Gravity.LEFT else Gravity.RIGHT
+        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(238, 190, 55)))
+        table.layoutDirection = View.LAYOUT_DIRECTION_LTR
+        table.gravity = Gravity.RIGHT
+        val railWidth = (92 * resources.displayMetrics.density).toInt()
+        val dataDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+
+        fun dataStrip(build: (LinearLayout) -> Unit): HorizontalScrollView {
+            val strip = HorizontalScrollView(this).apply {
+                isHorizontalScrollBarEnabled = true
+                isFillViewport = false
+                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                setBackgroundColor(prefs.getInt("table_color", Color.rgb(238, 190, 55)))
+            }
+            val content = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutDirection = dataDirection
+            }
+            build(content)
+            strip.addView(content, android.widget.FrameLayout.LayoutParams(-2, -2))
+            return strip
+        }
 
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            gravity = Gravity.RIGHT
         }
-        headers.forEachIndexed { index, value -> top.addView(header(shownHeader(value), index), cellParams()) }
-        top.addView(TextView(this).apply {
+        top.addView(dataStrip { content ->
+            headers.forEachIndexed { index, value -> content.addView(header(shownHeader(value), index), cellParams()) }
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        val totalHeader = TextView(this).apply {
             text = prefs.getString("row_total_label", if (isEnglish) "Row Total" else "جمع ردیف")
-            gravity = Gravity.CENTER; textSize = 13f; typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE); setBackgroundColor(prefs.getInt("row_total_color", Color.rgb(37, 64, 91))); setPadding(8, 14, 8, 14)
-        }, cellParams())
-        table.addView(top)
-        top.getChildAt(headers.size)?.let { totalHeader ->
-            totalHeader.setOnLongClickListener {
-                val current = prefs.getString("row_total_label", if (isEnglish) "Row Total" else "جمع ردیف") ?: ""
-                editTextDialog(if (isEnglish) "Edit row total heading" else "ویرایش عنوان جمع ردیف", current) { value ->
+            gravity = Gravity.CENTER
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+            setBackgroundColor(prefs.getInt("row_total_color", Color.rgb(37, 64, 91)))
+            setPadding(6, 14, 6, 14)
+            setOnLongClickListener {
+                editTextDialog(if (isEnglish) "Edit row total heading" else "ویرایش عنوان جمع ردیف", text.toString()) { value ->
                     prefs.edit().putString("row_total_label", value).apply()
-                    (totalHeader as TextView).text = value
+                    text = value
                 }
                 true
             }
+            setOnClickListener { chooseColor("row_total_color") { renderTable() } }
         }
-        top.getChildAt(headers.size)?.setOnClickListener {
-            chooseColor("row_total_color") { renderTable() }
-        }
+        top.addView(totalHeader, LinearLayout.LayoutParams(railWidth, -2))
+        table.addView(top)
 
         rows.forEachIndexed { ri, row ->
             val line = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
-                layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                gravity = Gravity.RIGHT
+                setBackgroundColor(prefs.getInt("row_color_$ri", Color.rgb(238, 190, 55)))
             }
-            headers.forEachIndexed { ci, _ ->
-                val edit = EditText(this).apply {
-                    setSingleLine(true)
-                    gravity = Gravity.CENTER
-                    textSize = 14f
-                    setText(row.getOrElse(ci) { "" })
-                    inputType = InputType.TYPE_CLASS_TEXT
-                    setBackgroundColor(prefs.getInt("cell_color_${ri}_$ci", prefs.getInt("column_color_$ci", prefs.getInt("row_color_$ri", if (ri % 2 == 0) Color.WHITE else Color.rgb(238, 243, 248)))))
-                    setPadding(5, 8, 5, 8)
-                    setOnLongClickListener {
-                        chooseColor("cell_color_${ri}_$ci") { renderTable() }
-                        true
-                    }
-                    addTextChangedListener(object : android.text.TextWatcher {
-                        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                            if (ri < rows.size && ci < rows[ri].size) {
-                                rows[ri][ci] = s.toString()
-                                updateTotals()
-                                save()
-                            }
+            line.addView(dataStrip { content ->
+                headers.forEachIndexed { ci, _ ->
+                    val edit = EditText(this).apply {
+                        setSingleLine(true)
+                        gravity = Gravity.CENTER
+                        textSize = 14f
+                        setText(row.getOrElse(ci) { "" })
+                        inputType = InputType.TYPE_CLASS_TEXT
+                        setBackgroundColor(prefs.getInt("cell_color_${ri}_${ci}", prefs.getInt("column_color_$ci", if (ri % 2 == 0) Color.rgb(255, 250, 235) else Color.rgb(245, 238, 220))))
+                        setPadding(5, 8, 5, 8)
+                        setOnLongClickListener {
+                            chooseColor("cell_color_${ri}_${ci}") { renderTable() }
+                            true
                         }
-                        override fun afterTextChanged(s: android.text.Editable?) {}
-                    })
+                        addTextChangedListener(object : android.text.TextWatcher {
+                            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                                if (ri < rows.size && ci < rows[ri].size) {
+                                    rows[ri][ci] = s.toString()
+                                    updateTotals()
+                                    save()
+                                }
+                            }
+                            override fun afterTextChanged(s: android.text.Editable?) {}
+                        })
+                    }
+                    content.addView(edit, cellParams())
                 }
-                line.addView(edit, cellParams())
-            }
-            line.addView(TextView(this).apply {
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            val sumCell = TextView(this).apply {
                 tag = "sum$ri"
                 gravity = Gravity.CENTER
                 textSize = 14f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(Color.rgb(20, 92, 70))
-                setBackgroundColor(prefs.getInt("row_sum_color_$ri", Color.rgb(225, 241, 235)))
+                setBackgroundColor(prefs.getInt("row_sum_color_$ri", Color.rgb(215, 235, 205)))
                 setPadding(8, 14, 8, 14)
                 setOnLongClickListener {
                     chooseColor("row_sum_color_$ri") { renderTable() }
                     true
                 }
-            }, cellParams())
+            }
+            line.addView(sumCell, LinearLayout.LayoutParams(railWidth, -2))
             line.setOnLongClickListener {
                 chooseColor("row_color_$ri") { renderTable() }
                 true
             }
             table.addView(line)
         }
-
         table.addView(TextView(this).apply {
             tag = "grand"
             textSize = 18f
             typeface = Typeface.DEFAULT_BOLD
-            gravity = if (isEnglish) Gravity.END else Gravity.START
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
             setTextColor(Color.rgb(25, 48, 75))
+            setBackgroundColor(prefs.getInt("table_color", Color.rgb(238, 190, 55)))
             setPadding(12, 18, 12, 18)
-        })
+        }, LinearLayout.LayoutParams(-1, -2))
         updateTotals()
+    }
+
+    private fun chooseColumnPosition() {
+        val options = mutableListOf<String>()
+        options.add(if (isEnglish) "At beginning" else "ابتدای ستون‌ها")
+        headers.forEach { options.add((if (isEnglish) "After " else "بعد از ") + shownHeader(it)) }
+        options.add(if (isEnglish) "At end" else "انتهای ستون‌ها")
+        AlertDialog.Builder(this)
+            .setTitle(if (isEnglish) "Insert column where?" else "ستون در کدام محل اضافه شود؟")
+            .setItems(options.toTypedArray()) { _, selected ->
+                val insertAt = selected.coerceIn(0, headers.size)
+                headers.add(insertAt, if (isEnglish) "Column ${headers.size + 1}" else "ستون ${headers.size + 1}")
+                rows.forEach { it.add(insertAt, "") }
+                save()
+                renderTable()
+            }
+            .setNegativeButton(if (isEnglish) "Cancel" else "انصراف", null)
+            .show()
     }
 
     // Row totals are calculated horizontally from the numeric cells in that row.
@@ -299,7 +343,7 @@ class MainActivity : Activity() {
     private fun updateTotals() {
         rows.forEachIndexed { ri, row ->
             (table.getChildAt(ri + 1) as? LinearLayout)?.let { line ->
-                (line.getChildAt(headers.size) as? TextView)?.text =
+                (line.getChildAt(1) as? TextView)?.text =
                     fmt.format(row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 })
             }
         }
