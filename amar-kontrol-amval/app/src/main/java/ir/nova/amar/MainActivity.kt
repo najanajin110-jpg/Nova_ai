@@ -133,7 +133,7 @@ class MainActivity : Activity() {
         }, LinearLayout.LayoutParams(0, -2, 1f))
     }
 
-    private fun cellParams() = LinearLayout.LayoutParams(145, -2).apply { setMargins(2, 2, 2, 2) }
+    private fun cellParams(width: Int) = LinearLayout.LayoutParams(width, -2).apply { setMargins(1, 1, 1, 1) }
 
     private fun header(s: String, index: Int) = EditText(this).apply {
         setText(s)
@@ -202,11 +202,13 @@ class MainActivity : Activity() {
 
     private fun renderTable() {
         table.removeAllViews()
-        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(238, 190, 55)))
+        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
         table.layoutDirection = View.LAYOUT_DIRECTION_LTR
         table.gravity = Gravity.RIGHT
         val railWidth = (92 * resources.displayMetrics.density).toInt()
         val dataDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+        val availableDataWidth = (resources.displayMetrics.widthPixels - (24 * resources.displayMetrics.density).toInt() - railWidth).coerceAtLeast((100 * resources.displayMetrics.density).toInt())
+        val cellWidth = maxOf((100 * resources.displayMetrics.density).toInt(), availableDataWidth / headers.size.coerceAtLeast(1))
 
         fun dataStrip(build: (LinearLayout) -> Unit): HorizontalScrollView {
             val strip = HorizontalScrollView(this).apply {
@@ -219,6 +221,7 @@ class MainActivity : Activity() {
                 orientation = LinearLayout.HORIZONTAL
                 layoutDirection = dataDirection
             }
+            content.minimumWidth = availableDataWidth
             build(content)
             strip.addView(content, android.widget.FrameLayout.LayoutParams(-2, -2))
             return strip
@@ -230,7 +233,7 @@ class MainActivity : Activity() {
             gravity = Gravity.RIGHT
         }
         top.addView(dataStrip { content ->
-            headers.forEachIndexed { index, value -> content.addView(header(shownHeader(value), index), cellParams()) }
+            headers.forEachIndexed { index, value -> content.addView(header(shownHeader(value), index), cellParams(cellWidth)) }
         }, LinearLayout.LayoutParams(0, -2, 1f))
         val totalHeader = TextView(this).apply {
             text = prefs.getString("row_total_label", if (isEnglish) "Row Total" else "جمع ردیف")
@@ -285,7 +288,7 @@ class MainActivity : Activity() {
                             override fun afterTextChanged(s: android.text.Editable?) {}
                         })
                     }
-                    content.addView(edit, cellParams())
+                    content.addView(edit, cellParams(cellWidth))
                 }
             }, LinearLayout.LayoutParams(0, -2, 1f))
             val sumCell = TextView(this).apply {
@@ -314,7 +317,7 @@ class MainActivity : Activity() {
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
             setTextColor(Color.rgb(25, 48, 75))
-            setBackgroundColor(prefs.getInt("table_color", Color.rgb(238, 190, 55)))
+            setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
             setPadding(12, 18, 12, 18)
         }, LinearLayout.LayoutParams(-1, -2))
         updateTotals()
