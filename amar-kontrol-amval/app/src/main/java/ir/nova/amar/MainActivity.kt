@@ -116,10 +116,18 @@ class MainActivity : Activity() {
     }
 
     private fun button(parent: LinearLayout, label: String, action: () -> Unit) {
+        val key = "button_label_" + label
         parent.addView(Button(this).apply {
-            text = label
+            text = prefs.getString(key, label)
             textSize = 10f
             setOnClickListener { action() }
+            setOnLongClickListener {
+                editTextDialog(if (isEnglish) "Edit button label" else "ویرایش عنوان دکمه", text.toString()) { value ->
+                    prefs.edit().putString(key, value).apply()
+                    text = value
+                }
+                true
+            }
         }, LinearLayout.LayoutParams(0, -2, 1f))
     }
 
@@ -174,11 +182,21 @@ class MainActivity : Activity() {
         }
         headers.forEachIndexed { index, value -> top.addView(header(shownHeader(value), index), cellParams()) }
         top.addView(TextView(this).apply {
-            text = if (isEnglish) "Row Total" else "جمع ردیف"
+            text = prefs.getString("row_total_label", if (isEnglish) "Row Total" else "جمع ردیف")
             gravity = Gravity.CENTER; textSize = 13f; typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(37, 64, 91)); setPadding(8, 14, 8, 14)
         }, cellParams())
         table.addView(top)
+        top.getChildAt(headers.size)?.let { totalHeader ->
+            totalHeader.setOnLongClickListener {
+                val current = prefs.getString("row_total_label", if (isEnglish) "Row Total" else "جمع ردیف") ?: ""
+                editTextDialog(if (isEnglish) "Edit row total heading" else "ویرایش عنوان جمع ردیف", current) { value ->
+                    prefs.edit().putString("row_total_label", value).apply()
+                    (totalHeader as TextView).text = value
+                }
+                true
+            }
+        }
 
         rows.forEachIndexed { ri, row ->
             val line = LinearLayout(this).apply {
