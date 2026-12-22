@@ -66,7 +66,7 @@ class MainActivity : Activity() {
             gravity = if (isEnglish) Gravity.START else Gravity.END
             layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         }
-        scroll.addView(table, android.widget.FrameLayout.LayoutParams(-2, -2, if (isEnglish) Gravity.LEFT else Gravity.RIGHT))
+        scroll.addView(table, android.widget.FrameLayout.LayoutParams(-1, -2, if (isEnglish) Gravity.LEFT else Gravity.RIGHT))
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val bottom = LinearLayout(this).apply { gravity = Gravity.CENTER }
@@ -253,7 +253,7 @@ class MainActivity : Activity() {
             setOnClickListener { chooseColor("row_total_color") { renderTable() } }
         }
         top.addView(totalHeader, LinearLayout.LayoutParams(railWidth, -2))
-        table.addView(top)
+        table.addView(top, LinearLayout.LayoutParams(-1, -2))
 
         rows.forEachIndexed { ri, row ->
             val line = LinearLayout(this).apply {
@@ -309,7 +309,7 @@ class MainActivity : Activity() {
                 chooseColor("row_color_$ri") { renderTable() }
                 true
             }
-            table.addView(line)
+            table.addView(line, LinearLayout.LayoutParams(-1, -2))
         }
         table.addView(TextView(this).apply {
             tag = "grand"
