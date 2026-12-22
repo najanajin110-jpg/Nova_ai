@@ -422,12 +422,30 @@ class MainActivity : Activity() {
         }
     }
 
+    // Accept both Persian/Arabic and Latin digits, with common thousands/decimal separators.
+    private fun numericValue(raw: String): Double {
+        val normalized = buildString {
+            raw.trim().forEach { ch ->
+                when {
+                    Character.digit(ch, 10) in 0..9 -> append(Character.digit(ch, 10))
+                    ch == '.' || ch == '٫' -> append('.')
+                    ch == '-' || ch == '−' -> append('-')
+                    ch == ',' || ch == '٬' || ch == ' ' || ch == '\\u00A0' -> Unit
+                    else -> Unit
+                }
+            }
+        }
+        return normalized.toDoubleOrNull() ?: 0.0
+    }
+
+    private fun rowTotal(row: List<String>): Double =
+        row.drop(1).sumOf { numericValue(it) }
+
     private fun updateTotals() {
         rows.forEachIndexed { ri, row ->
-            (sumRail.getChildAt(ri + 1) as? TextView)?.text =
-                fmt.format(row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 })
+            (sumRail.getChildAt(ri + 1) as? TextView)?.text = fmt.format(rowTotal(row))
         }
-        val total = rows.sumOf { row -> row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 } }
+        val total = rows.sumOf { rowTotal(it) }
         grandTotalView.text = (if (isEnglish) "Grand Total:  " else "جمع کل:  ") + fmt.format(total)
     }
 
