@@ -17,7 +17,7 @@ import java.text.DecimalFormat
 
 class MainActivity : Activity() {
     private val prefs by lazy { getSharedPreferences("amar_data", MODE_PRIVATE) }
-    private val headers = mutableListOf("شرح", "تعداد", "مبلغ")
+    private val headers = mutableListOf("ردیف", "شرح", "تعداد", "مبلغ")
     private val rows = mutableListOf<MutableList<String>>()
     private lateinit var table: LinearLayout
     private lateinit var root: LinearLayout
@@ -99,9 +99,9 @@ class MainActivity : Activity() {
 
         val actions = root.getChildAt(2) as LinearLayout
         actions.removeAllViews()
-        button(actions, if (isEnglish) "+ Row" else "＋ ردیف") { val at = (selectedRow + 1).coerceIn(0, rows.size); rows.add(at, MutableList(headers.size) { "" }); selectedRow = at; save(); renderTable() }
+        button(actions, if (isEnglish) "+ Row" else "＋ ردیف") { val at = (selectedRow + 1).coerceIn(0, rows.size); rows.add(at, MutableList(headers.size) { "" }.also { if (it.isNotEmpty()) it[0] = (at + 1).toString() }); renumberRows(); selectedRow = at; save(); renderTable() }
         button(actions, if (isEnglish) "+ Column" else "＋ ستون") { val at = (selectedColumn + 1).coerceIn(0, headers.size); headers.add(at, if (isEnglish) "Column ${headers.size + 1}" else "ستون ${headers.size + 1}"); rows.forEach { it.add(at, "") }; selectedColumn = at; save(); renderTable() }
-        button(actions, if (isEnglish) "− Row" else "− ردیف") { if (rows.size > 1) rows.removeAt(selectedRow.coerceIn(0, rows.lastIndex)); selectedRow = (selectedRow - 1).coerceAtLeast(0); save(); renderTable() }
+        button(actions, if (isEnglish) "− Row" else "− ردیف") { if (rows.size > 1) rows.removeAt(selectedRow.coerceIn(0, rows.lastIndex)); renumberRows(); selectedRow = (selectedRow - 1).coerceAtLeast(0); save(); renderTable() }
         button(actions, if (isEnglish) "− Column" else "− ستون") {
             if (headers.size > 1) {
                 headers.removeAt(selectedColumn.coerceIn(0, headers.lastIndex))
@@ -359,12 +359,16 @@ class MainActivity : Activity() {
         rows.forEachIndexed { ri, row ->
             (table.getChildAt(ri + 1) as? LinearLayout)?.let { line ->
                 (line.getChildAt(1) as? TextView)?.text =
-                    fmt.format(row.sumOf { it.toDoubleOrNull() ?: 0.0 })
+                    fmt.format(row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 })
             }
         }
-        val total = rows.sumOf { row -> row.sumOf { it.toDoubleOrNull() ?: 0.0 } }
+        val total = rows.sumOf { row -> row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 } }
         (table.getChildAt(table.childCount - 1) as? TextView)?.text =
             (if (isEnglish) "Grand Total:  " else "جمع کل:  ") + fmt.format(total)
+    }
+
+    private fun renumberRows() {
+        rows.forEachIndexed { index, row -> if (row.isNotEmpty()) row[0] = (index + 1).toString() }
     }
 
     private fun save() {
@@ -384,8 +388,18 @@ class MainActivity : Activity() {
             saved.split("\u001e").filter { it.isNotEmpty() }
                 .forEach { rows.add(it.split("\u001f").toMutableList()) }
         }
-        if (rows.isEmpty()) repeat(5) { rows.add(MutableList(headers.size) { "" }) }
-        rows.forEach { while (it.size < headers.size) it.add("") }
+        if (rows.isEmpty()) repeat(5) { index ->
+            rows.add(MutableList(headers.size) { "" }.also { it[0] = (index + 1).toString() })
+        }
+        // Migrate older saved tables by adding an editable serial-number column.
+        if (headers.firstOrNull() != "ردیف") {
+            headers.add(0, "ردیف")
+            rows.forEachIndexed { index, row -> row.add(0, (index + 1).toString()) }
+        }
+        rows.forEachIndexed { index, row ->
+            while (row.size < headers.size) row.add("")
+            if (row.isNotEmpty() && row[0].isBlank()) row[0] = (index + 1).toString()
+        }
     }
 
     private fun exportCsv() {
