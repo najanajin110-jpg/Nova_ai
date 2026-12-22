@@ -21,11 +21,14 @@ class MainActivity : Activity() {
     private val rows = mutableListOf<MutableList<String>>()
     private lateinit var table: LinearLayout
     private lateinit var root: LinearLayout
+    private lateinit var sumRail: LinearLayout
+    private lateinit var grandTotalView: TextView
     private var isEnglish = false
     private val fmt = DecimalFormat("#,##0.##")
     private var pendingCsv = ""
     private var selectedRow = 0
-    private var selectedColumn = 0
+    private var selectedColumn = 1
+    private var revealLeftAfterRender = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,18 +61,16 @@ class MainActivity : Activity() {
         val actions = LinearLayout(this).apply { gravity = Gravity.CENTER }
         root.addView(actions)
 
-        val scroll = HorizontalScrollView(this).apply {
+        val verticalScroll = ScrollView(this).apply {
             isFillViewport = true
-            isHorizontalScrollBarEnabled = true
-            layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+            isVerticalScrollBarEnabled = true
         }
         table = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = if (isEnglish) Gravity.START else Gravity.END
-            layoutDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
         }
-        scroll.addView(table, android.widget.FrameLayout.LayoutParams(-1, -2, if (isEnglish) Gravity.LEFT else Gravity.RIGHT))
-        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+        verticalScroll.addView(table, ScrollView.LayoutParams(-1, -2))
+        root.addView(verticalScroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val bottom = LinearLayout(this).apply { gravity = Gravity.CENTER }
         root.addView(bottom)
@@ -99,14 +100,36 @@ class MainActivity : Activity() {
 
         val actions = root.getChildAt(2) as LinearLayout
         actions.removeAllViews()
-        button(actions, if (isEnglish) "+ Row" else "＋ ردیف") { val at = (selectedRow + 1).coerceIn(0, rows.size); rows.add(at, MutableList(headers.size) { "" }.also { if (it.isNotEmpty()) it[0] = (at + 1).toString() }); renumberRows(); selectedRow = at; save(); renderTable() }
-        button(actions, if (isEnglish) "+ Column" else "＋ ستون") { val at = (selectedColumn + 1).coerceIn(0, headers.size); headers.add(at, if (isEnglish) "Column ${headers.size + 1}" else "ستون ${headers.size + 1}"); rows.forEach { it.add(at, "") }; selectedColumn = at; save(); renderTable() }
-        button(actions, if (isEnglish) "− Row" else "− ردیف") { if (rows.size > 1) rows.removeAt(selectedRow.coerceIn(0, rows.lastIndex)); renumberRows(); selectedRow = (selectedRow - 1).coerceAtLeast(0); save(); renderTable() }
+        button(actions, if (isEnglish) "+ Row" else "＋ ردیف") {
+            val newRow = MutableList(headers.size) { "" }
+            if (newRow.isNotEmpty()) newRow[0] = (rows.size + 1).toString()
+            rows.add(newRow)
+            selectedRow = rows.lastIndex
+            save()
+            renderTable()
+        }
+        button(actions, if (isEnglish) "+ Column" else "＋ ستون") {
+            val newIndex = headers.size
+            headers.add(if (isEnglish) "Column " + (newIndex + 1) else "ستون " + newIndex)
+            rows.forEach { it.add("") }
+            selectedColumn = newIndex
+            revealLeftAfterRender = true
+            save()
+            renderTable()
+        }
+        button(actions, if (isEnglish) "− Row" else "− ردیف") {
+            if (rows.size > 1) rows.removeAt(selectedRow.coerceIn(0, rows.lastIndex))
+            renumberRows()
+            selectedRow = selectedRow.coerceAtMost(rows.lastIndex).coerceAtLeast(0)
+            save()
+            renderTable()
+        }
         button(actions, if (isEnglish) "− Column" else "− ستون") {
             if (headers.size > 1) {
-                headers.removeAt(selectedColumn.coerceIn(0, headers.lastIndex))
-                rows.forEach { if (it.isNotEmpty()) it.removeAt(selectedColumn.coerceIn(0, it.lastIndex)) }
-                selectedColumn = (selectedColumn - 1).coerceAtLeast(0)
+                val removeAt = selectedColumn.coerceIn(1, headers.lastIndex)
+                headers.removeAt(removeAt)
+                rows.forEach { if (removeAt < it.size) it.removeAt(removeAt) }
+                selectedColumn = (removeAt - 1).coerceAtLeast(1)
                 save()
                 renderTable()
             }
@@ -136,7 +159,10 @@ class MainActivity : Activity() {
         }, LinearLayout.LayoutParams(0, -2, 1f))
     }
 
-    private fun cellParams(width: Int) = LinearLayout.LayoutParams(width, -2).apply { setMargins(1, 1, 1, 1) }
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun cellParams(width: Int, height: Int) =
+        LinearLayout.LayoutParams(width, height).apply { setMargins(1, 1, 1, 1) }
 
     private fun header(s: String, index: Int) = EditText(this).apply {
         setText(s)
@@ -209,47 +235,35 @@ class MainActivity : Activity() {
 
     private fun renderTable() {
         table.removeAllViews()
-        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
+        table.orientation = LinearLayout.VERTICAL
         table.layoutDirection = View.LAYOUT_DIRECTION_LTR
-        table.gravity = Gravity.RIGHT
-        val railWidth = (92 * resources.displayMetrics.density).toInt()
-        val dataDirection = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
-        val availableDataWidth = (resources.displayMetrics.widthPixels - (24 * resources.displayMetrics.density).toInt() - railWidth).coerceAtLeast((100 * resources.displayMetrics.density).toInt())
-        val cellWidth = maxOf((100 * resources.displayMetrics.density).toInt(), availableDataWidth / headers.size.coerceAtLeast(1))
+        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
 
-        fun dataStrip(build: (LinearLayout) -> Unit): HorizontalScrollView {
-            val strip = HorizontalScrollView(this).apply {
-                isHorizontalScrollBarEnabled = true
-                isFillViewport = false
-                layoutDirection = View.LAYOUT_DIRECTION_LTR
-                setBackgroundColor(prefs.getInt("table_color", Color.rgb(238, 190, 55)))
-            }
-            val content = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                layoutDirection = dataDirection
-            }
-            content.minimumWidth = availableDataWidth
-            build(content)
-            strip.addView(content, android.widget.FrameLayout.LayoutParams(-2, -2))
-            return strip
-        }
+        // Fixed rails: row numbers on the physical right, row sums on the physical left.
+        // One shared horizontal scroller keeps every header and cell aligned.
+        val railWidth = dp(70)
+        val cellWidth = dp(116)
+        val headerHeight = dp(50)
+        val rowHeight = dp(48)
 
-        val top = LinearLayout(this).apply {
+        val body = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            layoutDirection = View.LAYOUT_DIRECTION_RTL
-            gravity = Gravity.RIGHT
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            gravity = Gravity.TOP
         }
-        top.addView(dataStrip { content ->
-            headers.forEachIndexed { index, value -> content.addView(header(shownHeader(value), index), cellParams(cellWidth)) }
-        }, LinearLayout.LayoutParams(0, -2, 1f))
+
+        sumRail = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+        }
         val totalHeader = TextView(this).apply {
             text = prefs.getString("row_total_label", if (isEnglish) "Row Total" else "جمع ردیف")
             gravity = Gravity.CENTER
-            textSize = 13f
+            textSize = 12f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
             setBackgroundColor(prefs.getInt("row_total_color", Color.rgb(37, 64, 91)))
-            setPadding(6, 14, 6, 14)
+            setPadding(4, 8, 4, 8)
             setOnLongClickListener {
                 editTextDialog(if (isEnglish) "Edit row total heading" else "ویرایش عنوان جمع ردیف", text.toString()) { value ->
                     prefs.edit().putString("row_total_label", value).apply()
@@ -259,122 +273,175 @@ class MainActivity : Activity() {
             }
             setOnClickListener { chooseColor("row_total_color") { renderTable() } }
         }
-        top.addView(totalHeader, LinearLayout.LayoutParams(railWidth, -2))
-        table.addView(top, LinearLayout.LayoutParams(-1, -2))
-
-        rows.forEachIndexed { ri, row ->
-            val line = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                layoutDirection = View.LAYOUT_DIRECTION_RTL
-                gravity = Gravity.RIGHT
-                setBackgroundColor(prefs.getInt("row_color_$ri", Color.rgb(238, 190, 55)))
-            }
-            line.addView(dataStrip { content ->
-                headers.forEachIndexed { ci, _ ->
-                    val edit = EditText(this).apply {
-                        setSingleLine(true)
-                        isFocusable = true
-                        isFocusableInTouchMode = true
-                        isClickable = true
-                        gravity = Gravity.CENTER
-                        textSize = 14f
-                        setText(row.getOrElse(ci) { "" })
-                        setOnClickListener { selectedRow = ri; selectedColumn = ci }
-                        setOnFocusChangeListener { _, focused -> if (focused) { selectedRow = ri; selectedColumn = ci } }
-                        inputType = InputType.TYPE_CLASS_TEXT
-                        setBackgroundColor(prefs.getInt("cell_color_${ri}_${ci}", prefs.getInt("column_color_$ci", if (ri % 2 == 0) Color.rgb(255, 250, 235) else Color.rgb(245, 238, 220))))
-                        setPadding(5, 8, 5, 8)
-                        setOnLongClickListener {
-                            chooseColor("cell_color_${ri}_${ci}") { renderTable() }
-                            true
-                        }
-                        addTextChangedListener(object : android.text.TextWatcher {
-                            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                                if (ri < rows.size && ci < rows[ri].size) {
-                                    rows[ri][ci] = s.toString()
-                                    updateTotals()
-                                    save()
-                                }
-                            }
-                            override fun afterTextChanged(s: android.text.Editable?) {}
-                        })
-                    }
-                    content.addView(edit, cellParams(cellWidth))
-                }
-            }, LinearLayout.LayoutParams(0, -2, 1f))
+        sumRail.addView(totalHeader, cellParams(railWidth, headerHeight))
+        rows.forEachIndexed { ri, _ ->
             val sumCell = TextView(this).apply {
-                tag = "sum$ri"
                 gravity = Gravity.CENTER
-                textSize = 14f
+                textSize = 13f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(Color.rgb(20, 92, 70))
                 setBackgroundColor(prefs.getInt("row_sum_color_$ri", Color.rgb(215, 235, 205)))
-                setPadding(8, 14, 8, 14)
+                setPadding(3, 6, 3, 6)
                 setOnLongClickListener {
                     chooseColor("row_sum_color_$ri") { renderTable() }
                     true
                 }
             }
-            line.addView(sumCell, LinearLayout.LayoutParams(railWidth, -2))
-            line.setOnLongClickListener {
-                chooseColor("row_color_$ri") { renderTable() }
-                true
-            }
-            table.addView(line, LinearLayout.LayoutParams(-1, -2))
+            sumRail.addView(sumCell, cellParams(railWidth, rowHeight))
         }
-        table.addView(TextView(this).apply {
-            tag = "grand"
-            textSize = 18f
+
+        val serialRail = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+        }
+        serialRail.addView(header(shownHeader(headers[0]), 0), cellParams(railWidth, headerHeight))
+        rows.forEachIndexed { ri, row ->
+            val serialEdit = EditText(this).apply {
+                setSingleLine(true)
+                gravity = Gravity.CENTER
+                textSize = 14f
+                setTextColor(Color.rgb(35, 45, 55))
+                inputType = InputType.TYPE_CLASS_TEXT
+                setText(row.getOrElse(0) { (ri + 1).toString() })
+                setPadding(3, 5, 3, 5)
+                setBackgroundColor(prefs.getInt("serial_color_$ri", prefs.getInt("row_color_$ri", Color.rgb(245, 238, 220))))
+                setOnClickListener { selectedRow = ri; selectedColumn = 0 }
+                setOnFocusChangeListener { _, focused ->
+                    if (focused) { selectedRow = ri; selectedColumn = 0 }
+                }
+                setOnLongClickListener {
+                    chooseColor("serial_color_$ri") { renderTable() }
+                    true
+                }
+                addTextChangedListener(object : android.text.TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                        if (ri < rows.size && rows[ri].isNotEmpty()) {
+                            rows[ri][0] = s.toString()
+                            save()
+                        }
+                    }
+                    override fun afterTextChanged(s: android.text.Editable?) {}
+                })
+            }
+            serialRail.addView(serialEdit, cellParams(railWidth, rowHeight))
+        }
+
+        val dataScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = true
+            isFillViewport = false
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
+        }
+        val dataContent = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+        }
+
+        val headerRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+        }
+        // Physical order is reversed: column 1 is next to the fixed number rail,
+        // and every newly appended column appears at the far left.
+        headers.indices.filter { it > 0 }.toList().asReversed().forEach { ci ->
+            headerRow.addView(header(shownHeader(headers[ci]), ci), cellParams(cellWidth, headerHeight))
+        }
+        dataContent.addView(headerRow, LinearLayout.LayoutParams(-2, headerHeight))
+
+        rows.forEachIndexed { ri, row ->
+            val dataRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                setBackgroundColor(prefs.getInt("row_color_$ri", Color.rgb(238, 190, 55)))
+            }
+            headers.indices.filter { it > 0 }.toList().asReversed().forEach { ci ->
+                val edit = EditText(this).apply {
+                    setSingleLine(true)
+                    gravity = Gravity.CENTER
+                    textSize = 14f
+                    setText(row.getOrElse(ci) { "" })
+                    inputType = InputType.TYPE_CLASS_TEXT
+                    setPadding(5, 6, 5, 6)
+                    isFocusable = true
+                    isFocusableInTouchMode = true
+                    isClickable = true
+                    setOnClickListener { selectedRow = ri; selectedColumn = ci }
+                    setOnFocusChangeListener { _, focused ->
+                        if (focused) { selectedRow = ri; selectedColumn = ci }
+                    }
+                    setBackgroundColor(
+                        prefs.getInt(
+                            "cell_color_" + ri + "_" + ci,
+                            prefs.getInt("column_color_" + ci, prefs.getInt("row_color_" + ri,
+                                if (ri % 2 == 0) Color.rgb(255, 250, 235) else Color.rgb(245, 238, 220)))
+                        )
+                    )
+                    setOnLongClickListener {
+                        chooseColor("cell_color_" + ri + "_" + ci) { renderTable() }
+                        true
+                    }
+                    addTextChangedListener(object : android.text.TextWatcher {
+                        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                            if (ri < rows.size && ci < rows[ri].size) {
+                                rows[ri][ci] = s.toString()
+                                updateTotals()
+                                save()
+                            }
+                        }
+                        override fun afterTextChanged(s: android.text.Editable?) {}
+                    })
+                }
+                dataRow.addView(edit, cellParams(cellWidth, rowHeight))
+            }
+            dataContent.addView(dataRow, LinearLayout.LayoutParams(-2, rowHeight))
+        }
+
+        dataScroll.addView(dataContent, android.widget.FrameLayout.LayoutParams(-2, -2))
+        body.addView(sumRail, LinearLayout.LayoutParams(railWidth, -2))
+        body.addView(dataScroll, LinearLayout.LayoutParams(0, -2, 1f))
+        body.addView(serialRail, LinearLayout.LayoutParams(railWidth, -2))
+        table.addView(body, LinearLayout.LayoutParams(-1, -2))
+
+        grandTotalView = TextView(this).apply {
+            textSize = 16f
             typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+            gravity = if (isEnglish) Gravity.RIGHT or Gravity.CENTER_VERTICAL else Gravity.LEFT or Gravity.CENTER_VERTICAL
             setTextColor(Color.rgb(25, 48, 75))
             setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
-            setPadding(12, 18, 12, 18)
-        }, LinearLayout.LayoutParams(-1, -2))
+            setPadding(12, 14, 12, 14)
+        }
+        table.addView(grandTotalView, LinearLayout.LayoutParams(-1, -2))
         updateTotals()
+
+        dataScroll.post {
+            val maxScroll = (dataContent.measuredWidth - dataScroll.width).coerceAtLeast(0)
+            dataScroll.scrollTo(if (revealLeftAfterRender) 0 else maxScroll, 0)
+            revealLeftAfterRender = false
+        }
     }
 
-    private fun chooseColumnPosition() {
-        val options = mutableListOf<String>()
-        options.add(if (isEnglish) "At beginning" else "ابتدای ستون‌ها")
-        headers.forEach { options.add((if (isEnglish) "After " else "بعد از ") + shownHeader(it)) }
-        options.add(if (isEnglish) "At end" else "انتهای ستون‌ها")
-        AlertDialog.Builder(this)
-            .setTitle(if (isEnglish) "Insert column where?" else "ستون در کدام محل اضافه شود؟")
-            .setItems(options.toTypedArray()) { _, selected ->
-                val insertAt = selected.coerceIn(0, headers.size)
-                headers.add(insertAt, if (isEnglish) "Column ${headers.size + 1}" else "ستون ${headers.size + 1}")
-                rows.forEach { it.add(insertAt, "") }
-                save()
-                renderTable()
-            }
-            .setNegativeButton(if (isEnglish) "Cancel" else "انصراف", null)
-            .show()
-    }
-
-    // Row totals are calculated horizontally from the numeric cells in that row.
-    // No column totals are calculated or displayed.
     private fun updateTotals() {
         rows.forEachIndexed { ri, row ->
-            (table.getChildAt(ri + 1) as? LinearLayout)?.let { line ->
-                (line.getChildAt(1) as? TextView)?.text =
-                    fmt.format(row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 })
-            }
+            (sumRail.getChildAt(ri + 1) as? TextView)?.text =
+                fmt.format(row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 })
         }
         val total = rows.sumOf { row -> row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 } }
-        (table.getChildAt(table.childCount - 1) as? TextView)?.text =
-            (if (isEnglish) "Grand Total:  " else "جمع کل:  ") + fmt.format(total)
+        grandTotalView.text = (if (isEnglish) "Grand Total:  " else "جمع کل:  ") + fmt.format(total)
     }
 
     private fun renumberRows() {
-        rows.forEachIndexed { index, row -> if (row.isNotEmpty()) row[0] = (index + 1).toString() }
+        rows.forEachIndexed { index, row ->
+            if (row.isNotEmpty()) row[0] = (index + 1).toString()
+        }
     }
 
     private fun save() {
         prefs.edit()
             .putString("headers", headers.joinToString("\u001f"))
             .putString("rows", rows.joinToString("\u001e") { it.joinToString("\u001f") })
+            .putBoolean("serial_column_migrated", true)
             .apply()
     }
 
@@ -388,13 +455,17 @@ class MainActivity : Activity() {
             saved.split("\u001e").filter { it.isNotEmpty() }
                 .forEach { rows.add(it.split("\u001f").toMutableList()) }
         }
+        if (headers.isEmpty()) headers.addAll(listOf("ردیف", "شرح", "تعداد", "مبلغ"))
         if (rows.isEmpty()) repeat(5) { index ->
             rows.add(MutableList(headers.size) { "" }.also { it[0] = (index + 1).toString() })
         }
-        // Migrate older saved tables by adding an editable serial-number column.
-        if (headers.firstOrNull() != "ردیف") {
-            headers.add(0, "ردیف")
-            rows.forEachIndexed { index, row -> row.add(0, (index + 1).toString()) }
+        // One-time migration keeps the serial-number field as the fixed right rail.
+        if (!prefs.getBoolean("serial_column_migrated", false)) {
+            if (headers.firstOrNull() != "ردیف") {
+                headers.add(0, "ردیف")
+                rows.forEachIndexed { index, row -> row.add(0, (index + 1).toString()) }
+            }
+            prefs.edit().putBoolean("serial_column_migrated", true).apply()
         }
         rows.forEachIndexed { index, row ->
             while (row.size < headers.size) row.add("")
