@@ -69,7 +69,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             layoutDirection = View.LAYOUT_DIRECTION_LTR
         }
-        verticalScroll.addView(table, ScrollView.LayoutParams(-1, -2))
+        verticalScroll.addView(table, android.widget.FrameLayout.LayoutParams(-1, -2))
         root.addView(verticalScroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val bottom = LinearLayout(this).apply { gravity = Gravity.CENTER }
@@ -461,7 +461,10 @@ class MainActivity : Activity() {
         }
         // One-time migration keeps the serial-number field as the fixed right rail.
         if (!prefs.getBoolean("serial_column_migrated", false)) {
-            if (headers.firstOrNull() != "ردیف") {
+            val firstColumnAlreadyNumbers = rows.isNotEmpty() && rows.withIndex().all { indexed ->
+                indexed.value.firstOrNull() == (indexed.index + 1).toString()
+            }
+            if (headers.firstOrNull() != "ردیف" && !firstColumnAlreadyNumbers) {
                 headers.add(0, "ردیف")
                 rows.forEachIndexed { index, row -> row.add(0, (index + 1).toString()) }
             }
