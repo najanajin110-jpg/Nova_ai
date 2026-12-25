@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b67">
+<meta name="description" content="StudyMate؛ همراه یادگیری و تمرین برای دانش‌آموزان پایه هفتم تا دوازدهم">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>StudyMate | همراه یادگیری</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#172b45;background:#f3f6fb;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#173b67,#28669a);color:white;padding:28px max(20px,calc((100% - 1050px)/2)) 34px}
+h1{margin:0 0 8px;font-size:clamp(27px,5vw,38px)}header p{margin:0;color:#dceafa}
+main{max-width:1050px;margin:22px auto;padding:0 16px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-5px}
+.stat,.panel{background:white;border:1px solid #e2e9f2;border-radius:16px;padding:17px;box-shadow:0 5px 18px #19395b0b}
+.stat strong{display:block;font-size:24px;color:#1c5c91;margin-bottom:4px}.stat span,.muted{color:#718096;font-size:13px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}.panel h2{font-size:18px;margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}select,input,button{font:inherit}
+select,input[type=text]{width:100%;padding:11px;border:1px solid #ccd8e6;border-radius:10px;background:white;color:#172b45}
+button{border:0;border-radius:10px;padding:11px 15px;background:#1e6097;color:white;cursor:pointer;margin:8px 5px 0 0}
+button.secondary{background:#eaf1f8;color:#1b4d76}button:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:5px}.question{border:1px solid #e4ebf3;border-radius:12px;padding:13px;margin:10px 0}
+.question p{margin:0 0 8px}.answer{display:none;background:#f0f7ff;padding:10px;border-radius:9px;margin-top:9px;line-height:1.9}
+.answer.show{display:block}.notice{font-size:12px;line-height:1.8;color:#687b90;background:#f6f8fb;padding:10px;border-radius:9px;margin-top:12px}
+#preview{max-width:100%;max-height:220px;display:none;margin-top:12px;border-radius:10px}
+footer{text-align:center;color:#718096;font-size:12px;padding:18px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{padding:13px}}
+</style>
+</head>
+<body>
+<header><h1>StudyMate</h1><p>یادگیری، تمرین و مرور؛ از پایه هفتم تا دوازدهم</p></header>
+<main>
+<section class="stats" aria-label="آمار سامانه">
+<div class="stat"><strong id="visits">—</strong><span>کل ورودها</span></div>
+<div class="stat"><strong id="learners">—</strong><span>استفاده‌کنندگان یکتا</span></div>
+<div class="stat"><strong id="online">—</strong><span>حاضر در لحظه</span></div>
+</section>
+<p class="muted">آمار تا زمان اتصال سرور نمایش داده نمی‌شود؛ عدد ساختگی نشان داده نخواهد شد.</p>
+<div class="layout">
+<section class="panel">
+<h2>انتخاب درس</h2>
+<label for="grade">پایه تحصیلی</label><select id="grade">
+<option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option><option value="10">دهم</option><option value="11">یازدهم</option><option value="12">دوازدهم</option>
+</select>
+<label for="track">رشته</label><select id="track"><option value="general">عمومی / متوسطه اول</option><option>ریاضی و فیزیک</option><option>علوم تجربی</option><option>علوم انسانی</option><option>فنی‌وحرفه‌ای</option><option>کاردانش</option></select>
+<label for="subject">درس</label><select id="subject"><option>ریاضی</option><option>علوم تجربی</option><option>فارسی</option><option>عربی</option><option>زبان انگلیسی</option><option>مطالعات اجتماعی</option><option>فیزیک</option><option>شیمی</option><option>زیست‌شناسی</option><option>تاریخ</option><option>جغرافیا</option></select>
+<label for="topic">مبحث (اختیاری)</label><input id="topic" type="text" placeholder="مثلاً معادله‌های خطی">
+<div class="actions"><button id="loadQuestions">نمایش تمرین‌ها</button></div>
+<div class="notice">محتوای فعلی نمونه و آغازین است؛ بانک کامل کتاب‌ها و سؤال‌ها باید جداگانه گردآوری و بازبینی شود.</div>
+</section>
+<section class="panel">
+<h2>پرسیدن سؤال با تصویر یا صدا</h2>
+<label for="photo">انتخاب عکس سؤال</label><input id="photo" type="file" accept="image/*" capture="environment">
+<img id="preview" alt="پیش‌نمایش تصویر سؤال">
+<div class="actions"><button id="analyze" disabled>تحلیل و حل سؤال</button><button class="secondary" id="voice">🎙️ پرسش صوتی</button></div>
+<label for="spoken">متن پرسش</label><input id="spoken" type="text" placeholder="متن سؤال یا گفتار تشخیص‌داده‌شده">
+<p id="voiceStatus" class="muted">تشخیص گفتار به پشتیبانی مرورگر و اتصال اینترنت وابسته است.</p>
+<div class="notice">حل خودکار تصویر هنوز به سرویس امن OCR و هوش مصنوعی متصل نیست. برای فعال‌سازی باید backend ساخته شود؛ کلید API نباید در این صفحه قرار بگیرد.</div>
+</section>
+</div>
+<section class="panel" style="margin-top:15px">
+<h2>تمرین و پاسخ تشریحی</h2><div id="questions">
+<div class="question"><p><b>ریاضی:</b> اگر ۲x + ۳ = ۱۱ باشد، مقدار x را پیدا کنید.</p><button class="secondary reveal">نمایش پاسخ</button><div class="answer">ابتدا ۳ را از دو طرف کم می‌کنیم: ۲x = ۸. سپس دو طرف را بر ۲ تقسیم می‌کنیم؛ بنابراین x = ۴.</div></div>
+<div class="question"><p><b>علوم:</b> وظیفه اصلی ریشه در گیاه چیست؟</p><button class="secondary reveal">نمایش پاسخ</button><div class="answer">ریشه گیاه را در خاک نگه می‌دارد و آب و مواد معدنی را جذب می‌کند.</div></div>
+<div class="question"><p><b>فارسی:</b> نهاد در جمله «دانش‌آموز کتاب را خواند» کدام است؟</p><button class="secondary reveal">نمایش پاسخ</button><div class="answer">«دانش‌آموز» نهاد جمله است؛ زیرا انجام‌دهنده کار خواندن است.</div></div>
+</div>
+</section>
+</main>
+<footer>StudyMate · نسخه آزمایشی · برای استفاده عمومی و انتشار، تنظیمات حریم خصوصی و سرور باید تکمیل شوند.</footer>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.reveal').forEach(b=>b.addEventListener('click',()=>b.nextElementSibling.classList.toggle('show')));
+$('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('#preview').src=u;$('#preview').style.display='block';$('#analyze').disabled=false;});
+$('#analyze').addEventListener('click',()=>{alert('تحلیل تصویر هنوز فعال نشده است. اتصال backend امن OCR و هوش مصنوعی لازم است.');});
+$('#voice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#voiceStatus').textContent='این مرورگر تشخیص گفتار را پشتیبانی نمی‌کند.';return;}const r=new SR();r.lang='fa-IR';r.onresult=e=>$('#spoken').value=e.results[0][0].transcript;r.onerror=()=>$('#voiceStatus').textContent='تشخیص گفتار انجام نشد؛ دوباره تلاش کنید.';r.onstart=()=>$('#voiceStatus').textContent='در حال شنیدن…';r.onend=()=>$('#voiceStatus').textContent='پایان دریافت صدا.';r.start();});
+$('#loadQuestions').addEventListener('click',()=>{const g=$('#grade').value,s=$('#subject').value,t=$('#topic').value.trim();$('#questions').insertAdjacentHTML('afterbegin','<div class="question"><p><b>'+s+' · پایه '+g+'</b><br>برای مبحث «'+(t||'مرور کلی')+'» هنوز سؤال اختصاصی در بانک نمونه ثبت نشده است.</p><div class="answer show">با تکمیل بانک سؤال، تمرین‌ها و پاسخ‌های تشریحی این بخش نمایش داده می‌شوند.</div></div>');});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
