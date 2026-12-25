@@ -55,7 +55,8 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
 <div class="actions"><button id="analyze" disabled>تحلیل و حل سؤال</button><button class="secondary" id="voice">🎙️ پرسش صوتی</button></div>
 <label for="spoken">متن پرسش</label><input id="spoken" type="text" placeholder="متن سؤال یا گفتار تشخیص‌داده‌شده">
 <p id="voiceStatus" class="muted">تشخیص گفتار به پشتیبانی مرورگر و اتصال اینترنت وابسته است.</p>
-<div class="notice">حل خودکار تصویر هنوز به سرویس امن OCR و هوش مصنوعی متصل نیست. برای فعال‌سازی باید backend ساخته شود؛ کلید API نباید در این صفحه قرار بگیرد.</div>
+<div id="solveResult" class="question" aria-live="polite" hidden></div>
+<div class="notice">تصویر برای تحلیل به‌صورت موقت به سرور هوش مصنوعی ارسال می‌شود و در بانک سؤال ذخیره نمی‌شود. از بارگذاری اطلاعات شخصی در تصویر خودداری کنید.</div>
 </section>
 </div>
 <section class="panel" style="margin-top:15px">
@@ -100,7 +101,30 @@ setInterval(()=>{sendActivity('heartbeat');refreshMetrics();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sendActivity('heartbeat');});
 document.querySelectorAll('.reveal').forEach(b=>b.addEventListener('click',()=>b.nextElementSibling.classList.toggle('show')));
 $('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('#preview').src=u;$('#preview').style.display='block';$('#analyze').disabled=false;});
-$('#analyze').addEventListener('click',()=>{alert('تحلیل تصویر هنوز فعال نشده است. اتصال backend امن OCR و هوش مصنوعی لازم است.');});
+$('#analyze').addEventListener('click',async()=>{
+ const file=$('#photo').files&&$('#photo').files[0];
+ if(!file){$('#voiceStatus').textContent='ابتدا یک تصویر انتخاب کنید.';return;}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){ $('#voiceStatus').textContent='فرمت مجاز: JPG، PNG یا WebP.';return;}
+ if(file.size>5*1024*1024){$('#voiceStatus').textContent='حجم تصویر باید کمتر از ۵ مگابایت باشد.';return;}
+ const button=$('#analyze'),out=$('#solveResult');button.disabled=true;button.textContent='در حال تحلیل تصویر…';out.hidden=false;out.textContent='تصویر در حال بررسی است؛ ممکن است چند لحظه طول بکشد.';
+ try{
+  const image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+  const response=await fetch(SUPABASE_URL+'/functions/v1/studymate-image-solver',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},
+   body:JSON.stringify({image,grade:$('#grade').value,subject:$('#subject').value,topic:$('#topic').value,question:$('#spoken').value})
+  });
+  const result=await response.json();
+  if(!response.ok){
+   if(result.error==='ai_not_configured')throw new Error('سرویس هوش مصنوعی هنوز پیکربندی نشده است؛ کلید API باید در تنظیمات امن سرور ثبت شود.');
+   if(result.error==='rate_limited')throw new Error(result.message||'محدودیت موقت درخواست.');
+   throw new Error(result.message||'تحلیل تصویر انجام نشد.');
+  }
+  out.textContent=result.answer||'پاسخی دریافت نشد.';
+  sendActivity('activity');
+ }catch(err){out.textContent=err.message||'ارتباط با سرویس حل سؤال برقرار نشد.';}
+ finally{button.disabled=false;button.textContent='تحلیل و حل سؤال';}
+});
 $('#voice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#voiceStatus').textContent='این مرورگر تشخیص گفتار را پشتیبانی نمی‌کند.';return;}const r=new SR();r.lang='fa-IR';r.onresult=e=>$('#spoken').value=e.results[0][0].transcript;r.onerror=()=>$('#voiceStatus').textContent='تشخیص گفتار انجام نشد؛ دوباره تلاش کنید.';r.onstart=()=>$('#voiceStatus').textContent='در حال شنیدن…';r.onend=()=>$('#voiceStatus').textContent='پایان دریافت صدا.';r.start();});
 $('#loadQuestions').addEventListener('click',async()=>{
  const g=Number($('#grade').value),s=$('#subject').value,t=$('#topic').value.trim();
