@@ -67,13 +67,32 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
 </section>
 </main>
 <footer>StudyMate · نسخه آزمایشی · برای استفاده عمومی و انتشار، تنظیمات حریم خصوصی و سرور باید تکمیل شوند.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL='https://wwaqnuwmxmfgvupqdhmm.supabase.co';
+const SUPABASE_KEY='sb_publishable__bZYXmeXi8C1roCO3lYI1Q_okF6mhpT';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=s=>document.querySelector(s);
 document.querySelectorAll('.reveal').forEach(b=>b.addEventListener('click',()=>b.nextElementSibling.classList.toggle('show')));
 $('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('#preview').src=u;$('#preview').style.display='block';$('#analyze').disabled=false;});
 $('#analyze').addEventListener('click',()=>{alert('تحلیل تصویر هنوز فعال نشده است. اتصال backend امن OCR و هوش مصنوعی لازم است.');});
 $('#voice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#voiceStatus').textContent='این مرورگر تشخیص گفتار را پشتیبانی نمی‌کند.';return;}const r=new SR();r.lang='fa-IR';r.onresult=e=>$('#spoken').value=e.results[0][0].transcript;r.onerror=()=>$('#voiceStatus').textContent='تشخیص گفتار انجام نشد؛ دوباره تلاش کنید.';r.onstart=()=>$('#voiceStatus').textContent='در حال شنیدن…';r.onend=()=>$('#voiceStatus').textContent='پایان دریافت صدا.';r.start();});
-$('#loadQuestions').addEventListener('click',()=>{const g=$('#grade').value,s=$('#subject').value,t=$('#topic').value.trim();$('#questions').insertAdjacentHTML('afterbegin','<div class="question"><p><b>'+s+' · پایه '+g+'</b><br>برای مبحث «'+(t||'مرور کلی')+'» هنوز سؤال اختصاصی در بانک نمونه ثبت نشده است.</p><div class="answer show">با تکمیل بانک سؤال، تمرین‌ها و پاسخ‌های تشریحی این بخش نمایش داده می‌شوند.</div></div>');});
+$('#loadQuestions').addEventListener('click',async()=>{
+ const g=Number($('#grade').value),s=$('#subject').value,t=$('#topic').value.trim();
+ const root=$('#questions');root.replaceChildren();
+ let q=supabaseClient.from('questions').select('id,grade,subject,topic,prompt,answer_md,explanation_md,difficulty').eq('grade',g).eq('subject',s).eq('is_published',true).order('created_at',{ascending:true}).limit(40);
+ if(t) q=q.ilike('topic','%'+t+'%');
+ const {data,error}=await q;
+ if(error){const p=document.createElement('p');p.className='muted';p.textContent='دریافت تمرین‌ها ممکن نشد. اتصال اینترنت را بررسی کنید.';root.append(p);return;}
+ if(!data||!data.length){const p=document.createElement('p');p.className='muted';p.textContent='برای این پایه و درس هنوز سؤالی در بانک منتشر نشده است.';root.append(p);return;}
+ data.forEach(item=>{
+  const card=document.createElement('div');card.className='question';
+  const p=document.createElement('p');const b=document.createElement('b');b.textContent=item.subject+' · پایه '+item.grade+' · '+item.topic;p.append(b,document.createElement('br'),document.createTextNode(item.prompt));
+  const btn=document.createElement('button');btn.className='secondary';btn.textContent='نمایش پاسخ تشریحی';
+  const ans=document.createElement('div');ans.className='answer';ans.textContent=(item.answer_md?item.answer_md+' — ':'')+item.explanation_md;
+  btn.addEventListener('click',()=>ans.classList.toggle('show'));card.append(p,btn,ans);root.append(card);
+ });
+});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
