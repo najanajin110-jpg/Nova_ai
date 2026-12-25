@@ -72,7 +72,32 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
 const SUPABASE_URL='https://wwaqnuwmxmfgvupqdhmm.supabase.co';
 const SUPABASE_KEY='sb_publishable__bZYXmeXi8C1roCO3lYI1Q_okF6mhpT';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const ACTIVITY_URL=SUPABASE_URL+'/functions/v1/studymate-activity';
 const $=s=>document.querySelector(s);
+function getVisitorId(){
+ let id=localStorage.getItem('studymate_visitor_id');
+ if(!id){id=crypto.randomUUID();localStorage.setItem('studymate_visitor_id',id);}
+ return id;
+}
+const visitorId=getVisitorId();
+async function sendActivity(action){
+ try{
+  const r=await fetch(ACTIVITY_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({action,visitorId})});
+  if(!r.ok)throw new Error('activity_failed');
+  return await r.json();
+ }catch(_){return null;}
+}
+async function refreshMetrics(){
+ const data=await sendActivity('stats');
+ if(!data)return;
+ $('#visits').textContent=Number(data.total_visits||0).toLocaleString('fa-IR');
+ $('#learners').textContent=Number(data.unique_learners||0).toLocaleString('fa-IR');
+ $('#online').textContent=Number(data.online_now||0).toLocaleString('fa-IR');
+}
+sendActivity('visit').then(refreshMetrics);
+sendActivity('heartbeat');
+setInterval(()=>{sendActivity('heartbeat');refreshMetrics();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sendActivity('heartbeat');});
 document.querySelectorAll('.reveal').forEach(b=>b.addEventListener('click',()=>b.nextElementSibling.classList.toggle('show')));
 $('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('#preview').src=u;$('#preview').style.display='block';$('#analyze').disabled=false;});
 $('#analyze').addEventListener('click',()=>{alert('تحلیل تصویر هنوز فعال نشده است. اتصال backend امن OCR و هوش مصنوعی لازم است.');});
@@ -84,6 +109,7 @@ $('#loadQuestions').addEventListener('click',async()=>{
  if(t) q=q.ilike('topic','%'+t+'%');
  const {data,error}=await q;
  if(error){const p=document.createElement('p');p.className='muted';p.textContent='دریافت تمرین‌ها ممکن نشد. اتصال اینترنت را بررسی کنید.';root.append(p);return;}
+ if(data&&data.length)sendActivity('activity');
  if(!data||!data.length){const p=document.createElement('p');p.className='muted';p.textContent='برای این پایه و درس هنوز سؤالی در بانک منتشر نشده است.';root.append(p);return;}
  data.forEach(item=>{
   const card=document.createElement('div');card.className='question';
