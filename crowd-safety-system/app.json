@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "ایمنی تجمعات",
+    "slug": "crowd-safety-system",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F4F7FA"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.example.crowdsafety"
+    },
+    "android": {
+      "package": "org.example.crowdsafety",
+      "adaptiveIcon": {
+        "backgroundColor": "#F4F7FA"
+      }
+    }
+  }
+}
