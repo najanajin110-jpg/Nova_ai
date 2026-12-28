@@ -2,65 +2,85 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827"><title>آمار | مدیریت اموال</title>
+<meta name="theme-color" content="#111827"><title>آمار</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1120;--panel:#121c2e;--panel2:#18243a;--line:#2b3a52;--txt:#eef4ff;--muted:#9aabc3;--accent:#62a8ff;--good:#2dd4a7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input{font:inherit}header{padding:18px 22px;background:#101a2b;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:22px;margin:0}header small{color:var(--muted)}.wrap{max-width:1500px;margin:auto;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button,.actions button,.toolbtn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:9px;padding:10px 13px;cursor:pointer;min-height:42px}.tabs button.active{background:#1d4778;border-color:var(--accent)}button:hover{filter:brightness(1.15)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}.toolbar input{flex:1;min-width:190px;background:#0b1424;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:11px}.hint{color:var(--muted);font-size:12px}.tablebox{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);min-height:300px}.numbers,.sums{flex:0 0 auto;background:#101a2b;display:flex;flex-direction:column;z-index:2}.numbers{border-left:1px solid var(--line)}.sums{border-right:1px solid var(--line);min-width:112px}.railhead,.railcell{height:48px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-bottom:1px solid var(--line);white-space:nowrap}.railhead{font-weight:bold;color:#bcd3f2;background:#18263c}.railcell{font-variant-numeric:tabular-nums}.gridscroll{overflow:auto;flex:1;min-width:0;direction:ltr}.grid{border-collapse:separate;border-spacing:0;min-width:100%;direction:rtl}.grid th,.grid td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);min-width:150px;height:48px;padding:5px 8px;text-align:right}.grid th{background:#18263c;position:sticky;top:0;z-index:1}.grid th input,.grid td input{width:100%;min-width:80px;border:1px solid transparent;background:transparent;color:var(--txt);padding:7px;border-radius:6px;outline:none}.grid th input{font-weight:bold}.grid td input:focus,.grid th input:focus{border-color:var(--accent);background:#0b1424}.celltools{display:flex;align-items:center;gap:3px}.mic{border:0;background:transparent;color:var(--accent);cursor:pointer;font-size:17px;padding:5px}.sumtotal{margin-top:auto;background:#1a3450;font-weight:bold}.totalbar{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;background:#12243a;border:1px solid var(--line);border-radius:10px;margin-top:12px}.totalbar strong{color:var(--good);font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;flex-wrap:wrap}.danger{color:#ffaaa7!important}.colorpick{width:34px;height:34px;padding:2px;border:1px solid var(--line);background:var(--panel2);border-radius:7px}.empty{padding:25px;text-align:center;color:var(--muted)}@media(max-width:650px){.wrap{padding:10px}header{padding:14px}.sums{min-width:88px}.grid th,.grid td{min-width:130px}.toolbar{gap:6px}.toolbar button{padding:9px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;min-height:40px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:8px;padding:8px 11px}button:hover{filter:brightness(1.18)}header{padding:16px 20px;background:#101a2b;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}header input{font-size:22px;font-weight:bold;width:min(330px,70vw);background:transparent;color:var(--txt);border:1px solid transparent;border-radius:7px;padding:6px}header input:focus,.subject:focus{border-color:var(--accent);outline:none;background:#0b1424}.wrap{max-width:1600px;margin:auto;padding:16px}.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{margin-bottom:12px}.tabs button.active{background:#1d4778;border-color:var(--accent)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}.searchbox{display:flex;gap:6px;flex:1;min-width:250px}.searchbox input{flex:1;min-width:0}.toolbar input,.subject{background:#0b1424;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px}.subjectline{display:flex;align-items:center;gap:8px;margin:0 0 12px}.subject{font-size:18px;font-weight:bold;flex:1;min-width:150px}.hint{color:var(--muted);font-size:12px}.mic{font-size:18px;min-width:44px;background:#17365a;border-color:#356a9e}.mic.listening{background:#7a342f;border-color:#ef8179}.tablebox{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);min-height:260px}.numbers,.sums{flex:0 0 auto;background:#101a2b;display:flex;flex-direction:column;z-index:2}.numbers{border-left:1px solid var(--line);min-width:92px}.sums{border-right:1px solid var(--line);min-width:105px}.railhead,.railcell{min-height:54px;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.railhead{font-weight:bold;color:#bcd3f2;background:#18263c}.railcell{font-variant-numeric:tabular-nums}.rowdel,.coldel{color:#ffaaa7;background:#48252d;border-color:#75404a;padding:3px 7px;min-height:30px}.gridscroll{overflow:auto;flex:1;min-width:0;direction:ltr}.grid{border-collapse:separate;border-spacing:0;min-width:100%;direction:rtl}.grid th,.grid td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);min-width:155px;height:54px;padding:5px 7px;text-align:right}.grid th{background:#18263c;position:sticky;top:0;z-index:1}.grid th .headtools{display:flex;align-items:center;gap:5px}.grid th input,.grid td input{width:100%;min-width:65px;border:1px solid transparent;background:transparent;color:var(--txt);padding:8px 6px;border-radius:6px;outline:none}.grid th input{font-weight:bold}.grid td input:focus,.grid th input:focus{border-color:var(--accent);background:#0b1424}.grid td.selected{outline:2px solid var(--accent);outline-offset:-2px;background:#17304c}.sumtotal{margin-top:auto;background:#1a3450;font-weight:bold}.totalbar{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;background:#12243a;border:1px solid var(--line);border-radius:10px;margin-top:12px}.totalbar strong{color:var(--good);font-variant-numeric:tabular-nums}.danger{color:#ffaaa7}.colorpick{width:38px;height:38px;padding:2px}.empty{padding:24px;text-align:center;color:var(--muted)}@media(max-width:650px){.wrap{padding:9px}.sums{min-width:85px}.grid th,.grid td{min-width:135px}.toolbar{gap:6px}.numbers{min-width:82px}}
 </style></head>
 <body>
-<header><div style="font-size:28px">▦</div><div><h1>آمار</h1><small>سامانه ثبت و جمع‌بندی اموال — پیش‌نمایش HTML</small></div></header>
+<header><span style="font-size:28px">▦</span><input id="appTitle" aria-label="نام برنامه" value="آمار"><small class="hint">مدیریت و جمع‌بندی اموال</small></header>
 <main class="wrap">
 <nav class="tabs" id="tabs"><button data-page="weapons" class="active">تسلیحات</button><button data-page="equipment">تجهیزات</button><button data-page="other">بقیه اموال</button></nav>
+<div class="subjectline"><label for="subject" class="hint">موضوع جدول:</label><input id="subject" class="subject" aria-label="موضوع جدول" value="فهرست تسلیحات"></div>
 <section class="toolbar">
-<input id="search" aria-label="جستجو در همه ستون‌ها" placeholder="جستجو در تمام ستون‌های این بخش…">
-<div class="actions">
-<button id="addRow">＋ ردیف</button><button id="addCol">＋ ستون</button><button id="delCol" class="danger">− ستون آخر</button><button id="delRows" class="danger">− ردیف‌های انتخاب‌شده</button>
-<button id="csv">خروجی CSV</button><button id="image">خروجی تصویر</button><button id="reset">بازنشانی نمونه</button>
-</div>
-<label class="hint">رنگ <input id="color" class="colorpick" type="color" value="#213a56" title="رنگ بخش انتخاب‌شده"></label>
+<div class="searchbox"><input id="search" aria-label="جستجوی کلی" placeholder="جستجو در همه ستون‌ها و ردیف‌های این بخش…"><button id="searchVoice" class="mic" title="جستجوی صوتی" aria-label="جستجوی صوتی">🎙</button></div>
+<div class="actions"><button id="addRow">＋ افزودن ردیف</button><button id="addCol">＋ افزودن ستون</button><button id="csv">خروجی CSV</button><button id="image">خروجی تصویر</button></div>
+<label class="hint">رنگ سلول <input id="color" class="colorpick" type="color" value="#213a56" title="رنگ سلول انتخاب‌شده"></label>
 </section>
 <div class="tablebox">
-<div class="numbers" id="numbers"></div>
-<div class="gridscroll"><table class="grid" id="grid"></table></div>
-<div class="sums" id="sums"></div>
+<div class="numbers" id="numbers"></div><div class="gridscroll"><table class="grid" id="grid"></table></div><div class="sums" id="sums"></div>
 </div>
 <div class="totalbar"><span>جمع کل ردیف‌های قابل مشاهده</span><strong id="grand">۰</strong></div>
-<p class="hint">برای ویرایش، روی عنوان ستون یا خانه کلیک کنید. اعداد فارسی، عربی و انگلیسی در جمع محاسبه می‌شوند. ذخیره‌سازی به‌صورت خودکار روی همین مرورگر انجام می‌شود.</p>
+<p class="hint" id="voiceHint">برای ورود صوتی، ابتدا یک سلول را انتخاب کنید و سپس فقط از دکمه میکروفون کنار جستجو استفاده کنید. برای جستجوی صوتی، وقتی هیچ سلولی انتخاب نشده باشد، متن در کادر جستجو قرار می‌گیرد.</p>
 </main>
 <script>
-const pages=['weapons','equipment','other'];const labels={weapons:'تسلیحات',equipment:'تجهیزات',other:'بقیه اموال'};
-const seed=()=>({weapons:{headers:['شرح / نام','تعداد','مغایرت‌گیری'],rows:[['سلاح نمونه','۱۲','۰'],['تجهیز نمونه','۳','۱']]},equipment:{headers:['شرح / نام','تعداد','وضعیت'],rows:[['تجهیزات نمونه','۵','سالم']]},other:{headers:['شرح / نام','تعداد','توضیحات'],rows:[['سایر اموال نمونه','۲','نمونه']]}});
-let data=load(),page='weapons',selected=null;
-function load(){try{return JSON.parse(localStorage.getItem('amarData'))||seed()}catch{return seed()}}
-function save(){localStorage.setItem('amarData',JSON.stringify(data))}
+const labels={weapons:'تسلیحات',equipment:'تجهیزات',other:'بقیه اموال'};
+const seed=()=>({title:'آمار',pages:{weapons:{subject:'فهرست تسلیحات',headers:['شرح / نام','تعداد','مغایرت‌گیری'],rows:[['سلاح نمونه','۱۲','۰'],['تجهیز نمونه','۳','۱']]},equipment:{subject:'فهرست تجهیزات',headers:['شرح / نام','تعداد','وضعیت'],rows:[['تجهیزات نمونه','۵','سالم']]},other:{subject:'فهرست سایر اموال',headers:['شرح / نام','تعداد','توضیحات'],rows:[['سایر اموال نمونه','۲','نمونه']]}}});
+function load(){try{let x=JSON.parse(localStorage.getItem('amarData'));if(!x)return seed();if(!x.pages)x={title:'آمار',pages:x};let s=seed();for(let k of Object.keys(s.pages)){let p=x.pages[k]||s.pages[k];p.subject=p.subject||s.pages[k].subject;p.headers=Array.isArray(p.headers)?p.headers:s.pages[k].headers;p.rows=Array.isArray(p.rows)?p.rows:[];p.rows=p.rows.map(r=>p.headers.map((_,i)=>r[i]??''));x.pages[k]=p}return x}catch{return seed()}}
+let data=load(),page='weapons',selectedCell=null,recognition=null;
+function save(){try{localStorage.setItem('amarData',JSON.stringify(data))}catch(e){alert('ذخیره‌سازی مرورگر انجام نشد. فضای ذخیره‌سازی را بررسی کنید.')}}
 function digits(s){return String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٬/g,'').replace(/٫/g,'.').replace(/,/g,'')}
 function num(s){let n=Number(digits(s).trim());return Number.isFinite(n)?n:0}
 function fmt(n){return new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(n)}
-function filtered(){let q=document.getElementById('search').value.trim().toLocaleLowerCase();return data[page].rows.map((r,i)=>({r,i})).filter(x=>!q||x.r.some(v=>String(v).toLocaleLowerCase().includes(q)))}
-function render(){
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- const d=data[page],items=filtered(),grid=document.getElementById('grid'),nums=document.getElementById('numbers'),sums=document.getElementById('sums');
- nums.innerHTML='<div class="railhead">ردیف</div>'+items.map(x=>'<div class="railcell">'+fmt(x.i+1)+'</div>').join('');
- sums.innerHTML='<div class="railhead">جمع ردیف</div>'+items.map(x=>'<div class="railcell">'+fmt(x.r.reduce((a,v)=>a+num(v),0))+'</div>').join('')+'<div class="railcell sumtotal">'+fmt(items.reduce((a,x)=>a+x.r.reduce((z,v)=>z+num(v),0),0))+'</div>';
- grid.innerHTML='<thead><tr>'+d.headers.map((h,i)=>'<th><input aria-label="عنوان ستون" data-head="'+i+'" value="'+esc(h)+'"></th>').join('')+'</tr></thead><tbody>'+items.map(x=>'<tr>'+x.r.map((v,j)=>'<td><div class="celltools"><input aria-label="مقدار سلول" data-row="'+x.i+'" data-col="'+j+'" value="'+esc(v)+'"><button class="mic" data-voice="'+x.i+','+j+'" title="ورود صوتی">🎙</button></div></td>').join('')+'</tr>').join('')+'</tbody>';
- document.getElementById('grand').textContent=fmt(items.reduce((a,x)=>a+x.r.reduce((z,v)=>z+num(v),0),0));
- grid.querySelectorAll('[data-head]').forEach(el=>el.addEventListener('change',()=>{d.headers[+el.dataset.head]=el.value;save()}));
- grid.querySelectorAll('[data-row]').forEach(el=>el.addEventListener('change',()=>{d.rows[+el.dataset.row][+el.dataset.col]=el.value;save();render()}));
- grid.querySelectorAll('[data-voice]').forEach(el=>el.addEventListener('click',()=>voice(el.dataset.voice)));
- grid.querySelectorAll('td').forEach((el,i)=>el.addEventListener('click',()=>{selected=el;document.getElementById('color').value='#213a56'}));
-}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function voice(key){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('ورود صوتی در این مرورگر پشتیبانی نمی‌شود. از Chrome استفاده کنید.');return}const [r,c]=key.split(',').map(Number);const rec=new SR();rec.lang=document.documentElement.lang==='fa'?'fa-IR':'en-US';rec.interimResults=false;rec.onresult=e=>{data[page].rows[r][c]=e.results[0][0].transcript;save();render()};rec.onerror=()=>alert('تشخیص صدا انجام نشد. مجوز میکروفون را بررسی کنید.');rec.start()}
-document.getElementById('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b){page=b.dataset.page;document.getElementById('search').value='';render()}});
-document.getElementById('search').addEventListener('input',render);
-document.getElementById('addRow').onclick=()=>{data[page].rows.push(data[page].headers.map(()=>''));save();render()};
-document.getElementById('addCol').onclick=()=>{let d=data[page];d.headers.unshift('ستون جدید');d.rows.forEach(r=>r.unshift(''));save();render()};
-document.getElementById('delCol').onclick=()=>{let d=data[page];if(d.headers.length<=1)return;d.headers.pop();d.rows.forEach(r=>r.pop());save();render()};
-document.getElementById('delRows').onclick=()=>{let d=data[page],q=document.getElementById('search').value.trim().toLowerCase();if(!q){alert('برای حذف گروهی، ابتدا ردیف‌ها را با جستجو فیلتر کنید.');return}d.rows=d.rows.filter(r=>!r.some(v=>String(v).toLowerCase().includes(q)));save();render()};
-document.getElementById('reset').onclick=()=>{if(confirm('اطلاعات ذخیره‌شده با نمونه اولیه جایگزین شود؟')){data=seed();save();render()}};
-document.getElementById('color').oninput=e=>{if(selected)selected.style.background=e.target.value};
-document.getElementById('csv').onclick=()=>{let d=data[page],rows=[d.headers,...filtered().map(x=>x.r)];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),labels[page]+'.csv')};
-function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-document.getElementById('image').onclick=()=>{let d=data[page],rows=[d.headers,...filtered().map(x=>x.r)],cellW=190,cellH=48,w=cellW*d.headers.length,h=cellH*rows.length+20,c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.font='16px Tahoma';x.textAlign='right';rows.forEach((r,ri)=>r.forEach((v,ci)=>{let xx=w-(ci+1)*cellW,yy=ri*cellH+10;x.fillStyle=ri===0?'#dce8f7':'#fff';x.fillRect(xx,yy,cellW,cellH);x.strokeStyle='#8293a8';x.strokeRect(xx,yy,cellW,cellH);x.fillStyle='#142033';x.fillText(String(v).slice(0,22),xx+cellW-10,yy+29)}));c.toBlob(b=>download(b,labels[page]+'.png'))};
-render();
+function filtered(){let q=document.getElementById('search').value.trim().toLocaleLowerCase();return data.pages[page].rows.map((r,i)=>({r,i})).filter(x=>!q||x.r.some(v=>String(v).toLocaleLowerCase().includes(q)))}
+function render(){
+ let p=data.pages[page],items=filtered();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.getElementById('appTitle').value=data.title;document.getElementById('subject').value=p.subject;
+ document.getElementById('numbers').innerHTML='<div class="railhead">ردیف</div>'+items.map(x=>'<div class="railcell">'+fmt(x.i+1)+' <button class="rowdel" data-delrow="'+x.i+'" title="حذف این ردیف" aria-label="حذف ردیف">×</button></div>').join('');
+ let total=items.reduce((a,x)=>a+x.r.reduce((z,v)=>z+num(v),0),0);
+ document.getElementById('sums').innerHTML='<div class="railhead">جمع ردیف</div>'+items.map(x=>'<div class="railcell">'+fmt(x.r.reduce((a,v)=>a+num(v),0))+'</div>').join('')+'<div class="railcell sumtotal">'+fmt(total)+'</div>';
+ let html='<thead><tr>'+p.headers.map((h,i)=>'<th><div class="headtools"><input aria-label="ویرایش سرستون" data-head="'+i+'" value="'+esc(h)+'"><button class="coldel" data-delcol="'+i+'" title="حذف این ستون" aria-label="حذف ستون">×</button></div></th>').join('')+'</tr></thead><tbody>';
+ html+=items.map(x=>'<tr>'+x.r.map((v,j)=>'<td data-cell="'+x.i+','+j+'" class="'+(selectedCell&&selectedCell.r===x.i&&selectedCell.c===j?'selected':'')+'"><input aria-label="ویرایش سلول" data-row="'+x.i+'" data-col="'+j+'" value="'+esc(v)+'"></td>').join('')+'</tr>').join('')+'</tbody>';
+ document.getElementById('grid').innerHTML=html;document.getElementById('grand').textContent=fmt(total);
+ document.querySelectorAll('[data-head]').forEach(el=>{el.addEventListener('input',()=>{p.headers[+el.dataset.head]=el.value;save()})});
+ document.querySelectorAll('[data-row]').forEach(el=>{
+  const choose=()=>{selectedCell={r:+el.dataset.row,c:+el.dataset.col};document.querySelectorAll('td.selected').forEach(td=>td.classList.remove('selected'));el.closest('td').classList.add('selected')};
+  el.addEventListener('focus',choose);el.addEventListener('click',choose);
+  el.addEventListener('input',()=>{p.rows[+el.dataset.row][+el.dataset.col]=el.value;save();updateSums()});
+ });
+ document.querySelectorAll('[data-delrow]').forEach(b=>b.addEventListener('click',()=>{let i=+b.dataset.delrow;p.rows.splice(i,1);if(selectedCell&&selectedCell.r===i)selectedCell=null;else if(selectedCell&&selectedCell.r>i)selectedCell.r--;save();render()}));
+ document.querySelectorAll('[data-delcol]').forEach(b=>b.addEventListener('click',()=>{if(p.headers.length<=1){alert('جدول باید دست‌کم یک ستون داشته باشد.');return}let i=+b.dataset.delcol;p.headers.splice(i,1);p.rows.forEach(r=>r.splice(i,1));if(selectedCell){if(selectedCell.c===i)selectedCell=null;else if(selectedCell.c>i)selectedCell.c--}save();render()}));
+}
+function updateSums(){let items=filtered(),total=0;document.getElementById('sums').innerHTML='<div class="railhead">جمع ردیف</div>'+items.map(x=>{let n=x.r.reduce((a,v)=>a+num(v),0);total+=n;return '<div class="railcell">'+fmt(n)+'</div>'}).join('')+'<div class="railcell sumtotal">'+fmt(total)+'</div>';document.getElementById('grand').textContent=fmt(total)}
+function startVoice(target){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('تشخیص گفتار در این مرورگر در دسترس نیست. از Chrome و مجوز میکروفون استفاده کنید.');return}
+ if(recognition){try{recognition.stop()}catch{}}
+ let rec=new SR();recognition=rec;rec.lang='fa-IR';rec.interimResults=true;rec.continuous=false;
+ const btn=document.getElementById('searchVoice');btn.classList.add('listening');btn.textContent='■';
+ let finalText='';
+ rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}
+  if(target==='search')document.getElementById('search').value=finalText+interim;
+  else {let el=document.querySelector('[data-row="'+target.r+'"][data-col="'+target.c+'"]');if(el)el.value=finalText+interim}
+ };
+ rec.onerror=()=>{btn.classList.remove('listening');btn.textContent='🎙';recognition=null};
+ rec.onend=()=>{btn.classList.remove('listening');btn.textContent='🎙';recognition=null;
+  let value=finalText.trim();if(!value)return;
+  if(target==='search'){document.getElementById('search').value=value;render()}
+  else{let p=data.pages[page],r=target.r,c=target.c;if(p.rows[r]){p.rows[r][c]=value;save();render()}}
+ };
+ rec.start();
+}
+document.getElementById('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b){page=b.dataset.page;selectedCell=null;document.getElementById('search').value='';render()}});
+document.getElementById('search').addEventListener('input',()=>{selectedCell=null;render()});
+document.getElementById('searchVoice').onclick=()=>startVoice(selectedCell?{...selectedCell}:'search');
+document.getElementById('addRow').onclick=()=>{let p=data.pages[page];p.rows.push(p.headers.map(()=>''));save();render();let i=p.rows.length-1,el=document.querySelector('[data-row="'+i+'"][data-col="0"]');if(el)el.focus()};
+document.getElementById('addCol').onclick=()=>{let p=data.pages[page];p.headers.push('ستون جدید');p.rows.forEach(r=>r.push(''));save();render();let i=p.headers.length-1,el=document.querySelector('[data-head="'+i+'"]');if(el){el.focus();el.select()}};
+document.getElementById('appTitle').addEventListener('input',e=>{data.title=e.target.value;document.title=e.target.value||'آمار';save()});
+document.getElementById('subject').addEventListener('input',e=>{data.pages[page].subject=e.target.value;save()});
+document.getElementById('color').oninput=e=>{if(selectedCell){let el=document.querySelector('[data-cell="'+selectedCell.r+','+selectedCell.c+'"]');if(el)el.style.background=e.target.value}};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.getElementById('csv').onclick=()=>{let p=data.pages[page],rows=[[p.subject],p.headers,...filtered().map(x=>x.r)];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),labels[page]+'.csv')};
+document.getElementById('image').onclick=()=>{let p=data.pages[page],rows=[[p.subject],p.headers,...filtered().map(x=>x.r)],cw=190,ch=48,w=cw*Math.max(1,p.headers.length),h=ch*rows.length+12,c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.font='16px Tahoma';x.textAlign='right';rows.forEach((r,ri)=>r.forEach((v,ci)=>{let xx=w-(ci+1)*cw,yy=ri*ch+6;x.fillStyle=ri<2?'#dce8f7':'#fff';x.fillRect(xx,yy,cw,ch);x.strokeStyle='#8293a8';x.strokeRect(xx,yy,cw,ch);x.fillStyle='#142033';x.fillText(String(v).slice(0,22),xx+cw-10,yy+29)}));c.toBlob(b=>download(b,labels[page]+'.png'))};
+render();save();
 </script></body></html>
