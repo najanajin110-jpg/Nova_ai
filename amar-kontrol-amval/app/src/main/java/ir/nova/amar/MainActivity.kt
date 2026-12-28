@@ -476,10 +476,15 @@ class MainActivity : Activity() {
         row.drop(1).sumOf { numericValue(it) }
 
     private fun updateTotals() {
-        rows.forEachIndexed { ri, row ->
-            (sumRail.getChildAt(ri + 1) as? TextView)?.text = fmt.format(rowTotal(row))
+        val query = searchQuery.trim()
+        val visibleRows = rows.indices.filter { ri ->
+            query.isEmpty() || rows[ri].any { it.contains(query, ignoreCase = true) }
         }
-        val total = rows.sumOf { rowTotal(it) }
+        visibleRows.forEachIndexed { visibleIndex, rowIndex ->
+            (sumRail.getChildAt(visibleIndex + 1) as? TextView)?.text =
+                fmt.format(rowTotal(rows[rowIndex]))
+        }
+        val total = visibleRows.sumOf { rowTotal(rows[it]) }
         grandTotalView.text = (if (isEnglish) "Grand Total:  " else "جمع کل:  ") + fmt.format(total)
     }
 
