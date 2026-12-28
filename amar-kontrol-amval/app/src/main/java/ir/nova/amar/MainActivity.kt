@@ -271,35 +271,42 @@ class MainActivity : Activity() {
 
         val formulaBar = root.getChildAt(5) as LinearLayout
         formulaBar.removeAllViews()
-        val formulaLabel = TextView(this).apply {
-            text = if (isEnglish) "Formula:" else "فرمول:"
-            textSize = 11f
-            typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER
-            setTextColor(Color.rgb(48, 42, 38))
-            setPadding(dp(4), 0, dp(4), 0)
+        formulaBar.orientation = LinearLayout.VERTICAL
+        val calculatorInput = EditText(this).apply {
+            hint = if (isEnglish) "Enter calculation, e.g. 12+5*2" else "عبارت محاسباتی را وارد کنید؛ مثال: ۱۲+۵×۲"
+            setSingleLine(true)
+            textSize = 15f
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(10), 0, dp(10), 0)
         }
-        formulaBar.addView(formulaLabel, LinearLayout.LayoutParams(-2, -1))
-        listOf(
-            "=" to "=",
-            "+" to "+",
-            "−" to "-",
-            "×" to "*",
-            "÷" to "/",
-            "(" to "(",
-            ")" to ")"
-        ).forEach { (label, token) ->
-            formulaBar.addView(Button(this).apply {
+        formulaBar.addView(calculatorInput, LinearLayout.LayoutParams(-1, dp(44)))
+        val calculatorActions = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+        }
+        listOf("+" to "+", "−" to "-", "×" to "*", "÷" to "/", "(" to "(", ")" to ")").forEach { (label, token) ->
+            calculatorActions.addView(Button(this).apply {
                 text = label
                 textSize = 15f
                 isAllCaps = false
                 minWidth = dp(38)
                 setPadding(0, 0, 0, 0)
-                setOnClickListener { insertFormulaToken(token) }
-            }, LinearLayout.LayoutParams(0, -1, 1f).apply {
-                setMargins(dp(2), 0, dp(2), 0)
-            })
+                setOnClickListener {
+                    val at = calculatorInput.selectionStart.coerceAtLeast(0)
+                    calculatorInput.text.replace(at, calculatorInput.selectionEnd.coerceAtLeast(at), token)
+                    calculatorInput.requestFocus()
+                }
+            }, LinearLayout.LayoutParams(0, dp(42), 1f).apply { setMargins(dp(2), 0, dp(2), 0) })
         }
+        calculatorActions.addView(Button(this).apply {
+            text = if (isEnglish) "Put answer in cell" else "ثبت پاسخ در جدول"
+            textSize = 10f
+            isAllCaps = false
+            setOnClickListener { putCalculationResult(calculatorInput.text.toString()) }
+        }, LinearLayout.LayoutParams(0, dp(42), 1.6f))
+        formulaBar.addView(calculatorActions, LinearLayout.LayoutParams(-1, dp(44)))
 
         val bottom = root.getChildAt(7) as LinearLayout
         bottom.removeAllViews()
@@ -623,22 +630,43 @@ class MainActivity : Activity() {
         }
     }
 
-    // Accept both Persian/Arabic and Latin digits, with common thousands/decimal separators.
-    private fun numericValue(raw: String): Double {
-        val normalized = buildString {
-            raw.trim().forEach { ch ->
-                when {
-                    Character.digit(ch, 10) in 0..9 -> append(Character.digit(ch, 10))
-                    ch == '.' || ch == '٫' -> append('.')
-                    ch == '-' || ch == '−' || ch == '+' || ch == '*' || ch == '×' || ch == '/' || ch == '÷' || ch == '(' || ch == ')' ->
-                        append(when (ch) { '×' -> '*'; '÷' -> '/'; '−' -> '-'; else -> ch })
-                    ch == ',' || ch == '٬' || ch == ' ' || ch.code == 160 -> Unit
-                    else -> Unit
-                }
+    // Convert Persian/Arabic digits and display operators to parser-friendly text.
+    private fun normalizedExpression(raw: String): String = buildString {
+        raw.trim().forEach { ch ->
+            when {
+                Character.digit(ch, 10) in 0..9 -> append(Character.digit(ch, 10))
+                ch == '.' || ch == '٫' -> append('.')
+                ch == '-' || ch == '−' || ch == '+' || ch == '*' || ch == '×' || ch == '/' || ch == '÷' || ch == '(' || ch == ')' ->
+                    append(when (ch) { '×' -> '*'; '÷' -> '/'; '−' -> '-'; else -> ch })
+                ch == ',' || ch == '٬' || ch == ' ' || ch.code == 160 -> Unit
+                else -> Unit
             }
         }
-        if (raw.trim().startsWith("=")) return runCatching { ArithmeticParser(normalized.drop(1)).parse() }.getOrDefault(0.0)
-        return normalized.toDoubleOrNull() ?: 0.0
+    }
+
+    private fun numericValue(raw: String): Double {
+        val value = normalizedExpression(raw).removePrefix("=")
+        return runCatching {
+            if (value.isEmpty()) 0.0 else ArithmeticParser(value).parse()
+        }.getOrDefault(0.0)
+    }
+
+    private fun putCalculationResult(raw: String) {
+        if (selectedRow !in rows.indices || selectedColumn !in 1 until headers.size) {
+            Toast.makeText(this, if (isEnglish) "Select a destination cell in the table first" else "ابتدا سلول مقصد را در جدول انتخاب کنید", Toast.LENGTH_LONG).show()
+            return
+        }
+        val expression = normalizedExpression(raw).removePrefix("=")
+        val result = runCatching { ArithmeticParser(expression).parse() }.getOrNull()
+        if (result == null) {
+            Toast.makeText(this, if (isEnglish) "Invalid calculation. Check the numbers and operators." else "عبارت محاسباتی نامعتبر است؛ اعداد و عملگرها را بررسی کنید.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val answer = if (result % 1.0 == 0.0) result.toLong().toString() else fmt.format(result)
+        rows[selectedRow][selectedColumn] = answer
+        save()
+        renderTable()
+        Toast.makeText(this, (if (isEnglish) "Answer saved: " else "پاسخ در جدول ثبت شد: ") + answer, Toast.LENGTH_SHORT).show()
     }
 
     private class ArithmeticParser(private val source: String) {
@@ -683,36 +711,6 @@ class MainActivity : Activity() {
             return (tokens.getOrNull(position++) ?: error("Missing number")).toDouble()
         }
         private fun peek(): String? = tokens.getOrNull(position)
-    }
-
-    private fun insertFormulaToken(token: String) {
-        val cell = activeVoiceCell
-        if (cell == null) {
-            Toast.makeText(this, if (isEnglish) "Select a data cell first" else "ابتدا یک سلول اطلاعاتی را انتخاب کنید", Toast.LENGTH_SHORT).show()
-            return
-        }
-        val current = cell.text.toString()
-        if (token == "=") {
-            if (!current.startsWith("=")) {
-                cell.setText("=" + current)
-                cell.setSelection(cell.text.length)
-            }
-            return
-        }
-        if (current.isBlank()) {
-            Toast.makeText(this, if (isEnglish) "Enter a number first, then choose an operation" else "ابتدا عدد را وارد کنید و سپس عملگر را بزنید", Toast.LENGTH_SHORT).show()
-            return
-        }
-        if (!current.startsWith("=")) {
-            cell.setText("=" + current)
-            cell.setSelection(cell.text.length)
-        }
-        val start = cell.selectionStart.coerceAtLeast(0)
-        val end = cell.selectionEnd.coerceAtLeast(start)
-        val editable = cell.text
-        editable.replace(start, end, token)
-        cell.setSelection((start + token.length).coerceAtMost(editable.length))
-        cell.requestFocus()
     }
 
     private fun rowTotal(row: List<String>): Double =
