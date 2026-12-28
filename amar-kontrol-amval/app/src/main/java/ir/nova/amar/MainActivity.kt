@@ -925,18 +925,53 @@ class MainActivity : Activity() {
     }
 
     private fun exportImage() {
-        val bitmap = Bitmap.createBitmap(table.width.coerceAtLeast(1), table.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
-        table.draw(Canvas(bitmap))
-        val uri = MediaStore.Images.Media.insertImage(
-            contentResolver, bitmap, "آمار کنترل اموال", "جدول آمار کنترل اموال"
-        )
-        if (uri != null) {
-            val share = Intent(Intent.ACTION_SEND).apply {
-                type = "image/png"
-                putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri))
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        // Share the complete table, not just the portion currently visible on screen.
+        val previousQuery = searchQuery
+        searchQuery = ""
+        renderTable()
+        table.post {
+            var bitmap: Bitmap? = null
+            try {
+                val body = table.getChildAt(0) as LinearLayout
+                val dataScroll = body.getChildAt(1) as HorizontalScrollView
+                val dataContent = dataScroll.getChildAt(0)
+                val leftRail = body.getChildAt(0)
+                val rightRail = body.getChildAt(2)
+                val fullWidth = (leftRail.width + dataContent.measuredWidth + rightRail.width).coerceAtLeast(1)
+                val bodyHeight = body.height.coerceAtLeast(1)
+                bitmap = Bitmap.createBitmap(fullWidth, bodyHeight + grandTotalView.height, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(bitmap!!)
+                canvas.drawColor(prefs.getInt("table_color", Color.rgb(242, 233, 225)))
+                leftRail.draw(canvas)
+                canvas.save()
+                canvas.translate(leftRail.width.toFloat(), 0f)
+                dataContent.draw(canvas)
+                canvas.restore()
+                canvas.save()
+                canvas.translate((leftRail.width + dataContent.measuredWidth).toFloat(), 0f)
+                rightRail.draw(canvas)
+                canvas.restore()
+                canvas.save()
+                canvas.translate(0f, bodyHeight.toFloat())
+                grandTotalView.draw(canvas)
+                canvas.restore()
+
+                val uri = MediaStore.Images.Media.insertImage(
+                    contentResolver, bitmap, "آمار - $activePage", "تصویر کامل جدول صفحه $activePage"
+                ) ?: throw IllegalStateException("Image export failed")
+                val share = Intent(Intent.ACTION_SEND).apply {
+                    type = "image/png"
+                    putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri))
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                startActivity(Intent.createChooser(share, if (isEnglish) "Share full table" else "اشتراک کامل جدول"))
+            } catch (_: Exception) {
+                Toast.makeText(this, if (isEnglish) "Could not share the full table" else "اشتراک کامل جدول انجام نشد", Toast.LENGTH_LONG).show()
+            } finally {
+                bitmap?.recycle()
+                searchQuery = previousQuery
+                renderTable()
             }
-            startActivity(Intent.createChooser(share, if (isEnglish) "Share table image" else "اشتراک تصویر جدول"))
         }
     }
 }
