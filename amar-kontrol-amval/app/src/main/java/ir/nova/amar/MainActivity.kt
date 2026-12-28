@@ -176,6 +176,11 @@ class MainActivity : Activity() {
 
         val actions = root.getChildAt(4) as LinearLayout
         actions.removeAllViews()
+        button(actions, if (isEnglish) "Voice Search" else "🎙 جستجوی صوتی") { startVoiceSearch() }
+        button(actions, if (isEnglish) "Voice Type" else "🎙 تایپ صوتی") {
+            if (activeVoiceCell == null) Toast.makeText(this, "ابتدا یک سلول را انتخاب کنید", Toast.LENGTH_SHORT).show()
+            else startVoiceInput()
+        }
         button(actions, if (isEnglish) "+ Row" else "＋ ردیف") {
             val newRow = MutableList(headers.size) { "" }
             if (newRow.isNotEmpty()) newRow[0] = (rows.size + 1).toString()
@@ -457,9 +462,9 @@ class MainActivity : Activity() {
                     isFocusable = true
                     isFocusableInTouchMode = true
                     isClickable = true
-                    setOnClickListener { selectedRow = ri; selectedColumn = ci }
+                    setOnClickListener { selectedRow = ri; selectedColumn = ci; activeVoiceCell = this }
                     setOnFocusChangeListener { _, focused ->
-                        if (focused) { selectedRow = ri; selectedColumn = ci }
+                        if (focused) { selectedRow = ri; selectedColumn = ci; activeVoiceCell = this }
                     }
                     setOnLongClickListener {
                         chooseColor("cell_color_" + ri + "_" + ci) { renderTable() }
@@ -478,19 +483,6 @@ class MainActivity : Activity() {
                     })
                 }
                 cellBox.addView(edit, LinearLayout.LayoutParams(0, -1, 1f))
-                val mic = TextView(this).apply {
-                    text = "🎙"
-                    gravity = Gravity.CENTER
-                    textSize = 17f
-                    contentDescription = if (isEnglish) "Voice input" else "ورود صوتی"
-                    setOnClickListener {
-                        selectedRow = ri
-                        selectedColumn = ci
-                        activeVoiceCell = edit
-                        startVoiceInput()
-                    }
-                }
-                cellBox.addView(mic, LinearLayout.LayoutParams(dp(34), -1))
                 dataRow.addView(cellBox, cellParams(cellWidth, rowHeight))
             }
             dataContent.addView(dataRow, LinearLayout.LayoutParams(-2, rowHeight))
@@ -629,6 +621,17 @@ class MainActivity : Activity() {
         }, 10)
     }
 
+    private fun startVoiceSearch() {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (isEnglish) "en-US" else "fa-IR")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, if (isEnglish) "Speak search words" else "عبارت جستجو را بگویید")
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        }
+        try { startActivityForResult(intent, 21) }
+        catch (_: Exception) { Toast.makeText(this, "تشخیص گفتار در دسترس نیست", Toast.LENGTH_LONG).show() }
+    }
+
     private fun startVoiceInput() {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -646,6 +649,13 @@ class MainActivity : Activity() {
     @Deprecated("Legacy document picker callback")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 21 && resultCode == RESULT_OK) {
+            val spoken = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!spoken.isNullOrBlank()) {
+                searchQuery = spoken
+                renderScreen()
+            }
+        }
         if (requestCode == 20 && resultCode == RESULT_OK) {
             val spoken = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
             if (!spoken.isNullOrBlank()) {
