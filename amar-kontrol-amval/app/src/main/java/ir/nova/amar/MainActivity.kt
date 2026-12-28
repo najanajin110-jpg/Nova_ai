@@ -103,7 +103,7 @@ class MainActivity : Activity() {
             layoutDirection = View.LAYOUT_DIRECTION_LTR
             setPadding(0, dp(3), 0, dp(3))
         }
-        root.addView(formulaBar, LinearLayout.LayoutParams(-1, dp(48)))
+        root.addView(formulaBar, LinearLayout.LayoutParams(-1, dp(92)))
 
         val verticalScroll = ScrollView(this).apply {
             isFillViewport = true
