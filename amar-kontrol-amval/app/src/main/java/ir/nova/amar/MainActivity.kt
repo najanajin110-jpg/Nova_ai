@@ -30,10 +30,11 @@ class MainActivity : Activity() {
     private var selectedRow = 0
     private var selectedColumn = 1
     private var revealLeftAfterRender = false
-    private val pages = listOf("تسلیحات", "تجهیزات", "بقیه اموال")
+    private val pages = mutableListOf("تسلیحات", "تجهیزات", "بقیه اموال")
     private var activePage = "تسلیحات"
     private var searchQuery = ""
     private var activeVoiceCell: EditText? = null
+    private var searchEditText: EditText? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,14 +46,14 @@ class MainActivity : Activity() {
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(12, 12, 12, 12)
-            setBackgroundColor(Color.rgb(247, 248, 250))
+            setBackgroundColor(Color.rgb(234, 223, 217))
         }
 
         val title = TextView(this).apply {
             textSize = 23f
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
-            setTextColor(Color.rgb(25, 48, 75))
+            setTextColor(Color.rgb(48, 42, 38))
             setPadding(4, 12, 4, 16)
         }
         root.addView(title)
@@ -245,7 +246,7 @@ class MainActivity : Activity() {
         typeface = Typeface.DEFAULT_BOLD
         setTextColor(Color.WHITE)
         setHintTextColor(Color.LTGRAY)
-        setBackgroundColor(prefs.getInt("column_color_$index", Color.rgb(37, 64, 91)))
+        setBackgroundColor(prefs.getInt("column_color_$index", Color.rgb(53, 74, 162)))
         setPadding(6, 12, 6, 12)
         inputType = InputType.TYPE_CLASS_TEXT
         setOnClickListener { selectedColumn = index }
@@ -308,7 +309,7 @@ class MainActivity : Activity() {
         table.removeAllViews()
         table.orientation = LinearLayout.VERTICAL
         table.layoutDirection = View.LAYOUT_DIRECTION_LTR
-        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
+        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 233, 225)))
         val query = searchQuery.trim()
         val visibleRows = rows.indices.filter { ri ->
             query.isEmpty() || rows[ri].any { it.contains(query, ignoreCase = true) }
@@ -355,7 +356,7 @@ class MainActivity : Activity() {
                 textSize = 13f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(Color.rgb(20, 92, 70))
-                setBackgroundColor(prefs.getInt("row_sum_color_$ri", Color.rgb(215, 235, 205)))
+                setBackgroundColor(prefs.getInt("row_sum_color_$ri", Color.rgb(220, 236, 227)))
                 setPadding(3, 6, 3, 6)
                 setOnLongClickListener {
                     chooseColor("row_sum_color_$ri") { renderTable() }
@@ -380,7 +381,7 @@ class MainActivity : Activity() {
                 inputType = InputType.TYPE_CLASS_TEXT
                 setText(row.getOrElse(0) { (ri + 1).toString() })
                 setPadding(3, 5, 3, 5)
-                setBackgroundColor(prefs.getInt("serial_color_$ri", prefs.getInt("row_color_$ri", Color.rgb(245, 238, 220))))
+                setBackgroundColor(prefs.getInt("serial_color_$ri", prefs.getInt("row_color_$ri", Color.rgb(245, 236, 229))))
                 setOnClickListener { selectedRow = ri; selectedColumn = 0 }
                 setOnFocusChangeListener { _, focused ->
                     if (focused) { selectedRow = ri; selectedColumn = 0 }
@@ -439,7 +440,7 @@ class MainActivity : Activity() {
                     layoutDirection = View.LAYOUT_DIRECTION_LTR
                     setBackgroundColor(prefs.getInt("cell_color_" + ri + "_" + ci,
                         prefs.getInt("column_color_" + ci, prefs.getInt("row_color_" + ri,
-                            if (ri % 2 == 0) Color.rgb(255, 250, 235) else Color.rgb(245, 238, 220)))))
+                            if (ri % 2 == 0) Color.rgb(248, 240, 233) else Color.rgb(245, 238, 220)))))
                 }
                 val edit = EditText(this).apply {
                     setSingleLine(true)
@@ -551,6 +552,8 @@ class MainActivity : Activity() {
             if (row.isNotEmpty()) row[0] = (index + 1).toString()
         }
     }
+
+    private fun subjectKey(page: String) = "subject_" + page.hashCode()
 
     private fun pageStorageKey(key: String) = key + "_" + pages.indexOf(activePage)
 
