@@ -155,7 +155,6 @@ class MainActivity : Activity() {
 
         val searchBar = root.getChildAt(3) as LinearLayout
         searchBar.removeAllViews()
-        val searchBar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         val searchInput = EditText(this).apply {
             hint = if (isEnglish) "Search all columns..." else "جستجو در همه ستون‌ها..."
             singleLine = true
