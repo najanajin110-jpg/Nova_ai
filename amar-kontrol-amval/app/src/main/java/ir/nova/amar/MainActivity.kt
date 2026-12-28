@@ -263,7 +263,7 @@ class MainActivity : Activity() {
 
         val bottom = root.getChildAt(6) as LinearLayout
         bottom.removeAllViews()
-        button(bottom, if (isEnglish) "Export Excel" else "خروجی اکسل") { exportCsv() }
+        button(bottom, if (isEnglish) "Export CSV (Excel)" else "خروجی CSV (قابل باز شدن در اکسل)") { exportCsv() }
         button(bottom, if (isEnglish) "Share Image" else "تصویر و اشتراک") { exportImage() }
         button(bottom, if (isEnglish) "Table Color" else "رنگ جدول") { chooseColor("table_color") { renderTable() } }
         renderTable()
@@ -442,7 +442,7 @@ class MainActivity : Activity() {
                     if (focused) { selectedRow = ri; selectedColumn = 0 }
                 }
                 setOnLongClickListener {
-                    chooseColor("serial_color_$ri") { renderTable() }
+                    chooseColor("row_color_$ri") { renderTable() }
                     true
                 }
                 addTextChangedListener(object : android.text.TextWatcher {
@@ -456,7 +456,20 @@ class MainActivity : Activity() {
                     override fun afterTextChanged(s: android.text.Editable?) {}
                 })
             }
-            serialRail.addView(serialEdit, cellParams(railWidth, rowHeight))
+            val serialBox = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                addView(serialEdit, LinearLayout.LayoutParams(0, -1, 1f))
+                addView(Button(this@MainActivity).apply {
+                    text = "×"
+                    textSize = 12f
+                    minWidth = dp(25)
+                    setPadding(0, 0, 0, 0)
+                    setOnClickListener { deleteRow(ri) }
+                }, LinearLayout.LayoutParams(dp(25), -1))
+            }
+            serialRail.addView(serialBox, cellParams(railWidth, rowHeight))
         }
 
         val dataScroll = HorizontalScrollView(this).apply {
@@ -477,7 +490,20 @@ class MainActivity : Activity() {
         // Physical order is reversed: column 1 is next to the fixed number rail,
         // and every newly appended column appears at the far left.
         headers.indices.filter { it > 0 }.toList().asReversed().forEach { ci ->
-            headerRow.addView(header(shownHeader(headers[ci]), ci), cellParams(cellWidth, headerHeight))
+            val headerBox = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                addView(header(shownHeader(headers[ci]), ci), LinearLayout.LayoutParams(0, -1, 1f))
+                addView(Button(this@MainActivity).apply {
+                    text = "×"
+                    textSize = 12f
+                    minWidth = dp(25)
+                    setPadding(0, 0, 0, 0)
+                    setOnClickListener { deleteColumn(ci) }
+                }, LinearLayout.LayoutParams(dp(25), -1))
+            }
+            headerRow.addView(headerBox, cellParams(cellWidth, headerHeight))
         }
         dataContent.addView(headerRow, LinearLayout.LayoutParams(-2, headerHeight))
 
@@ -640,9 +666,30 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun deleteRow(index: Int) {
+        if (index !in rows.indices) return
+        rows.removeAt(index)
+        renumberRows()
+        selectedRow = selectedRow.coerceAtMost(rows.lastIndex).coerceAtLeast(0)
+        save()
+        renderTable()
+    }
+
+    private fun deleteColumn(index: Int) {
+        if (index !in headers.indices || headers.size <= 2 || index == 0) {
+            Toast.makeText(this, if (isEnglish) "Keep at least one data column" else "حداقل یک ستون اطلاعاتی باید باقی بماند", Toast.LENGTH_SHORT).show()
+            return
+        }
+        headers.removeAt(index)
+        rows.forEach { if (index < it.size) it.removeAt(index) }
+        selectedColumn = selectedColumn.coerceAtMost(headers.lastIndex).coerceAtLeast(1)
+        save()
+        renderTable()
+    }
+
     private fun subjectKey(page: String) = "subject_" + page.hashCode()
 
-    private fun pageStorageKey(key: String) = key + "_" + pages.indexOf(activePage)
+    private fun pageStorageKey(key: String) = key + "_" + activePage.hashCode()
 
     private fun save() {
         prefs.edit().putString("page_names", pages.joinToString("\u001f")).apply()
