@@ -39,6 +39,11 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         isEnglish = prefs.getBoolean("english", false)
+        val savedPages = prefs.getString("page_names", null)
+        if (!savedPages.isNullOrBlank()) {
+            pages.clear()
+            pages.addAll(savedPages.split("\u001f").filter { it.isNotBlank() })
+        }
         activePage = prefs.getString("active_page", "تسلیحات") ?: "تسلیحات"
         if (activePage !in pages) activePage = pages.first()
         load()
@@ -558,6 +563,7 @@ class MainActivity : Activity() {
     private fun pageStorageKey(key: String) = key + "_" + pages.indexOf(activePage)
 
     private fun save() {
+        prefs.edit().putString("page_names", pages.joinToString("\u001f")).apply()
         prefs.edit()
             .putString(pageStorageKey("headers"), headers.joinToString("\u001f"))
             .putString(pageStorageKey("rows"), rows.joinToString("\u001e") { it.joinToString("\u001f") })
