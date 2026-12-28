@@ -109,7 +109,11 @@ class MainActivity : Activity() {
         pageBar.removeAllViews()
         pages.forEach { page ->
             val tab = Button(this).apply {
-                text = page
+                text = if (isEnglish) when (page) {
+                    "تسلیحات" -> "Weapons"
+                    "تجهیزات" -> "Equipment"
+                    else -> "Other Assets"
+                } else page
                 textSize = 11f
                 isAllCaps = false
                 setTextColor(Color.WHITE)
@@ -258,6 +262,7 @@ class MainActivity : Activity() {
             "شرح" -> "Description"
             "تعداد" -> "Quantity"
             "مبلغ" -> "Amount"
+            "مغایرت‌گیری" -> "Discrepancy"
             else -> if (value.startsWith("ستون ")) "Column " + value.removePrefix("ستون ") else value
         }
     }
@@ -538,9 +543,9 @@ class MainActivity : Activity() {
         val grandLabel = if (isEnglish) "Grand Total" else "جمع کل"
         val outputRows = mutableListOf(headers.map { shownHeader(it) } + totalLabel)
         rows.forEach { row ->
-            outputRows.add(row + fmt.format(row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 }))
+            outputRows.add(row + fmt.format(rowTotal(row)))
         }
-        val total = rows.sumOf { row -> row.drop(1).sumOf { it.toDoubleOrNull() ?: 0.0 } }
+        val total = rows.sumOf { row -> rowTotal(row) }
         outputRows.add(listOf(grandLabel, fmt.format(total)))
         pendingCsv = outputRows.joinToString("\n") { line ->
             line.joinToString(",") { "\"" + it.replace("\"", "'") + "\"" }
