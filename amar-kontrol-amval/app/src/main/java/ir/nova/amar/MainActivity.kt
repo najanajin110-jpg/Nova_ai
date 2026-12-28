@@ -97,6 +97,14 @@ class MainActivity : Activity() {
         val actions = LinearLayout(this).apply { gravity = Gravity.CENTER }
         root.addView(actions)
 
+        val formulaBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            setPadding(0, dp(3), 0, dp(3))
+        }
+        root.addView(formulaBar, LinearLayout.LayoutParams(-1, dp(48)))
+
         val verticalScroll = ScrollView(this).apply {
             isFillViewport = true
             isVerticalScrollBarEnabled = true
@@ -261,7 +269,39 @@ class MainActivity : Activity() {
             }
         }
 
-        val bottom = root.getChildAt(6) as LinearLayout
+        val formulaBar = root.getChildAt(5) as LinearLayout
+        formulaBar.removeAllViews()
+        val formulaLabel = TextView(this).apply {
+            text = if (isEnglish) "Formula:" else "فرمول:"
+            textSize = 11f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setTextColor(Color.rgb(48, 42, 38))
+            setPadding(dp(4), 0, dp(4), 0)
+        }
+        formulaBar.addView(formulaLabel, LinearLayout.LayoutParams(-2, -1))
+        listOf(
+            "=" to "=",
+            "+" to "+",
+            "−" to "-",
+            "×" to "*",
+            "÷" to "/",
+            "(" to "(",
+            ")" to ")"
+        ).forEach { (label, token) ->
+            formulaBar.addView(Button(this).apply {
+                text = label
+                textSize = 15f
+                isAllCaps = false
+                minWidth = dp(38)
+                setPadding(0, 0, 0, 0)
+                setOnClickListener { insertFormulaToken(token) }
+            }, LinearLayout.LayoutParams(0, -1, 1f).apply {
+                setMargins(dp(2), 0, dp(2), 0)
+            })
+        }
+
+        val bottom = root.getChildAt(7) as LinearLayout
         bottom.removeAllViews()
         button(bottom, if (isEnglish) "Export CSV (Excel)" else "خروجی CSV (قابل باز شدن در اکسل)") { exportCsv() }
         button(bottom, if (isEnglish) "Share Image" else "تصویر و اشتراک") { exportImage() }
@@ -590,7 +630,8 @@ class MainActivity : Activity() {
                 when {
                     Character.digit(ch, 10) in 0..9 -> append(Character.digit(ch, 10))
                     ch == '.' || ch == '٫' -> append('.')
-                    ch == '-' || ch == '−' || ch == '+' || ch == '*' || ch == '/' || ch == '(' || ch == ')' -> append(ch)
+                    ch == '-' || ch == '−' || ch == '+' || ch == '*' || ch == '×' || ch == '/' || ch == '÷' || ch == '(' || ch == ')' ->
+                        append(when (ch) { '×' -> '*'; '÷' -> '/'; '−' -> '-'; else -> ch })
                     ch == ',' || ch == '٬' || ch == ' ' || ch.code == 160 -> Unit
                     else -> Unit
                 }
@@ -642,6 +683,36 @@ class MainActivity : Activity() {
             return (tokens.getOrNull(position++) ?: error("Missing number")).toDouble()
         }
         private fun peek(): String? = tokens.getOrNull(position)
+    }
+
+    private fun insertFormulaToken(token: String) {
+        val cell = activeVoiceCell
+        if (cell == null) {
+            Toast.makeText(this, if (isEnglish) "Select a data cell first" else "ابتدا یک سلول اطلاعاتی را انتخاب کنید", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val current = cell.text.toString()
+        if (token == "=") {
+            if (!current.startsWith("=")) {
+                cell.setText("=" + current)
+                cell.setSelection(cell.text.length)
+            }
+            return
+        }
+        if (current.isBlank()) {
+            Toast.makeText(this, if (isEnglish) "Enter a number first, then choose an operation" else "ابتدا عدد را وارد کنید و سپس عملگر را بزنید", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (!current.startsWith("=")) {
+            cell.setText("=" + current)
+            cell.setSelection(cell.text.length)
+        }
+        val start = cell.selectionStart.coerceAtLeast(0)
+        val end = cell.selectionEnd.coerceAtLeast(start)
+        val editable = cell.text
+        editable.replace(start, end, token)
+        cell.setSelection((start + token.length).coerceAtMost(editable.length))
+        cell.requestFocus()
     }
 
     private fun rowTotal(row: List<String>): Double =
