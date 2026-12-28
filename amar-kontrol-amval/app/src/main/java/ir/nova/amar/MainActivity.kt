@@ -564,13 +564,58 @@ class MainActivity : Activity() {
                 when {
                     Character.digit(ch, 10) in 0..9 -> append(Character.digit(ch, 10))
                     ch == '.' || ch == '٫' -> append('.')
-                    ch == '-' || ch == '−' -> append('-')
+                    ch == '-' || ch == '−' || ch == '+' || ch == '*' || ch == '/' || ch == '(' || ch == ')' -> append(ch)
                     ch == ',' || ch == '٬' || ch == ' ' || ch.code == 160 -> Unit
                     else -> Unit
                 }
             }
         }
+        if (raw.trim().startsWith("=")) return runCatching { ArithmeticParser(normalized.drop(1)).parse() }.getOrDefault(0.0)
         return normalized.toDoubleOrNull() ?: 0.0
+    }
+
+    private class ArithmeticParser(private val source: String) {
+        private val tokens = Regex("""(?:\\d+(?:\\.\\d*)?|\\.\\d+)|[()+*/-]""")
+            .findAll(source).map { it.value }.toList()
+        private var position = 0
+        fun parse(): Double {
+            require(tokens.isNotEmpty())
+            val value = expression()
+            require(position == tokens.size && value.isFinite())
+            return value
+        }
+        private fun expression(): Double {
+            var value = term()
+            while (peek() == "+" || peek() == "-") {
+                val op = tokens[position++]
+                val right = term()
+                value = if (op == "+") value + right else value - right
+            }
+            return value
+        }
+        private fun term(): Double {
+            var value = factor()
+            while (peek() == "*" || peek() == "/") {
+                val op = tokens[position++]
+                val right = factor()
+                require(op != "/" || right != 0.0)
+                value = if (op == "*") value * right else value / right
+            }
+            return value
+        }
+        private fun factor(): Double {
+            if (peek() == "-") { position++; return -factor() }
+            if (peek() == "+") { position++; return factor() }
+            if (peek() == "(") {
+                position++
+                val value = expression()
+                require(peek() == ")")
+                position++
+                return value
+            }
+            return (tokens.getOrNull(position++) ?: error("Missing number")).toDouble()
+        }
+        private fun peek(): String? = tokens.getOrNull(position)
     }
 
     private fun rowTotal(row: List<String>): Double =
