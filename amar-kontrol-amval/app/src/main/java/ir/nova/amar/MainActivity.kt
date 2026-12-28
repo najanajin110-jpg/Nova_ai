@@ -71,7 +71,7 @@ class MainActivity : Activity() {
         val searchBar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         val searchInput = EditText(this).apply {
             hint = if (isEnglish) "Search all columns..." else "جستجو در همه ستون‌ها..."
-            singleLine = true
+            setSingleLine(true)
             textSize = 14f
             setPadding(dp(10), dp(6), dp(10), dp(6))
             setText(searchQuery)
@@ -153,7 +153,7 @@ class MainActivity : Activity() {
         searchBar.removeAllViews()
         val searchInput = EditText(this).apply {
             hint = if (isEnglish) "Search all columns..." else "جستجو در همه ستون‌ها..."
-            singleLine = true
+            setSingleLine(true)
             textSize = 14f
             setPadding(dp(10), dp(6), dp(10), dp(6))
             setText(searchQuery)
