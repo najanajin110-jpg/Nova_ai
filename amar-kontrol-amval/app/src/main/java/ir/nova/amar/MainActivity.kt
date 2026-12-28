@@ -112,7 +112,7 @@ class MainActivity : Activity() {
         val direction = if (isEnglish) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         root.layoutDirection = direction
         root.getChildAt(0).let { titleView ->
-            (titleView as TextView).text = prefs.getString("table_title", if (isEnglish) "▦  Property Control Statistics" else "▦  آمار کنترل اموال")
+            (titleView as TextView).text = prefs.getString("table_title", "آمار")
             titleView.setOnLongClickListener { editTextDialog(if (isEnglish) "Edit table title" else "ویرایش عنوان جدول", titleView.text.toString()) { value ->
                 prefs.edit().putString("table_title", value).apply()
                 titleView.text = value
