@@ -34,6 +34,28 @@ class MainActivity : Activity() {
     private var activePage = "تسلیحات"
     private var searchQuery = ""
     private var activeVoiceCell: EditText? = null
+    private val themeNames = listOf("معمولی", "مدرن", "پیشرفته", "طلایی", "تیره", "آبی سازمانی")
+    private fun themePalette(): IntArray = when (prefs.getString("app_theme", "معمولی")) {
+        "مدرن" -> intArrayOf(Color.rgb(241, 245, 249), Color.WHITE, Color.rgb(14, 116, 144), Color.rgb(30, 41, 59), Color.rgb(226, 238, 242))
+        "پیشرفته" -> intArrayOf(Color.rgb(232, 237, 245), Color.rgb(250, 252, 255), Color.rgb(49, 64, 112), Color.rgb(30, 39, 62), Color.rgb(222, 229, 241))
+        "طلایی" -> intArrayOf(Color.rgb(249, 244, 230), Color.rgb(255, 252, 242), Color.rgb(164, 119, 32), Color.rgb(69, 54, 29), Color.rgb(241, 229, 195))
+        "تیره" -> intArrayOf(Color.rgb(28, 32, 40), Color.rgb(43, 48, 58), Color.rgb(105, 143, 220), Color.rgb(242, 244, 248), Color.rgb(55, 61, 73))
+        "آبی سازمانی" -> intArrayOf(Color.rgb(229, 239, 249), Color.WHITE, Color.rgb(24, 78, 140), Color.rgb(25, 45, 68), Color.rgb(213, 229, 244))
+        else -> intArrayOf(Color.rgb(234, 223, 217), Color.rgb(245, 236, 229), Color.rgb(53, 74, 162), Color.rgb(48, 42, 38), Color.rgb(242, 233, 225))
+    }
+    private fun chooseAppTheme() {
+        val current = prefs.getString("app_theme", "معمولی")
+        val options = themeNames.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle(if (isEnglish) "Choose app appearance" else "انتخاب ظاهر برنامه")
+            .setSingleChoiceItems(options, themeNames.indexOf(current).coerceAtLeast(0)) { dialog, which ->
+                prefs.edit().putString("app_theme", themeNames[which]).apply()
+                dialog.dismiss()
+                renderScreen()
+            }
+            .setNegativeButton(if (isEnglish) "Cancel" else "انصراف", null)
+            .show()
+    }
     private var searchEditText: EditText? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,14 +73,14 @@ class MainActivity : Activity() {
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(12, 12, 12, 12)
-            setBackgroundColor(Color.rgb(234, 223, 217))
+            setBackgroundColor(themePalette()[0])
         }
 
         val title = TextView(this).apply {
             textSize = 23f
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
-            setTextColor(Color.rgb(48, 42, 38))
+            setTextColor(themePalette()[3])
             setPadding(4, 12, 4, 16)
         }
         root.addView(title)
@@ -149,8 +171,8 @@ class MainActivity : Activity() {
                 } else page
                 textSize = 11f
                 isAllCaps = false
-                setTextColor(if (activePage == page) Color.WHITE else Color.rgb(48, 42, 38))
-                setBackgroundColor(if (activePage == page) Color.rgb(53, 74, 162) else Color.rgb(224, 217, 211))
+                setTextColor(if (activePage == page) Color.WHITE else themePalette()[3])
+                setBackgroundColor(if (activePage == page) themePalette()[2] else themePalette()[1])
                 setOnClickListener {
                     if (activePage != page) {
                         save()
@@ -201,8 +223,8 @@ class MainActivity : Activity() {
             textSize = 17f
             setText(prefs.getString(subjectKey(activePage), "فهرست " + activePage))
             setPadding(dp(12), dp(8), dp(12), dp(8))
-            setBackgroundColor(Color.rgb(245, 236, 229))
-            setTextColor(Color.rgb(48, 42, 38))
+            setBackgroundColor(themePalette()[1])
+            setTextColor(themePalette()[3])
             addTextChangedListener(object : android.text.TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { prefs.edit().putString(subjectKey(activePage), s?.toString().orEmpty()).apply() }
@@ -313,6 +335,7 @@ class MainActivity : Activity() {
         button(bottom, if (isEnglish) "Export CSV (Excel)" else "خروجی CSV (قابل باز شدن در اکسل)") { exportCsv() }
         button(bottom, if (isEnglish) "Share Image" else "تصویر و اشتراک") { exportImage() }
         button(bottom, if (isEnglish) "Save Full Table to Gallery" else "ذخیره کامل جدول در گالری") { saveFullTableToGallery() }
+        button(bottom, if (isEnglish) "Appearance" else "ظاهر برنامه") { chooseAppTheme() }
         button(bottom, if (isEnglish) "Table Color" else "رنگ جدول") { chooseColor("table_color") { renderTable() } }
         renderTable()
     }
@@ -321,6 +344,8 @@ class MainActivity : Activity() {
         val key = "button_label_" + label
         parent.addView(Button(this).apply {
             text = prefs.getString(key, label)
+            setTextColor(themePalette()[3])
+            backgroundTintList = android.content.res.ColorStateList.valueOf(themePalette()[1])
             textSize = 10f
             setOnClickListener { action() }
             setOnLongClickListener {
@@ -412,7 +437,7 @@ class MainActivity : Activity() {
         table.removeAllViews()
         table.orientation = LinearLayout.VERTICAL
         table.layoutDirection = View.LAYOUT_DIRECTION_LTR
-        table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 233, 225)))
+        table.setBackgroundColor(prefs.getInt("table_color", themePalette()[4]))
         val query = searchQuery.trim()
         val visibleRows = rows.indices.filter { ri ->
             query.isEmpty() || rows[ri].any { it.contains(query, ignoreCase = true) }
@@ -524,7 +549,7 @@ class MainActivity : Activity() {
             isHorizontalScrollBarEnabled = true
             isFillViewport = false
             layoutDirection = View.LAYOUT_DIRECTION_LTR
-            setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
+            setBackgroundColor(prefs.getInt("table_color", themePalette()[4]))
         }
         val dataContent = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -895,7 +920,7 @@ class MainActivity : Activity() {
                 val bodyHeight = body.height.coerceAtLeast(1)
                 val bitmap = Bitmap.createBitmap(fullWidth, bodyHeight + grandTotalView.height, Bitmap.Config.ARGB_8888)
                 val canvas = Canvas(bitmap)
-                canvas.drawColor(prefs.getInt("table_color", Color.rgb(242, 233, 225)))
+                canvas.drawColor(prefs.getInt("table_color", themePalette()[4]))
                 leftRail.draw(canvas)
                 canvas.save()
                 canvas.translate(leftRail.width.toFloat(), 0f)
