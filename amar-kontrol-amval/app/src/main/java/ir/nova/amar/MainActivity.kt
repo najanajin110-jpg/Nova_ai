@@ -484,30 +484,39 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun pageStorageKey(key: String) = key + "_" + pages.indexOf(activePage)
+
     private fun save() {
         prefs.edit()
-            .putString("headers", headers.joinToString("\u001f"))
-            .putString("rows", rows.joinToString("\u001e") { it.joinToString("\u001f") })
-            .putBoolean("serial_column_migrated", true)
+            .putString(pageStorageKey("headers"), headers.joinToString("\u001f"))
+            .putString(pageStorageKey("rows"), rows.joinToString("\u001e") { it.joinToString("\u001f") })
+            .putBoolean(pageStorageKey("serial_column_migrated"), true)
             .apply()
     }
 
     private fun load() {
-        prefs.getString("headers", null)?.let { saved ->
-            headers.clear()
-            headers.addAll(saved.split("\u001f"))
-        }
-        storedRows?.let { saved ->
-            rows.clear()
-            saved.split("\u001e").filter { it.isNotEmpty() }
+        val storedHeaders = prefs.getString(pageStorageKey("headers"), null)
+            ?: if (activePage == "بقیه اموال") prefs.getString("headers", null) else null
+        val storedRows = prefs.getString(pageStorageKey("rows"), null)
+            ?: if (activePage == "بقیه اموال") prefs.getString("rows", null) else null
+
+        headers.clear()
+        if (storedHeaders != null) headers.addAll(storedHeaders.split("\u001f"))
+        else headers.addAll(listOf("ردیف", "شرح", "تعداد", "مبلغ", "مغایرت‌گیری"))
+
+        rows.clear()
+        if (storedRows != null) {
+            storedRows.split("\u001e").filter { it.isNotEmpty() }
                 .forEach { rows.add(it.split("\u001f").toMutableList()) }
         }
-        if (headers.isEmpty()) headers.addAll(listOf("ردیف", "شرح", "تعداد", "مبلغ", "مغایرت‌گیری"))
-        if (headers.none { it.replace("‌", "") == "مغایرتگیری" || it == "مغایرت‌گیری" }) headers.add("مغایرت‌گیری")
+
+        if (headers.none { it.replace("‌", "") == "مغایرتگیری" || it == "مغایرت‌گیری" }) {
+            headers.add("مغایرت‌گیری")
+        }
         if (rows.isEmpty()) repeat(5) { index ->
             rows.add(MutableList(headers.size) { "" }.also { it[0] = (index + 1).toString() })
         }
-        // One-time migration keeps the serial-number field as the fixed right rail.
+
         if (!prefs.getBoolean(pageStorageKey("serial_column_migrated"), false)) {
             val firstColumnAlreadyNumbers = rows.isNotEmpty() && rows.withIndex().all { indexed ->
                 indexed.value.firstOrNull() == (indexed.index + 1).toString()
@@ -516,7 +525,6 @@ class MainActivity : Activity() {
                 headers.add(0, "ردیف")
                 rows.forEachIndexed { index, row -> row.add(0, (index + 1).toString()) }
             }
-            prefs.edit().putBoolean(pageStorageKey("serial_column_migrated"), true).apply()
         }
         rows.forEachIndexed { index, row ->
             while (row.size < headers.size) row.add("")
