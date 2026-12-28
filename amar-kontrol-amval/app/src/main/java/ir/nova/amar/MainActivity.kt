@@ -29,10 +29,14 @@ class MainActivity : Activity() {
     private var selectedRow = 0
     private var selectedColumn = 1
     private var revealLeftAfterRender = false
+    private val pages = listOf("تسلیحات", "تجهیزات", "بقیه اموال")
+    private var activePage = "تسلیحات"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         isEnglish = prefs.getBoolean("english", false)
+        activePage = prefs.getString("active_page", "تسلیحات") ?: "تسلیحات"
+        if (activePage !in pages) activePage = pages.first()
         load()
 
         root = LinearLayout(this).apply {
@@ -57,6 +61,9 @@ class MainActivity : Activity() {
             renderScreen()
         }
         root.addView(languageBar)
+
+        val pageBar = LinearLayout(this).apply { gravity = Gravity.CENTER; orientation = LinearLayout.HORIZONTAL }
+        root.addView(pageBar)
 
         val actions = LinearLayout(this).apply { gravity = Gravity.CENTER }
         root.addView(actions)
@@ -98,7 +105,29 @@ class MainActivity : Activity() {
             renderScreen()
         }
 
-        val actions = root.getChildAt(2) as LinearLayout
+        val pageBar = root.getChildAt(2) as LinearLayout
+        pageBar.removeAllViews()
+        pages.forEach { page ->
+            val tab = Button(this).apply {
+                text = page
+                textSize = 11f
+                isAllCaps = false
+                setTextColor(Color.WHITE)
+                setBackgroundColor(if (activePage == page) Color.rgb(25, 88, 125) else Color.rgb(105, 120, 135))
+                setOnClickListener {
+                    if (activePage != page) {
+                        save()
+                        activePage = page
+                        prefs.edit().putString("active_page", activePage).apply()
+                        load()
+                        renderScreen()
+                    }
+                }
+            }
+            pageBar.addView(tab, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(2), dp(3), dp(2), dp(5)) })
+        }
+
+        val actions = root.getChildAt(3) as LinearLayout
         actions.removeAllViews()
         button(actions, if (isEnglish) "+ Row" else "＋ ردیف") {
             val newRow = MutableList(headers.size) { "" }
@@ -135,7 +164,7 @@ class MainActivity : Activity() {
             }
         }
 
-        val bottom = root.getChildAt(4) as LinearLayout
+        val bottom = root.getChildAt(5) as LinearLayout
         bottom.removeAllViews()
         button(bottom, if (isEnglish) "Export Excel" else "خروجی اکسل") { exportCsv() }
         button(bottom, if (isEnglish) "Share Image" else "تصویر و اشتراک") { exportImage() }
@@ -468,17 +497,18 @@ class MainActivity : Activity() {
             headers.clear()
             headers.addAll(saved.split("\u001f"))
         }
-        prefs.getString("rows", null)?.let { saved ->
+        storedRows?.let { saved ->
             rows.clear()
             saved.split("\u001e").filter { it.isNotEmpty() }
                 .forEach { rows.add(it.split("\u001f").toMutableList()) }
         }
-        if (headers.isEmpty()) headers.addAll(listOf("ردیف", "شرح", "تعداد", "مبلغ"))
+        if (headers.isEmpty()) headers.addAll(listOf("ردیف", "شرح", "تعداد", "مبلغ", "مغایرت‌گیری"))
+        if (headers.none { it.replace("‌", "") == "مغایرتگیری" || it == "مغایرت‌گیری" }) headers.add("مغایرت‌گیری")
         if (rows.isEmpty()) repeat(5) { index ->
             rows.add(MutableList(headers.size) { "" }.also { it[0] = (index + 1).toString() })
         }
         // One-time migration keeps the serial-number field as the fixed right rail.
-        if (!prefs.getBoolean("serial_column_migrated", false)) {
+        if (!prefs.getBoolean(pageStorageKey("serial_column_migrated"), false)) {
             val firstColumnAlreadyNumbers = rows.isNotEmpty() && rows.withIndex().all { indexed ->
                 indexed.value.firstOrNull() == (indexed.index + 1).toString()
             }
@@ -486,12 +516,13 @@ class MainActivity : Activity() {
                 headers.add(0, "ردیف")
                 rows.forEachIndexed { index, row -> row.add(0, (index + 1).toString()) }
             }
-            prefs.edit().putBoolean("serial_column_migrated", true).apply()
+            prefs.edit().putBoolean(pageStorageKey("serial_column_migrated"), true).apply()
         }
         rows.forEachIndexed { index, row ->
             while (row.size < headers.size) row.add("")
             if (row.isNotEmpty() && row[0].isBlank()) row[0] = (index + 1).toString()
         }
+        save()
     }
 
     private fun exportCsv() {
