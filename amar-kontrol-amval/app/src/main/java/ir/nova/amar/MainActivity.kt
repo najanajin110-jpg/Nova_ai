@@ -74,7 +74,7 @@ class MainActivity : Activity() {
         val pageBar = LinearLayout(this).apply { gravity = Gravity.CENTER; orientation = LinearLayout.HORIZONTAL }
         root.addView(pageBar)
 
-        val searchBar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val searchBar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; orientation = LinearLayout.VERTICAL }
         val searchInput = EditText(this).apply {
             hint = if (isEnglish) "Search all columns..." else "جستجو در همه ستون‌ها..."
             setSingleLine(true)
@@ -90,6 +90,7 @@ class MainActivity : Activity() {
                 override fun afterTextChanged(s: android.text.Editable?) {}
             })
         }
+        searchEditText = searchInput
         searchBar.addView(searchInput, LinearLayout.LayoutParams(-1, dp(48)))
         root.addView(searchBar)
 
@@ -140,8 +141,8 @@ class MainActivity : Activity() {
                 } else page
                 textSize = 11f
                 isAllCaps = false
-                setTextColor(Color.WHITE)
-                setBackgroundColor(if (activePage == page) Color.rgb(25, 88, 125) else Color.rgb(105, 120, 135))
+                setTextColor(if (activePage == page) Color.WHITE else Color.rgb(48, 42, 38))
+                setBackgroundColor(if (activePage == page) Color.rgb(53, 74, 162) else Color.rgb(224, 217, 211))
                 setOnClickListener {
                     if (activePage != page) {
                         save()
@@ -186,6 +187,21 @@ class MainActivity : Activity() {
 
         val searchBar = root.getChildAt(3) as LinearLayout
         searchBar.removeAllViews()
+        val subjectInput = EditText(this).apply {
+            hint = if (isEnglish) "Table subject / title" else "موضوع / عنوان جدول"
+            setSingleLine(true)
+            textSize = 17f
+            setText(prefs.getString(subjectKey(activePage), "فهرست " + activePage))
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            setBackgroundColor(Color.rgb(245, 236, 229))
+            setTextColor(Color.rgb(48, 42, 38))
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { prefs.edit().putString(subjectKey(activePage), s?.toString().orEmpty()).apply() }
+                override fun afterTextChanged(s: android.text.Editable?) {}
+            })
+        }
+        searchBar.addView(subjectInput, LinearLayout.LayoutParams(-1, dp(48)))
         val searchInput = EditText(this).apply {
             hint = if (isEnglish) "Search all columns..." else "جستجو در همه ستون‌ها..."
             setSingleLine(true)
