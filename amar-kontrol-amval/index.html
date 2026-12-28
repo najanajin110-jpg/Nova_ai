@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>آمار | مدیریت اموال</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#121c2e;--panel2:#18243a;--line:#2b3a52;--txt:#eef4ff;--muted:#9aabc3;--accent:#62a8ff;--good:#2dd4a7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input{font:inherit}header{padding:18px 22px;background:#101a2b;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:22px;margin:0}header small{color:var(--muted)}.wrap{max-width:1500px;margin:auto;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button,.actions button,.toolbtn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:9px;padding:10px 13px;cursor:pointer;min-height:42px}.tabs button.active{background:#1d4778;border-color:var(--accent)}button:hover{filter:brightness(1.15)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}.toolbar input{flex:1;min-width:190px;background:#0b1424;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:11px}.hint{color:var(--muted);font-size:12px}.tablebox{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);min-height:300px}.numbers,.sums{flex:0 0 auto;background:#101a2b;display:flex;flex-direction:column;z-index:2}.numbers{border-left:1px solid var(--line)}.sums{border-right:1px solid var(--line);min-width:112px}.railhead,.railcell{height:48px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-bottom:1px solid var(--line);white-space:nowrap}.railhead{font-weight:bold;color:#bcd3f2;background:#18263c}.railcell{font-variant-numeric:tabular-nums}.gridscroll{overflow:auto;flex:1;min-width:0;direction:ltr}.grid{border-collapse:separate;border-spacing:0;min-width:100%;direction:rtl}.grid th,.grid td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);min-width:150px;height:48px;padding:5px 8px;text-align:right}.grid th{background:#18263c;position:sticky;top:0;z-index:1}.grid th input,.grid td input{width:100%;min-width:80px;border:1px solid transparent;background:transparent;color:var(--txt);padding:7px;border-radius:6px;outline:none}.grid th input{font-weight:bold}.grid td input:focus,.grid th input:focus{border-color:var(--accent);background:#0b1424}.celltools{display:flex;align-items:center;gap:3px}.mic{border:0;background:transparent;color:var(--accent);cursor:pointer;font-size:17px;padding:5px}.sumtotal{margin-top:auto;background:#1a3450;font-weight:bold}.totalbar{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;background:#12243a;border:1px solid var(--line);border-radius:10px;margin-top:12px}.totalbar strong{color:var(--good);font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;flex-wrap:wrap}.danger{color:#ffaaa7!important}.colorpick{width:34px;height:34px;padding:2px;border:1px solid var(--line);background:var(--panel2);border-radius:7px}.empty{padding:25px;text-align:center;color:var(--muted)}@media(max-width:650px){.wrap{padding:10px}header{padding:14px}.sums{min-width:88px}.grid th,.grid td{min-width:130px}.toolbar{gap:6px}.toolbar button{padding:9px}}
+</style></head>
+<body>
+<header><div style="font-size:28px">▦</div><div><h1>آمار</h1><small>سامانه ثبت و جمع‌بندی اموال — پیش‌نمایش HTML</small></div></header>
+<main class="wrap">
+<nav class="tabs" id="tabs"><button data-page="weapons" class="active">تسلیحات</button><button data-page="equipment">تجهیزات</button><button data-page="other">بقیه اموال</button></nav>
+<section class="toolbar">
+<input id="search" aria-label="جستجو در همه ستون‌ها" placeholder="جستجو در تمام ستون‌های این بخش…">
+<div class="actions">
+<button id="addRow">＋ ردیف</button><button id="addCol">＋ ستون</button><button id="delCol" class="danger">− ستون آخر</button><button id="delRows" class="danger">− ردیف‌های انتخاب‌شده</button>
+<button id="csv">خروجی CSV</button><button id="image">خروجی تصویر</button><button id="reset">بازنشانی نمونه</button>
+</div>
+<label class="hint">رنگ <input id="color" class="colorpick" type="color" value="#213a56" title="رنگ بخش انتخاب‌شده"></label>
+</section>
+<div class="tablebox">
+<div class="numbers" id="numbers"></div>
+<div class="gridscroll"><table class="grid" id="grid"></table></div>
+<div class="sums" id="sums"></div>
+</div>
+<div class="totalbar"><span>جمع کل ردیف‌های قابل مشاهده</span><strong id="grand">۰</strong></div>
+<p class="hint">برای ویرایش، روی عنوان ستون یا خانه کلیک کنید. اعداد فارسی، عربی و انگلیسی در جمع محاسبه می‌شوند. ذخیره‌سازی به‌صورت خودکار روی همین مرورگر انجام می‌شود.</p>
+</main>
+<script>
+const pages=['weapons','equipment','other'];const labels={weapons:'تسلیحات',equipment:'تجهیزات',other:'بقیه اموال'};
+const seed=()=>({weapons:{headers:['شرح / نام','تعداد','مغایرت‌گیری'],rows:[['سلاح نمونه','۱۲','۰'],['تجهیز نمونه','۳','۱']]},equipment:{headers:['شرح / نام','تعداد','وضعیت'],rows:[['تجهیزات نمونه','۵','سالم']]},other:{headers:['شرح / نام','تعداد','توضیحات'],rows:[['سایر اموال نمونه','۲','نمونه']]}});
+let data=load(),page='weapons',selected=null;
+function load(){try{return JSON.parse(localStorage.getItem('amarData'))||seed()}catch{return seed()}}
+function save(){localStorage.setItem('amarData',JSON.stringify(data))}
+function digits(s){return String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٬/g,'').replace(/٫/g,'.').replace(/,/g,'')}
+function num(s){let n=Number(digits(s).trim());return Number.isFinite(n)?n:0}
+function fmt(n){return new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(n)}
+function filtered(){let q=document.getElementById('search').value.trim().toLocaleLowerCase();return data[page].rows.map((r,i)=>({r,i})).filter(x=>!q||x.r.some(v=>String(v).toLocaleLowerCase().includes(q)))}
+function render(){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ const d=data[page],items=filtered(),grid=document.getElementById('grid'),nums=document.getElementById('numbers'),sums=document.getElementById('sums');
+ nums.innerHTML='<div class="railhead">ردیف</div>'+items.map(x=>'<div class="railcell">'+fmt(x.i+1)+'</div>').join('');
+ sums.innerHTML='<div class="railhead">جمع ردیف</div>'+items.map(x=>'<div class="railcell">'+fmt(x.r.reduce((a,v)=>a+num(v),0))+'</div>').join('')+'<div class="railcell sumtotal">'+fmt(items.reduce((a,x)=>a+x.r.reduce((z,v)=>z+num(v),0),0))+'</div>';
+ grid.innerHTML='<thead><tr>'+d.headers.map((h,i)=>'<th><input aria-label="عنوان ستون" data-head="'+i+'" value="'+esc(h)+'"></th>').join('')+'</tr></thead><tbody>'+items.map(x=>'<tr>'+x.r.map((v,j)=>'<td><div class="celltools"><input aria-label="مقدار سلول" data-row="'+x.i+'" data-col="'+j+'" value="'+esc(v)+'"><button class="mic" data-voice="'+x.i+','+j+'" title="ورود صوتی">🎙</button></div></td>').join('')+'</tr>').join('')+'</tbody>';
+ document.getElementById('grand').textContent=fmt(items.reduce((a,x)=>a+x.r.reduce((z,v)=>z+num(v),0),0));
+ grid.querySelectorAll('[data-head]').forEach(el=>el.addEventListener('change',()=>{d.headers[+el.dataset.head]=el.value;save()}));
+ grid.querySelectorAll('[data-row]').forEach(el=>el.addEventListener('change',()=>{d.rows[+el.dataset.row][+el.dataset.col]=el.value;save();render()}));
+ grid.querySelectorAll('[data-voice]').forEach(el=>el.addEventListener('click',()=>voice(el.dataset.voice)));
+ grid.querySelectorAll('td').forEach((el,i)=>el.addEventListener('click',()=>{selected=el;document.getElementById('color').value='#213a56'}));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function voice(key){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('ورود صوتی در این مرورگر پشتیبانی نمی‌شود. از Chrome استفاده کنید.');return}const [r,c]=key.split(',').map(Number);const rec=new SR();rec.lang=document.documentElement.lang==='fa'?'fa-IR':'en-US';rec.interimResults=false;rec.onresult=e=>{data[page].rows[r][c]=e.results[0][0].transcript;save();render()};rec.onerror=()=>alert('تشخیص صدا انجام نشد. مجوز میکروفون را بررسی کنید.');rec.start()}
+document.getElementById('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b){page=b.dataset.page;document.getElementById('search').value='';render()}});
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('addRow').onclick=()=>{data[page].rows.push(data[page].headers.map(()=>''));save();render()};
+document.getElementById('addCol').onclick=()=>{let d=data[page];d.headers.unshift('ستون جدید');d.rows.forEach(r=>r.unshift(''));save();render()};
+document.getElementById('delCol').onclick=()=>{let d=data[page];if(d.headers.length<=1)return;d.headers.pop();d.rows.forEach(r=>r.pop());save();render()};
+document.getElementById('delRows').onclick=()=>{let d=data[page],q=document.getElementById('search').value.trim().toLowerCase();if(!q){alert('برای حذف گروهی، ابتدا ردیف‌ها را با جستجو فیلتر کنید.');return}d.rows=d.rows.filter(r=>!r.some(v=>String(v).toLowerCase().includes(q)));save();render()};
+document.getElementById('reset').onclick=()=>{if(confirm('اطلاعات ذخیره‌شده با نمونه اولیه جایگزین شود؟')){data=seed();save();render()}};
+document.getElementById('color').oninput=e=>{if(selected)selected.style.background=e.target.value};
+document.getElementById('csv').onclick=()=>{let d=data[page],rows=[d.headers,...filtered().map(x=>x.r)];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),labels[page]+'.csv')};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('image').onclick=()=>{let d=data[page],rows=[d.headers,...filtered().map(x=>x.r)],cellW=190,cellH=48,w=cellW*d.headers.length,h=cellH*rows.length+20,c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.font='16px Tahoma';x.textAlign='right';rows.forEach((r,ri)=>r.forEach((v,ci)=>{let xx=w-(ci+1)*cellW,yy=ri*cellH+10;x.fillStyle=ri===0?'#dce8f7':'#fff';x.fillRect(xx,yy,cellW,cellH);x.strokeStyle='#8293a8';x.strokeRect(xx,yy,cellW,cellH);x.fillStyle='#142033';x.fillText(String(v).slice(0,22),xx+cellW-10,yy+29)}));c.toBlob(b=>download(b,labels[page]+'.png'))};
+render();
+</script></body></html>
