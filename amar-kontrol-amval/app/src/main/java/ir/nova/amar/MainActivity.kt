@@ -312,6 +312,7 @@ class MainActivity : Activity() {
         bottom.removeAllViews()
         button(bottom, if (isEnglish) "Export CSV (Excel)" else "خروجی CSV (قابل باز شدن در اکسل)") { exportCsv() }
         button(bottom, if (isEnglish) "Share Image" else "تصویر و اشتراک") { exportImage() }
+        button(bottom, if (isEnglish) "Save Full Table to Gallery" else "ذخیره کامل جدول در گالری") { saveFullTableToGallery() }
         button(bottom, if (isEnglish) "Table Color" else "رنگ جدول") { chooseColor("table_color") { renderTable() } }
         renderTable()
     }
@@ -875,6 +876,51 @@ class MainActivity : Activity() {
                 it.write(("\uFEFF" + pendingCsv).toByteArray(Charsets.UTF_8))
             }
             Toast.makeText(this, if (isEnglish) "File saved" else "فایل ذخیره شد", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun saveFullTableToGallery() {
+        // Include all rows and columns, ignoring the current search and horizontal scroll.
+        val previousQuery = searchQuery
+        searchQuery = ""
+        renderTable()
+        table.post {
+            try {
+                val body = table.getChildAt(0) as LinearLayout
+                val dataScroll = body.getChildAt(1) as HorizontalScrollView
+                val dataContent = dataScroll.getChildAt(0)
+                val leftRail = body.getChildAt(0)
+                val rightRail = body.getChildAt(2)
+                val fullWidth = (leftRail.width + dataContent.measuredWidth + rightRail.width).coerceAtLeast(1)
+                val bodyHeight = body.height.coerceAtLeast(1)
+                val bitmap = Bitmap.createBitmap(fullWidth, bodyHeight + grandTotalView.height, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(bitmap)
+                canvas.drawColor(prefs.getInt("table_color", Color.rgb(242, 233, 225)))
+                leftRail.draw(canvas)
+                canvas.save()
+                canvas.translate(leftRail.width.toFloat(), 0f)
+                dataContent.draw(canvas)
+                canvas.restore()
+                canvas.save()
+                canvas.translate((leftRail.width + dataContent.measuredWidth).toFloat(), 0f)
+                rightRail.draw(canvas)
+                canvas.restore()
+                canvas.save()
+                canvas.translate(0f, bodyHeight.toFloat())
+                grandTotalView.draw(canvas)
+                canvas.restore()
+                val uri = MediaStore.Images.Media.insertImage(
+                    contentResolver, bitmap, "آمار - $activePage", "تصویر کامل جدول صفحه $activePage"
+                )
+                bitmap.recycle()
+                if (uri == null) throw IllegalStateException("Gallery save failed")
+                Toast.makeText(this, if (isEnglish) "Full table saved to Gallery" else "تصویر کامل جدول در گالری ذخیره شد", Toast.LENGTH_LONG).show()
+            } catch (_: Exception) {
+                Toast.makeText(this, if (isEnglish) "Could not save the full table image" else "ذخیره تصویر کامل جدول انجام نشد", Toast.LENGTH_LONG).show()
+            } finally {
+                searchQuery = previousQuery
+                renderTable()
+            }
         }
     }
 
