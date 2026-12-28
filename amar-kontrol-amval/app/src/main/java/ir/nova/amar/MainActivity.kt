@@ -12,6 +12,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.provider.MediaStore
+import android.speech.RecognizerIntent
 import android.text.InputType
 import java.text.DecimalFormat
 
@@ -31,6 +32,8 @@ class MainActivity : Activity() {
     private var revealLeftAfterRender = false
     private val pages = listOf("تسلیحات", "تجهیزات", "بقیه اموال")
     private var activePage = "تسلیحات"
+    private var searchQuery = ""
+    private var activeVoiceCell: EditText? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +67,25 @@ class MainActivity : Activity() {
 
         val pageBar = LinearLayout(this).apply { gravity = Gravity.CENTER; orientation = LinearLayout.HORIZONTAL }
         root.addView(pageBar)
+
+        val searchBar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val searchInput = EditText(this).apply {
+            hint = if (isEnglish) "Search all columns..." else "جستجو در همه ستون‌ها..."
+            singleLine = true
+            textSize = 14f
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            setText(searchQuery)
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    searchQuery = s?.toString().orEmpty()
+                    renderTable()
+                }
+                override fun afterTextChanged(s: android.text.Editable?) {}
+            })
+        }
+        searchBar.addView(searchInput, LinearLayout.LayoutParams(-1, dp(48)))
+        root.addView(searchBar)
 
         val actions = LinearLayout(this).apply { gravity = Gravity.CENTER }
         root.addView(actions)
@@ -131,7 +153,27 @@ class MainActivity : Activity() {
             pageBar.addView(tab, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(2), dp(3), dp(2), dp(5)) })
         }
 
-        val actions = root.getChildAt(3) as LinearLayout
+        val searchBar = root.getChildAt(3) as LinearLayout
+        searchBar.removeAllViews()
+        val searchBar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val searchInput = EditText(this).apply {
+            hint = if (isEnglish) "Search all columns..." else "جستجو در همه ستون‌ها..."
+            singleLine = true
+            textSize = 14f
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            setText(searchQuery)
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    searchQuery = s?.toString().orEmpty()
+                    renderTable()
+                }
+                override fun afterTextChanged(s: android.text.Editable?) {}
+            })
+        }
+        searchBar.addView(searchInput, LinearLayout.LayoutParams(-1, dp(48)))
+
+        val actions = root.getChildAt(4) as LinearLayout
         actions.removeAllViews()
         button(actions, if (isEnglish) "+ Row" else "＋ ردیف") {
             val newRow = MutableList(headers.size) { "" }
@@ -168,7 +210,7 @@ class MainActivity : Activity() {
             }
         }
 
-        val bottom = root.getChildAt(5) as LinearLayout
+        val bottom = root.getChildAt(6) as LinearLayout
         bottom.removeAllViews()
         button(bottom, if (isEnglish) "Export Excel" else "خروجی اکسل") { exportCsv() }
         button(bottom, if (isEnglish) "Share Image" else "تصویر و اشتراک") { exportImage() }
@@ -272,6 +314,10 @@ class MainActivity : Activity() {
         table.orientation = LinearLayout.VERTICAL
         table.layoutDirection = View.LAYOUT_DIRECTION_LTR
         table.setBackgroundColor(prefs.getInt("table_color", Color.rgb(242, 237, 228)))
+        val query = searchQuery.trim()
+        val visibleRows = rows.indices.filter { ri ->
+            query.isEmpty() || rows[ri].any { it.contains(query, ignoreCase = true) }
+        }
 
         // Fixed rails: row numbers on the physical right, row sums on the physical left.
         // One shared horizontal scroller keeps every header and cell aligned.
@@ -308,7 +354,7 @@ class MainActivity : Activity() {
             setOnClickListener { chooseColor("row_total_color") { renderTable() } }
         }
         sumRail.addView(totalHeader, cellParams(railWidth, headerHeight))
-        rows.forEachIndexed { ri, _ ->
+        visibleRows.forEach { ri ->
             val sumCell = TextView(this).apply {
                 gravity = Gravity.CENTER
                 textSize = 13f
@@ -329,7 +375,8 @@ class MainActivity : Activity() {
             layoutDirection = View.LAYOUT_DIRECTION_LTR
         }
         serialRail.addView(header(shownHeader(headers[0]), 0), cellParams(railWidth, headerHeight))
-        rows.forEachIndexed { ri, row ->
+        visibleRows.forEach { ri ->
+            val row = rows[ri]
             val serialEdit = EditText(this).apply {
                 setSingleLine(true)
                 gravity = Gravity.CENTER
@@ -383,20 +430,29 @@ class MainActivity : Activity() {
         }
         dataContent.addView(headerRow, LinearLayout.LayoutParams(-2, headerHeight))
 
-        rows.forEachIndexed { ri, row ->
+        visibleRows.forEach { ri ->
+            val row = rows[ri]
             val dataRow = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutDirection = View.LAYOUT_DIRECTION_LTR
                 setBackgroundColor(prefs.getInt("row_color_$ri", Color.rgb(238, 190, 55)))
             }
             headers.indices.filter { it > 0 }.toList().asReversed().forEach { ci ->
+                val cellBox = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    layoutDirection = View.LAYOUT_DIRECTION_LTR
+                    setBackgroundColor(prefs.getInt("cell_color_" + ri + "_" + ci,
+                        prefs.getInt("column_color_" + ci, prefs.getInt("row_color_" + ri,
+                            if (ri % 2 == 0) Color.rgb(255, 250, 235) else Color.rgb(245, 238, 220)))))
+                }
                 val edit = EditText(this).apply {
                     setSingleLine(true)
                     gravity = Gravity.CENTER
                     textSize = 14f
                     setText(row.getOrElse(ci) { "" })
                     inputType = InputType.TYPE_CLASS_TEXT
-                    setPadding(5, 6, 5, 6)
+                    setPadding(3, 5, 3, 5)
                     isFocusable = true
                     isFocusableInTouchMode = true
                     isClickable = true
@@ -404,13 +460,6 @@ class MainActivity : Activity() {
                     setOnFocusChangeListener { _, focused ->
                         if (focused) { selectedRow = ri; selectedColumn = ci }
                     }
-                    setBackgroundColor(
-                        prefs.getInt(
-                            "cell_color_" + ri + "_" + ci,
-                            prefs.getInt("column_color_" + ci, prefs.getInt("row_color_" + ri,
-                                if (ri % 2 == 0) Color.rgb(255, 250, 235) else Color.rgb(245, 238, 220)))
-                        )
-                    )
                     setOnLongClickListener {
                         chooseColor("cell_color_" + ri + "_" + ci) { renderTable() }
                         true
@@ -427,7 +476,21 @@ class MainActivity : Activity() {
                         override fun afterTextChanged(s: android.text.Editable?) {}
                     })
                 }
-                dataRow.addView(edit, cellParams(cellWidth, rowHeight))
+                cellBox.addView(edit, LinearLayout.LayoutParams(0, -1, 1f))
+                val mic = TextView(this).apply {
+                    text = "🎙"
+                    gravity = Gravity.CENTER
+                    textSize = 17f
+                    contentDescription = if (isEnglish) "Voice input" else "ورود صوتی"
+                    setOnClickListener {
+                        selectedRow = ri
+                        selectedColumn = ci
+                        activeVoiceCell = edit
+                        startVoiceInput()
+                    }
+                }
+                cellBox.addView(mic, LinearLayout.LayoutParams(dp(34), -1))
+                dataRow.addView(cellBox, cellParams(cellWidth, rowHeight))
             }
             dataContent.addView(dataRow, LinearLayout.LayoutParams(-2, rowHeight))
         }
@@ -562,9 +625,31 @@ class MainActivity : Activity() {
         }, 10)
     }
 
+    private fun startVoiceInput() {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (isEnglish) "en-US" else "fa-IR")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, if (isEnglish) "Speak to fill this cell" else "متن موردنظر را برای این خانه بگویید")
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        }
+        try {
+            startActivityForResult(intent, 20)
+        } catch (_: Exception) {
+            Toast.makeText(this, if (isEnglish) "Speech recognition is unavailable" else "تشخیص گفتار روی این دستگاه در دسترس نیست", Toast.LENGTH_LONG).show()
+        }
+    }
+
     @Deprecated("Legacy document picker callback")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 20 && resultCode == RESULT_OK) {
+            val spoken = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!spoken.isNullOrBlank()) {
+                activeVoiceCell?.setText(spoken)
+                activeVoiceCell?.setSelection(spoken.length)
+            }
+            activeVoiceCell = null
+        }
         if (requestCode == 10 && resultCode == RESULT_OK) data?.data?.let { uri ->
             contentResolver.openOutputStream(uri)?.use {
                 it.write(("\uFEFF" + pendingCsv).toByteArray(Charsets.UTF_8))
