@@ -154,6 +154,35 @@ class MainActivity : Activity() {
             }
             pageBar.addView(tab, LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(2), dp(3), dp(2), dp(5)) })
         }
+        button(pageBar, if (isEnglish) "+ Page" else "＋ صفحه") {
+            editTextDialog("نام صفحه جدید", "") { value ->
+                val name = value.trim()
+                if (name.isNotEmpty() && name !in pages) {
+                    pages.add(name); activePage = name
+                    prefs.edit().putString("active_page", activePage).putString("page_names", pages.joinToString("\u001f")).apply()
+                    load(); renderScreen()
+                }
+            }
+        }
+        button(pageBar, if (isEnglish) "Rename" else "تغییر نام") {
+            editTextDialog("تغییر نام صفحه", activePage) { value ->
+                val name = value.trim()
+                if (name.isNotEmpty() && name !in pages) {
+                    pages[pages.indexOf(activePage)] = name; activePage = name
+                    prefs.edit().putString("active_page", activePage).putString("page_names", pages.joinToString("\u001f")).apply()
+                    renderScreen()
+                }
+            }
+        }
+        button(pageBar, if (isEnglish) "Delete" else "حذف صفحه") {
+            if (pages.size <= 1) Toast.makeText(this, "حداقل یک صفحه باید باقی بماند", Toast.LENGTH_SHORT).show()
+            else AlertDialog.Builder(this).setMessage("صفحه «$activePage» حذف شود؟")
+                .setNegativeButton("انصراف", null).setPositiveButton("حذف") { _, _ ->
+                    pages.remove(activePage); activePage = pages.first()
+                    prefs.edit().putString("active_page", activePage).putString("page_names", pages.joinToString("\u001f")).apply()
+                    load(); renderScreen()
+                }.show()
+        }
 
         val searchBar = root.getChildAt(3) as LinearLayout
         searchBar.removeAllViews()
