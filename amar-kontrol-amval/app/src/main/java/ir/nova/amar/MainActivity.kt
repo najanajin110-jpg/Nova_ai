@@ -575,7 +575,7 @@ class MainActivity : Activity() {
     }
 
     private class ArithmeticParser(private val source: String) {
-        private val tokens = Regex("""(?:\\d+(?:\\.\\d*)?|\\.\\d+)|[()+*/-]""")
+        private val tokens = Regex("""(?:\d+(?:\.\d*)?|\.\d+)|[()+*/-]""")
             .findAll(source).map { it.value }.toList()
         private var position = 0
         fun parse(): Double {
