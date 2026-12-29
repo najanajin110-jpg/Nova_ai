@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><title>آموزینو | مدیریت هوشمند آموزش</title>
+<style>
+:root{--navy:#102a43;--navy2:#183b56;--teal:#0f9d91;--mint:#e7f6f3;--bg:#f4f7fa;--ink:#172b4d;--muted:#718096;--line:#e6edf2;--white:#fff;--gold:#e5a93d;--red:#d65a63;--shadow:0 10px 30px #102a4310}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--navy);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#29c5b5,#0b7d82);display:grid;place-items:center;font-size:22px;font-weight:bold}.brand strong{font-size:20px;letter-spacing:-.5px}.brand small{display:block;color:#a8c0d0;font-size:11px;margin-top:4px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c5d5df;text-align:right;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}.side-foot{margin-top:auto;color:#a8c0d0;font-size:11px;line-height:2;padding:10px}.main{padding:28px 34px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.eyebrow{color:var(--teal);font-size:12px;font-weight:bold}.top h1{font-size:25px;margin:7px 0 0}.top-actions{display:flex;align-items:center;gap:10px}.date{color:var(--muted);font-size:12px}.avatar{width:40px;height:40px;border-radius:50%;background:#d9eeeb;color:#087e76;display:grid;place-items:center;font-weight:bold}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}.stat{display:flex;justify-content:space-between;align-items:flex-start}.stat .symbol{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:19px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:9px}.stat em{font-style:normal;color:var(--teal);font-size:11px}.two{grid-template-columns:1.35fr 1fr}.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.card h3{margin:0;font-size:15px}.muted{color:var(--muted)}.link{border:0;background:transparent;color:var(--teal);font-size:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:normal;background:#fafcfd}td{color:#334e68}.person{display:flex;align-items:center;gap:9px}.mini{width:30px;height:30px;border-radius:10px;background:#edf4f8;display:grid;place-items:center;color:#37627b;font-weight:bold}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;background:#e8f7f2;color:#13856f}.pill.warn{background:#fff5e3;color:#aa7417}.pill.red{background:#fff0f0;color:#bd4d55}.schedule{display:grid;gap:10px}.lesson{display:flex;gap:12px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:12px}.time{font-size:11px;color:var(--teal);min-width:76px}.lesson b{font-size:12px}.lesson small{display:block;color:var(--muted);margin-top:5px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.field{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:42px;color:var(--ink)}.search{min-width:220px;flex:1}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--teal);color:white;font-weight:bold}.btn.secondary{background:#e8f4f3;color:#087e76}.btn.dark{background:var(--navy)}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78cfc6;outline-offset:2px}.empty{padding:30px;text-align:center;color:var(--muted)}.progress{height:8px;background:#edf2f5;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);border-radius:20px}.notice{padding:13px;border-radius:12px;background:#f0f8f7;color:#28766e;font-size:12px;line-height:1.9;margin-top:14px}.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;padding:12px 14px;gap:10px}.brand{padding:0}.brand small,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:10px}.main{padding:22px 16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.top{align-items:flex-start}.top h1{font-size:20px}.date{display:none}.stats{gap:10px}.card{padding:14px}.stat strong{font-size:22px}.nav button{font-size:11px}.nav .ico{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">آ</div><div><strong>آموزینو</strong><small>سامانه هوشمند آموزش</small></div></div>
+ <nav class="nav" aria-label="منوی اصلی">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>داشبورد</button>
+  <button data-page="students"><span class="ico">♙</span>دانش‌آموزان</button>
+  <button data-page="attendance"><span class="ico">✓</span>حضور و غیاب</button>
+  <button data-page="grades"><span class="ico">★</span>نمرات</button>
+  <button data-page="schedule"><span class="ico">▤</span>برنامه کلاس‌ها</button>
+  <button data-page="finance"><span class="ico">◈</span>شهریه</button>
+ </nav>
+ <div class="side-foot">نسخه نمایشی آموزینو<br>اطلاعات نمونه در همین مرورگر ذخیره می‌شود.</div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">پنل مدیریت آموزشگاه</div><h1 id="pageTitle">داشبورد</h1></div><div class="top-actions"><span class="date" id="today"></span><div class="avatar">م</div></div></header>
+ <section class="page active" id="dashboard">
+  <div class="grid stats">
+   <div class="card stat"><div><small>کل دانش‌آموزان</small><strong id="studentCount">۱۲۸</strong><em>● پرونده‌های فعال</em></div><div class="symbol">♙</div></div>
+   <div class="card stat"><div><small>کلاس‌های فعال</small><strong>۱۲</strong><em>● در حال برگزاری</em></div><div class="symbol">▤</div></div>
+   <div class="card stat"><div><small>حضور امروز</small><strong id="presentCount">۱۱۴</strong><em>● ثبت‌شده امروز</em></div><div class="symbol">✓</div></div>
+   <div class="card stat"><div><small>شهریه دریافت‌شده</small><strong>۸۴٪</strong><em>● از کل شهریه</em></div><div class="symbol">◈</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="card-head"><h3>آخرین دانش‌آموزان</h3><button class="link" data-goto="students">مشاهده همه ←</button></div><div class="table-wrap"><table><thead><tr><th>نام</th><th>پایه / دوره</th><th>وضعیت</th></tr></thead><tbody id="recentStudents"></tbody></table></div></div>
+   <div class="card"><div class="card-head"><h3>کلاس‌های امروز</h3><span class="muted">برنامه روزانه</span></div><div class="schedule">
+    <div class="lesson"><span class="time">۰۸:۰۰ – ۰۹:۳۰</span><div><b>ریاضی · پایه نهم</b><small>خانم احمدی · کلاس ۲</small></div></div>
+    <div class="lesson"><span class="time">۱۰:۰۰ – ۱۱:۳۰</span><div><b>زبان انگلیسی</b><small>آقای رضایی · کلاس ۱</small></div></div>
+    <div class="lesson"><span class="time">۱۲:۰۰ – ۱۳:۳۰</span><div><b>علوم · پایه هشتم</b><small>خانم محمدی · کلاس ۳</small></div></div>
+   </div><div class="notice">یادآوری: حضور و غیاب کلاس‌ها را در پایان هر جلسه ثبت کنید.</div></div>
+  </div>
+ </section>
+ <section class="page" id="students">
+  <div class="toolbar"><input id="studentSearch" class="field search" placeholder="جست‌وجوی نام یا دوره..." aria-label="جست‌وجوی دانش‌آموز"><button class="btn" id="addStudent">＋ افزودن دانش‌آموز</button></div>
+  <div class="card"><div class="card-head"><h3>فهرست دانش‌آموزان</h3><span class="muted" id="studentTotal"></span></div><div class="table-wrap"><table><thead><tr><th>نام و نام خانوادگی</th><th>کد</th><th>پایه / دوره</th><th>شماره تماس</th><th>وضعیت</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="attendance">
+  <div class="toolbar"><input class="field" type="date" id="attendanceDate" aria-label="تاریخ حضور و غیاب"><button class="btn" id="saveAttendance">ذخیره حضور و غیاب</button></div>
+  <div class="card"><div class="card-head"><h3>ثبت وضعیت حضور</h3><span class="muted">وضعیت هر دانش‌آموز را انتخاب کنید</span></div><div class="table-wrap"><table><thead><tr><th>دانش‌آموز</th><th>وضعیت امروز</th></tr></thead><tbody id="attendanceRows"></tbody></table></div><div class="notice" id="attendanceMessage">تغییرات پس از زدن دکمه ذخیره در این مرورگر نگهداری می‌شوند.</div></div>
+ </section>
+ <section class="page" id="grades">
+  <div class="card"><div class="card-head"><h3>کارنامه و ارزیابی</h3><span class="muted">نمرات نمونه</span></div><div class="table-wrap"><table><thead><tr><th>دانش‌آموز</th><th>ریاضی</th><th>علوم</th><th>زبان</th><th>میانگین</th></tr></thead><tbody id="gradeRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="schedule">
+  <div class="card"><div class="card-head"><h3>برنامه هفتگی کلاس‌ها</h3><span class="muted">نمونه برنامه</span></div><div class="table-wrap"><table><thead><tr><th>روز</th><th>ساعت</th><th>درس / دوره</th><th>مدرس</th><th>کلاس</th></tr></thead><tbody>
+  <tr><td>شنبه</td><td>۸ تا ۹:۳۰</td><td>ریاضی · نهم</td><td>خانم احمدی</td><td>۲</td></tr><tr><td>شنبه</td><td>۱۰ تا ۱۱:۳۰</td><td>زبان انگلیسی</td><td>آقای رضایی</td><td>۱</td></tr><tr><td>یکشنبه</td><td>۸ تا ۹:۳۰</td><td>علوم · هشتم</td><td>خانم محمدی</td><td>۳</td></tr><tr><td>دوشنبه</td><td>۱۰ تا ۱۱:۳۰</td><td>ریاضی · نهم</td><td>خانم احمدی</td><td>۲</td></tr><tr><td>سه‌شنبه</td><td>۱۲ تا ۱۳:۳۰</td><td>زبان انگلیسی</td><td>آقای رضایی</td><td>۱</td></tr>
+  </tbody></table></div></div>
+ </section>
+ <section class="page" id="finance">
+  <div class="grid stats"><div class="card stat"><div><small>شهریه کل دوره</small><strong>۲۴۰ م</strong><em>مبلغ نمونه</em></div><div class="symbol">◈</div></div><div class="card stat"><div><small>دریافت‌شده</small><strong>۲۰۱ م</strong><em>۸۴ درصد</em></div><div class="symbol">✓</div></div><div class="card stat"><div><small>باقی‌مانده</small><strong>۳۹ م</strong><em>نیازمند پیگیری</em></div><div class="symbol">⌛</div></div><div class="card stat"><div><small>تراکنش‌ها</small><strong>۹۶</strong><em>ثبت نمونه</em></div><div class="symbol">▤</div></div></div>
+  <div class="card"><div class="card-head"><h3>وضعیت پرداخت شهریه</h3><span class="muted">اطلاعات نمایشی</span></div><p class="muted">در نسخه کامل، امکان تعریف شهریه هر دوره، ثبت پرداخت، اقساط و گزارش بدهکاران اضافه می‌شود.</p><div class="progress"><span style="width:84%"></span></div></div>
+ </section>
+ <footer class="muted" style="font-size:11px;margin-top:24px">آموزینو · نسخه اولیه نمایشی · داده‌های این نسخه واقعی یا متصل به سرور نیستند.</footer>
+</main>
+</div>
+<script>
+const initialStudents=[
+ {name:"آرین محمدی",code:"A-1001",course:"پایه نهم",phone:"۰۹۱۲***۱۲۳۴",status:"فعال"},
+ {name:"سارا رضایی",code:"A-1002",course:"زبان انگلیسی",phone:"۰۹۳۵***۴۵۶۷",status:"فعال"},
+ {name:"پارسا احمدی",code:"A-1003",course:"پایه هشتم",phone:"۰۹۱۰***۷۸۹۰",status:"فعال"},
+ {name:"نیایش کریمی",code:"A-1004",course:"ریاضی پیشرفته",phone:"۰۹۹۰***۲۳۴۵",status:"فعال"},
+ {name:"کیان حسینی",code:"A-1005",course:"زبان انگلیسی",phone:"۰۹۱۹***۶۷۸۹",status:"در انتظار"}
+];
+let students;try{students=JSON.parse(localStorage.getItem("amozino_students"))||initialStudents}catch(e){students=initialStudents}
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
+function persist(){localStorage.setItem("amozino_students",JSON.stringify(students));}
+function personCell(s){return '<div class="person"><span class="mini">'+s.name.slice(0,1)+'</span><b>'+s.name+'</b></div>'}
+function renderStudents(filter=""){
+ const rows=students.filter(s=>(s.name+" "+s.course+" "+s.code).includes(filter));
+ $("studentRows").innerHTML=rows.map(s=>'<tr><td>'+personCell(s)+'</td><td>'+s.code+'</td><td>'+s.course+'</td><td>'+s.phone+'</td><td><span class="pill '+(s.status==="در انتظار"?"warn":"")+'">'+s.status+'</span></td></tr>').join("")||'<tr><td colspan="5" class="empty">موردی پیدا نشد.</td></tr>';
+ $("studentTotal").textContent=fa(rows.length)+" نفر";$("studentCount").textContent=fa(students.length);
+ $("recentStudents").innerHTML=students.slice(0,4).map(s=>'<tr><td>'+personCell(s)+'</td><td>'+s.course+'</td><td><span class="pill">'+s.status+'</span></td></tr>').join("");
+ $("attendanceRows").innerHTML=students.map((s,i)=>'<tr><td>'+personCell(s)+'</td><td><select class="field attendance-select" data-index="'+i+'" aria-label="وضعیت حضور '+s.name+'"><option>حاضر</option><option>غایب</option><option>با تأخیر</option></select></td></tr>').join("");
+ $("gradeRows").innerHTML=students.slice(0,5).map((s,i)=>{let a=[18,16,19,17,15][i%5],b=[17,18,16,19,17][i%5],c=[19,17,18,16,18][i%5];return '<tr><td>'+personCell(s)+'</td><td>'+fa(a)+'</td><td>'+fa(b)+'</td><td>'+fa(c)+'</td><td><span class="pill">'+fa((a+b+c)/3|0)+'</span></td></tr>'}).join("");
+}
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.goto)));
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));const titles={dashboard:"داشبورد",students:"دانش‌آموزان",attendance:"حضور و غیاب",grades:"نمرات",schedule:"برنامه کلاس‌ها",finance:"شهریه"};$("pageTitle").textContent=titles[id]||"آموزینو"}
+$("studentSearch").addEventListener("input",e=>renderStudents(e.target.value.trim()));
+$("addStudent").addEventListener("click",()=>{const name=prompt("نام و نام خانوادگی دانش‌آموز:");if(!name||!name.trim())return;const course=prompt("پایه یا دوره آموزشی:","پایه هفتم");if(!course)return;students.push({name:name.trim(),code:"A-"+(1001+students.length),course:course.trim(),phone:"ثبت نشده",status:"فعال"});persist();renderStudents($("studentSearch").value.trim());});
+$("saveAttendance").addEventListener("click",()=>{const selects=[...document.querySelectorAll(".attendance-select")];const present=selects.filter(s=>s.value==="حاضر").length;$("presentCount").textContent=fa(present);localStorage.setItem("amozino_attendance_"+$("attendanceDate").value,JSON.stringify(selects.map(s=>s.value)));$("attendanceMessage").textContent="حضور و غیاب "+fa(present)+" نفر حاضر، در این مرورگر ذخیره شد.";});
+const now=new Date();$("today").textContent=new Intl.DateTimeFormat("fa-IR",{dateStyle:"full"}).format(now);$("attendanceDate").value=now.toISOString().slice(0,10);renderStudents();
+</script>
+</body></html>
