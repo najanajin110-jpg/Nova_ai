@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امضاساز | طراحی امضای شخصی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172b25;--muted:#718078;--line:#e4e9e4;--paper:#fffefa;--green:#244d3e;--gold:#bd9560;--bg:#f4f6f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn, sans-serif}button,input{font:inherit}button{cursor:pointer}
+header{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}.brandmark{width:38px;height:38px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:'Noto Nastaliq Urdu';font-size:23px}
+nav{display:flex;gap:9px}nav button{border:0;background:transparent;color:#51645b;padding:10px 15px;border-radius:10px}nav button.active{background:#edf3ee;color:var(--green);font-weight:700}
+main{max-width:1120px;margin:36px auto;padding:0 20px}.hero{text-align:center;margin-bottom:28px}.eyebrow{color:#98764a;font-size:12px;font-weight:800;letter-spacing:.3px}.hero h1{font-size:clamp(26px,4vw,39px);margin:10px 0 7px}.hero p{margin:0;color:var(--muted);font-size:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 35px #203b2a08}
+.fieldlabel{display:block;font-size:13px;font-weight:700;margin-bottom:9px}.name-row{display:flex;gap:10px}.name-row input{flex:1;min-width:0;border:1px solid #dce4dc;border-radius:13px;padding:14px 16px;outline:none;background:#fff}.name-row input:focus{border-color:var(--green);box-shadow:0 0 0 3px #244d3e14}
+.primary{border:0;border-radius:13px;background:var(--green);color:white;padding:0 24px;font-weight:700;min-height:48px}.primary:hover{background:#193b2e}
+.controls{display:flex;flex-wrap:wrap;gap:18px 24px;margin-top:18px;align-items:center}.control{display:flex;align-items:center;gap:9px;color:#596a61;font-size:13px}.control input[type=color]{width:34px;height:30px;border:0;background:none;padding:0}.control input[type=range]{width:100px;accent-color:var(--green)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 2px 14px}.section-head h2{font-size:18px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.signature-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px;transition:.18s;cursor:pointer;min-width:0}.signature-card.selected{border:2px solid var(--green);padding:11px;box-shadow:0 5px 20px #244d3e12}.sig-preview{height:145px;border-radius:11px;background:var(--paper);display:grid;place-items:center;overflow:hidden;position:relative}.sig-preview:after{content:"";position:absolute;left:12%;right:12%;bottom:32px;border-bottom:1px solid #e6e4dd}.sig-text{font-family:'Noto Nastaliq Urdu','Times New Roman',serif;font-size:49px;white-space:nowrap;position:relative;z-index:1;transform:rotate(-5deg);color:#182a25;max-width:95%;overflow:hidden;text-overflow:clip}.sig-style-1 .sig-text{font-size:46px;transform:rotate(-8deg) skewX(-8deg);font-weight:600}.sig-style-2 .sig-text{font-size:52px;transform:rotate(-2deg);letter-spacing:-3px}.sig-style-3 .sig-text{font-size:43px;transform:rotate(-11deg) scaleX(1.08);font-weight:500}.sig-style-4 .sig-text{font-size:48px;transform:rotate(2deg) skewX(5deg)}.sig-style-5 .sig-text{font-size:54px;transform:rotate(-6deg) scaleX(.9)}.sig-style-6 .sig-text{font-size:42px;transform:rotate(-3deg);font-weight:600}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding:11px 3px 1px;font-size:12px;color:#617168}.radio-dot{width:16px;height:16px;border:1.5px solid #bdc9bf;border-radius:50%}.selected .radio-dot{border:5px solid var(--green)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.secondary{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 18px;color:var(--green);font-weight:700}
+.tab-panel{display:none}.tab-panel.active{display:block}.info{margin-top:20px;padding:14px 16px;border-radius:13px;background:#f3f6f2;color:#64736a;font-size:12px;line-height:2}
+.verify-wrap{max-width:760px;margin:0 auto}.verify-wrap h2{margin-top:0}.drop{border:1.5px dashed #b9c9bd;border-radius:16px;padding:28px;text-align:center;background:#fafcf9}.drop input{max-width:100%;margin-top:12px}.hash{margin-top:16px;padding:14px;border-radius:12px;background:#f1f5f1;word-break:break-all;font-family:monospace;font-size:12px;direction:ltr;text-align:left;display:none}.compare{display:flex;gap:10px;margin-top:14px}.compare input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;direction:ltr}.status{font-size:13px;margin-top:12px;font-weight:700}.smallprint{font-size:12px;line-height:2;color:#758078;margin-top:18px}
+footer{text-align:center;color:#8a958d;font-size:11px;padding:28px 15px}
+@media(max-width:720px){header{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 16px}.brand{font-size:16px}nav button{padding:8px;font-size:12px}main{margin:22px auto;padding:0 13px}.panel{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sig-preview{height:120px}.sig-text{font-size:37px}.sig-style-1 .sig-text{font-size:35px}.sig-style-2 .sig-text{font-size:39px}.sig-style-3 .sig-text{font-size:33px}.sig-style-4 .sig-text{font-size:36px}.sig-style-5 .sig-text{font-size:40px}.sig-style-6 .sig-text{font-size:33px}.name-row{flex-direction:column}.primary{width:100%}.actions{flex-direction:column}.actions button{width:100%}.compare{flex-direction:column}}
+</style></head>
+<body>
+<header><div class="brand"><div class="brandmark">ام</div><span>امضاساز</span></div><nav><button class="active" data-tab="design">طراحی امضا</button><button data-tab="verify">بررسی اصالت فایل</button></nav></header>
+<main>
+<section class="tab-panel active" id="design">
+<div class="hero"><div class="eyebrow">امضای شخصی، با حال‌وهوای خوشنویسی</div><h1>امضای خودت را طراحی کن</h1><p>نامت را وارد کن و از میان چند سبک، طرح دلخواهت را انتخاب کن.</p></div>
+<div class="panel">
+<label class="fieldlabel" for="personName">نام یا نام و نام خانوادگی</label><div class="name-row"><input id="personName" maxlength="32" placeholder="مثلاً: علی رضایی" autocomplete="off"><button class="primary" id="generate">ساخت نمونه‌ها</button></div>
+<div class="controls"><label class="control">رنگ جوهر <input type="color" id="ink" value="#172b25"></label><label class="control">اندازه <input type="range" id="size" min="32" max="66" value="49"></label><label class="control">ضخامت <input type="range" id="weight" min="400" max="700" step="100" value="500"></label></div>
+</div>
+<div class="section-head"><h2>نمونه‌های امضا</h2><span id="resultCount">۶ سبک پیشنهادی</span></div>
+<div class="grid" id="cards"></div>
+<div class="actions"><button class="secondary" id="refresh">تغییر ترکیب طرح‌ها</button><button class="primary" id="download">دریافت امضای انتخاب‌شده (PNG)</button></div>
+<div class="info">این ابزار طرح گرافیکی امضا تولید می‌کند. تصویر امضا به‌تنهایی هویت امضاکننده را اثبات نمی‌کند و برای امضای حقوقی اسناد کافی نیست.</div>
+</section>
+<section class="tab-panel" id="verify">
+<div class="hero"><div class="eyebrow">یکپارچگی فایل</div><h1>بررسی اثرانگشت دیجیتال فایل</h1><p>برای فایل خود شناسه SHA-256 بساز و آن را با شناسه‌ای که قبلاً ثبت کرده‌ای مقایسه کن.</p></div>
+<div class="panel verify-wrap"><h2>۱. انتخاب فایل</h2><div class="drop">فایل موردنظر را انتخاب کن<br><input type="file" id="fileInput"></div><div class="hash" id="hashBox"></div><div class="status" id="hashStatus"></div>
+<h2 style="margin-top:28px">۲. مقایسه با شناسه قبلی</h2><p class="smallprint">شناسه SHA-256 ثبت‌شده را در کادر زیر وارد کن. این مقایسه فقط نشان می‌دهد محتوای فایل با نسخه مرجع یکسان است یا نه.</p><div class="compare"><input id="expectedHash" placeholder="Paste reference SHA-256 hash"><button class="primary" id="compareHash">مقایسه</button></div><div class="status" id="compareStatus"></div>
+<div class="info">محدودیت مهم: هش فایل، به‌تنهایی هویت صاحب امضا یا اعتبار قانونی سند را تأیید نمی‌کند. برای اثبات هویت و امضای معتبر، به گواهی دیجیتال مورداعتماد و فرایند احراز هویت نیاز است.</div></div>
+</section>
+</main><footer>امضاساز · ابزار طراحی گرافیکی و بررسی یکپارچگی فایل</footer>
+<script>
+const nameInput=document.getElementById('personName'), cards=document.getElementById('cards');
+let chosen=0, variant=0;
+const labels=['نستعلیق کلاسیک','کشیده و روان','مینیمال','مورب هنری','نرم و پیوسته','قلم پررنگ'];
+function makeCards(){const n=nameInput.value.trim()||'نام شما';cards.innerHTML='';for(let i=0;i<6;i++){const c=document.createElement('div');c.className='signature-card sig-style-'+(i+1)+(i===chosen?' selected':'');c.innerHTML='<div class="sig-preview"><span class="sig-text"></span></div><div class="card-foot"><span>'+labels[(i+variant)%6]+'</span><span class="radio-dot"></span></div>';const t=c.querySelector('.sig-text');t.textContent=n;t.style.color=document.getElementById('ink').value;t.style.fontSize=(Number(document.getElementById('size').value)+(i%3-1)*3)+'px';t.style.fontWeight=document.getElementById('weight').value;c.addEventListener('click',()=>{chosen=i;makeCards()});cards.appendChild(c)}}
+document.getElementById('generate').onclick=()=>{chosen=0;makeCards()};document.getElementById('refresh').onclick=()=>{variant=(variant+1)%6;chosen=0;makeCards()};
+['ink','size','weight'].forEach(id=>document.getElementById(id).addEventListener('input',makeCards));
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('generate').click()});
+document.getElementById('download').onclick=async()=>{const name=nameInput.value.trim()||'نام شما';const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=1200;canvas.height=420;ctx.clearRect(0,0,1200,420);ctx.fillStyle=document.getElementById('ink').value;const fonts=['600','600','400','500','500','700'];const size=Number(document.getElementById('size').value)*2.1;await document.fonts.ready;ctx.font=fonts[chosen]+' '+size+'px "Noto Nastaliq Urdu",serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.save();ctx.translate(600,205);ctx.rotate(([-.07,-.12,-.025,-.15,.035,-.05][chosen]));ctx.fillText(name,0,0,1080);ctx.restore();const a=document.createElement('a');a.download='emza-'+name.replace(/\s+/g,'-')+'.png';a.href=canvas.toDataURL('image/png');a.click()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab-panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+const fileInput=document.getElementById('fileInput');let currentHash='';
+fileInput.addEventListener('change',async()=>{const f=fileInput.files[0];if(!f)return;document.getElementById('hashStatus').textContent='در حال محاسبه…';const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());currentHash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');const box=document.getElementById('hashBox');box.style.display='block';box.textContent=currentHash;document.getElementById('hashStatus').textContent='اثر انگشت فایل آماده شد. آن را در جای امن ثبت کن.';});
+document.getElementById('compareHash').onclick=()=>{const expected=document.getElementById('expectedHash').value.trim().toLowerCase();const out=document.getElementById('compareStatus');if(!currentHash){out.textContent='ابتدا یک فایل انتخاب کن.';return}if(!/^[a-f0-9]{64}$/.test(expected)){out.textContent='شناسه باید یک مقدار SHA-256 معتبر ۶۴ کاراکتری باشد.';return}out.textContent=expected===currentHash?'نتیجه: فایل با اثرانگشت مرجع مطابقت دارد.':'نتیجه: فایل با اثرانگشت مرجع مطابقت ندارد.';out.style.color=expected===currentHash?'#216447':'#a23b32'};
+makeCards();
+</script></body></html>
