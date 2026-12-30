@@ -1,4 +1,33 @@
 {
-  "description": "افزودن فقط RSS/Atom عمومی و مجاز. فهرست خالی یعنی هیچ منبعی رصد نمی‌شود.",
-  "feeds": []
+  "description": "منابع خبری عمومی RSS/Atom؛ فقط فراداده انتساب منبع و زمان انتشار ذخیره می‌شود. فهرست از منابع عمومی قابل‌دسترسی تشکیل شده و باید مطابق شرایط هر ناشر استفاده شود.",
+  "feeds": [
+    {
+      "name": "ایرنا",
+      "url": "https://www.irna.ir/rss"
+    },
+    {
+      "name": "ایسنا",
+      "url": "https://www.isna.ir/rss"
+    },
+    {
+      "name": "خبرگزاری مهر",
+      "url": "https://www.mehrnews.com/rss"
+    },
+    {
+      "name": "باشگاه خبرنگاران جوان",
+      "url": "https://www.yjc.ir/fa/rss/allnews"
+    },
+    {
+      "name": "عصر ایران",
+      "url": "https://www.asriran.com/fa/rss/allnews"
+    },
+    {
+      "name": "تابناک",
+      "url": "https://www.tabnak.ir/fa/rss/allnews"
+    },
+    {
+      "name": "خبرآنلاین",
+      "url": "https://www.khabaronline.ir/rss"
+    }
+  ]
 }
