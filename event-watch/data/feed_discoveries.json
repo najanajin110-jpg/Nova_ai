@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T16:03:39+00:00",
+  "generated_at": "2026-12-30T16:04:20+00:00",
   "monitor_status": "active",
   "feed_count": 7,
   "notice": "این خروجی فقط کشف لینک منبع است؛ زمان/مکان دقیق فراخوان، هویت افراد و جزئیات عملیاتی استخراج یا نمایش داده نمی‌شود.",
@@ -2435,5 +2435,10 @@
       "review_status": "pending"
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "source": "باشگاه خبرنگاران جوان",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
 }
