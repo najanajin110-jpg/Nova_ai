@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "purpose": "Public-interest news monitoring using only authorized public sources.",
+  "collection_policy": {
+    "allowed": [
+      "Public RSS/Atom feeds from publishers that permit automated access",
+      "Official platform APIs where the app has explicit authorization",
+      "Public, non-sensitive publication metadata needed for source attribution"
+    ],
+    "excluded": [
+      "Precise event or gathering locations and schedules",
+      "Live crowd locations, routes, or movement",
+      "Identification, profiling, or tracking of participants or organizers",
+      "Private messages, closed groups, access-control circumvention, and scraping that violates platform terms"
+    ],
+    "display_granularity": "General news summaries only; city/province level at most and delayed where appropriate."
+  },
+  "platforms": [
+    {
+      "id": "rubika",
+      "name": "روبیکا",
+      "category": "domestic_messaging_social",
+      "status": "official_api_required",
+      "connector": null,
+      "notes": "Enable only after an official, documented integration and explicit authorization are verified."
+    },
+    {
+      "id": "eitaa",
+      "name": "ایتا",
+      "category": "domestic_messaging_social",
+      "status": "official_api_required",
+      "connector": null,
+      "notes": "Enable only through an authorized official interface."
+    },
+    {
+      "id": "bale",
+      "name": "بله",
+      "category": "domestic_messaging_social",
+      "status": "official_api_required",
+      "connector": null,
+      "notes": "Enable only through an authorized official interface."
+    },
+    {
+      "id": "soroush",
+      "name": "سروش",
+      "category": "domestic_messaging_social",
+      "status": "official_api_required",
+      "connector": null,
+      "notes": "Enable only through an authorized official interface."
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "category": "international_messaging",
+      "status": "official_api_required",
+      "connector": null,
+      "notes": "Use only bot/API access to public channels where the operator has permission; no private chats or closed-group collection."
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "category": "international_social",
+      "status": "official_api_or_research_access_required",
+      "connector": null,
+      "notes": "Use eligible Meta APIs or approved research access only."
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "category": "international_social",
+      "status": "official_api_or_research_access_required",
+      "connector": null,
+      "notes": "Use eligible Meta APIs or approved research access only."
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "category": "international_social",
+      "status": "research_access_or_official_api_required",
+      "connector": null,
+      "notes": "Availability depends on approved program and eligibility."
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "category": "international_social",
+      "status": "official_api_required",
+      "connector": null,
+      "notes": "Use authorized X API access and comply with its developer policies."
+    }
+  ],
+  "status_legend": {
+    "rss_supported": "Can be enabled by adding a permitted public RSS/Atom URL to feeds.json.",
+    "official_api_required": "No connector is configured; an official API and authorization are required.",
+    "official_api_or_research_access_required": "Use only an eligible official API or approved research program.",
+    "research_access_or_official_api_required": "Access depends on platform approval and the applicable official interface."
+  }
+}
