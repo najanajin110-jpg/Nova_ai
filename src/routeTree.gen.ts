@@ -15,6 +15,7 @@ import { Route as ChatRouteImport } from './routes/chat'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TranslatorRouteImport } from './routes/translator'
 import { Route as VoiceRouteImport } from './routes/voice'
+import { Route as EventWatchRouteImport } from './routes/event-watch'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const VoiceRoute = VoiceRouteImport.update({
   path: '/voice',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventWatchRoute = EventWatchRouteImport.update({
+  id: '/event-watch',
+  path: '/event-watch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/translator': typeof TranslatorRoute
   '/voice': typeof VoiceRoute
+  '/event-watch': typeof EventWatchRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -74,9 +81,9 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice'
+  fullPaths: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice' | '/event-watch'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice'
+  to: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice' | '/event-watch'
   id:
     | '__root__'
     | '/'
@@ -85,6 +92,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/translator'
     | '/voice'
+    | '/event-watch'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +102,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   TranslatorRoute: typeof TranslatorRoute
   VoiceRoute: typeof VoiceRoute
+  EventWatchRoute: typeof EventWatchRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -140,6 +149,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoiceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/event-watch': {
+      id: '/event-watch'
+      path: '/event-watch'
+      fullPath: '/event-watch'
+      preLoaderRoute: typeof EventWatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -150,6 +166,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   TranslatorRoute: TranslatorRoute,
   VoiceRoute: VoiceRoute,
+  EventWatchRoute: EventWatchRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
