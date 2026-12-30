@@ -28,7 +28,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add event-watch/data/feed_discoveries.json
+          mkdir -p public/event-watch/data
+          cp event-watch/data/feed_discoveries.json public/event-watch/data/feed_discoveries.json
+          git add event-watch/data/feed_discoveries.json public/event-watch/data/feed_discoveries.json
           if ! git diff --cached --quiet; then
             git commit -m "Update event-watch public feed index"
             git push
