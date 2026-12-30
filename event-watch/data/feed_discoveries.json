@@ -1,8 +1,8 @@
 {
   "generated_at": null,
-  "monitor_status": "waiting_for_feed_configuration",
-  "feed_count": 0,
-  "notice": "هنوز هیچ منبع RSS/Atom مجازی پیکربندی نشده است؛ این فایل داده زنده ندارد.",
+  "monitor_status": "waiting_for_first_run",
+  "feed_count": 7,
+  "notice": "هفت فید خبری عمومی پیکربندی شده‌اند. پس از فعال‌سازی و اجرای GitHub Actions، لینک‌های منبع و زمان انتشار ثبت می‌شوند؛ جزئیات دقیق مکانی/عملیاتی یا هویت افراد جمع‌آوری نمی‌شود.",
   "items": [],
   "errors": []
 }
