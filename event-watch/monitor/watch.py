@@ -80,15 +80,16 @@ def main():
         try:
             root = fetch(url)
             for item in entries(root):
-                link = text_of(item, {"link", "id"})
-                if not link:
-                    continue
-                # Atom link is commonly an href attribute.
-                if link.startswith("tag:") or link == url:
-                    for child in item:
-                        if local_name(child.tag) == "link":
-                            link = child.attrib.get("href", link)
+                # RSS links are usually element text; Atom links are usually href attributes.
+                link = ""
+                for child in item:
+                    if local_name(child.tag) == "link":
+                        candidate = (child.attrib.get("href") or child.text or "").strip()
+                        if candidate:
+                            link = candidate
                             break
+                if not link:
+                    link = text_of(item, {"guid", "id"})
                 if not link.startswith("https://"):
                     continue
                 published = parse_date(text_of(item, {"pubdate", "published", "updated", "date"}))
