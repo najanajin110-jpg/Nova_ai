@@ -1,5 +1,11 @@
 name: Event Watch public feed monitor
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'event-watch/monitor/feeds.json'
+      - 'event-watch/monitor/watch.py'
+      - '.github/workflows/event-watch-monitor.yml'
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
