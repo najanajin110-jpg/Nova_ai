@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080817" />
+  <meta name="description" content="ECHO REALM — یک جهان دیجیتال برای کاوش، خیال‌پردازی و ساخت دنیاهای تازه." />
+  <title>ECHO REALM — جهان بعدی تو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✳</span><span>ECHO<span class="brand-light">REALM</span></span></a>
+    <nav><a href="#explore">کاوش</a><a href="#forge">آزمایشگاه</a><a href="#missions">مأموریت‌ها</a></nav>
+    <button class="profile" id="profileBtn" aria-label="نمایه">◉ <span>کاوشگر</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> دروازه‌ای به ناشناخته‌ها</div>
+        <h1>واقعیت بعدی<br><span class="gradient-text">از اینجا آغاز می‌شود.</span></h1>
+        <p>جهان‌های تازه را کشف کن، ایده‌هایت را به قلمروهای دیجیتال تبدیل کن و ردپای خودت را در بی‌نهایت بگذار.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#explore">ورود به جهان <span>↗</span></a><a class="text-btn" href="#forge">جهان خودت را بساز</a></div>
+        <div class="stats"><div><strong id="worldCount">۰۱</strong><span>جهان آغازین</span></div><i></i><div><strong>∞</strong><span>ایده‌های ممکن</span></div><i></i><div><strong>۰۳</strong><span>مأموریت فعال</span></div></div>
+      </div>
+      <div class="cosmos" id="explore">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="planet"><div class="planet-glow"></div><div class="planet-land"></div></div>
+        <div class="moon"></div><div class="cosmos-label"><span>SECTOR 01</span><b>نِبولا</b><small>قلمرو سکوت‌های درخشان</small></div>
+        <span class="coordinate coord-a">X: 08.42 / Y: 19.07</span><span class="coordinate coord-b">SIGNAL DETECTED</span>
+      </div>
+    </section>
+    <section class="section-heading"><div><span class="eyebrow">YOUR UNIVERSE</span><h2>دروازه‌های جهان</h2></div><span class="section-note">هر انتخاب، یک مسیر تازه</span></section>
+    <section class="gate-grid">
+      <article class="gate-card featured"><div class="gate-icon">⌁</div><span class="card-kicker">01 / EXPLORE</span><h3>کاوشگر قلمروها</h3><p>به منظومه‌های ناشناخته سر بزن و رازهای پنهان را پیدا کن.</p><button class="inline-link" data-scroll="explore">شروع کاوش <b>←</b></button><div class="card-orb"></div></article>
+      <article class="gate-card"><div class="gate-icon">✧</div><span class="card-kicker">02 / CREATE</span><h3>کارگاه واقعیت</h3><p>جهان خیالی خودت را با چند انتخاب ساده طراحی کن.</p><button class="inline-link" data-scroll="forge">ساخت جهان <b>←</b></button><div class="mini-grid"></div></article>
+      <article class="gate-card"><div class="gate-icon">⌘</div><span class="card-kicker">03 / INTELLIGENCE</span><h3>راهنمای اکو</h3><p>با راهنمای هوشمند درباره جهان‌ها و ایده‌ها گفت‌وگو کن.</p><button class="inline-link" id="openGuide">گفت‌وگو <b>←</b></button><div class="wave-art">〰</div></article>
+    </section>
+    <section class="forge-section" id="forge">
+      <div class="forge-intro"><span class="eyebrow">REALITY FORGE / 02</span><h2>جهانی که هنوز<br><span class="gradient-text">وجود ندارد.</span></h2><p>نام، حال‌وهوا و رنگ جهان خودت را انتخاب کن. اکو آن را به مجموعه‌ای از مختصات خیال تبدیل می‌کند.</p><div class="forge-decoration">✳ <span>CREATE<br>THE UNKNOWN</span></div></div>
+      <form class="forge-panel" id="worldForm">
+        <label for="worldName">نام جهان</label><input id="worldName" maxlength="32" placeholder="مثلاً شهرِ ساعت‌های شناور" required />
+        <label>حال‌وهوای جهان</label><div class="choice-row"><label class="choice"><input type="radio" name="mood" value="کیهانی" checked><span>☄ کیهانی</span></label><label class="choice"><input type="radio" name="mood" value="رویایی"><span>☾ رویایی</span></label><label class="choice"><input type="radio" name="mood" value="سایبرپانک"><span>⌘ سایبرپانک</span></label></div>
+        <label>امضای رنگی</label><div class="color-row"><label><input type="radio" name="tone" value="cyan" checked><i class="swatch cyan"></i><span>یخی</span></label><label><input type="radio" name="tone" value="violet"><i class="swatch violet"></i><span>بنفش</span></label><label><input type="radio" name="tone" value="pink"><i class="swatch pink"></i><span>نئونی</span></label></div>
+        <button class="primary-btn full-btn" type="submit">تولد جهان من <span>✦</span></button>
+        <p class="form-note" id="formNote">جهان ساخته‌شده در همین مرورگر ذخیره می‌شود.</p>
+      </form>
+    </section>
+    <section class="missions" id="missions"><div class="section-heading"><div><span class="eyebrow">MISSION MATRIX / 03</span><h2>ردپای تو در بی‌نهایت</h2></div><span class="progress-label" id="progressLabel">۰ از ۳ تکمیل‌شده</span></div><div class="mission-list">
+      <label class="mission"><input type="checkbox" data-mission="0"><span class="mission-check"></span><span class="mission-copy"><b>اولین سیگنال</b><small>به دروازه کاوش وارد شو.</small></span><span class="xp">+۵۰ XP</span></label>
+      <label class="mission"><input type="checkbox" data-mission="1"><span class="mission-check"></span><span class="mission-copy"><b>معمار ناشناخته</b><small>اولین جهان خودت را بساز.</small></span><span class="xp">+۱۰۰ XP</span></label>
+      <label class="mission"><input type="checkbox" data-mission="2"><span class="mission-check"></span><span class="mission-copy"><b>ارتباط برقرار شد</b><small>با راهنمای اکو گفت‌وگو کن.</small></span><span class="xp">+۷۵ XP</span></label>
+    </div></section>
+    <section class="saved-worlds"><div class="section-heading"><div><span class="eyebrow">PERSONAL ARCHIVE</span><h2>جهان‌های ذخیره‌شده</h2></div></div><div id="worldList" class="world-list"><div class="empty-state">هنوز جهانی نساخته‌ای؛ اولین جهان منتظر تولد است. ✧</div></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">✳</span><span>ECHO<span class="brand-light">REALM</span></span></a><span>یک جهان کوچک، بی‌نهایت امکان.</span><span class="footer-code">ER—001 / 2026</span></footer>
+  <div class="modal-backdrop" id="guideModal" aria-hidden="true"><section class="guide-modal"><button class="close-modal" id="closeGuide" aria-label="بستن">×</button><span class="eyebrow">ECHO AI / GUIDE</span><h2>راهنمای اکو</h2><p>من راهنمای این جهان آزمایشی‌ام. درباره ساخت جهان یا ایده بعدی‌ات بپرس.</p><div class="chat-log" id="chatLog"><div class="chat-bubble bot">سیگنال دریافت شد. چه چیزی را می‌خواهی کشف کنی؟</div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="پیامت را بنویس..." autocomplete="off"><button type="submit">ارسال ↗</button></form><small class="form-note">این راهنما در نسخه نمایشی پاسخ‌های ازپیش‌تعریف‌شده دارد و به سرویس AI متصل نیست.</small></section></div>
+  <script src="./app.js"></script>
+</body></html>
