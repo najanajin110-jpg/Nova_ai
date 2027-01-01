@@ -3,7 +3,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { calculateHistoricalChart, formatDegree, type NatalChart } from '@/lib/historical-astrology';
 import './falnameh.css';
 
-const planetMeanings: Record<string,string> = { 'خورشید':'هویت، فرمانروایی و نیروی زندگی', 'ماه':'بدن، دگرگونی و امور روزمره', 'عطارد':'گفتار، محاسبه و پیام‌رسانی', 'زهره':'پیوند، توافق و لذت', 'مریخ':'کنش، رقابت و جداسازی', 'مشتری':'حمایت، رشد و قانون', 'زحل':'حدومرز، زمان و پایداری' };\nconst houseMeanings = ['هویت، بدن و شیوهٔ آغازکردن','دارایی‌ها و منابع','یادگیری، نوشتار و خواهران و برادران','خانه، خانواده و ریشه‌ها','آفرینش، سرگرمی و فرزندان','کار روزمره و خدمت','پیمان‌ها و مشارکت‌ها','منابع مشترک و میراث','سفر دور و دانش','پیشه و جایگاه اجتماعی','دوستان و پشتیبانان','خلوت و محدودیت‌ها'];
+const planetMeanings: Record<string,string> = { 'خورشید':'هویت، فرمانروایی و نیروی زندگی', 'ماه':'بدن، دگرگونی و امور روزمره', 'عطارد':'گفتار، محاسبه و پیام‌رسانی', 'زهره':'پیوند، توافق و لذت', 'مریخ':'کنش، رقابت و جداسازی', 'مشتری':'حمایت، رشد و قانون', 'زحل':'حدومرز، زمان و پایداری' };
+const houseMeanings = ['هویت، بدن و شیوهٔ آغازکردن','دارایی‌ها و منابع','یادگیری، نوشتار و خواهران و برادران','خانه، خانواده و ریشه‌ها','آفرینش، سرگرمی و فرزندان','کار روزمره و خدمت','پیمان‌ها و مشارکت‌ها','منابع مشترک و میراث','سفر دور و دانش','پیشه و جایگاه اجتماعی','دوستان و پشتیبانان','خلوت و محدودیت‌ها'];
 function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="fal-field"><span>{label}</span>{children}</label>;}
 function FalnamehPage(){
  const [date,setDate]=useState('');const [time,setTime]=useState('12:00');const [offset,setOffset]=useState('');const [lat,setLat]=useState('');const [lon,setLon]=useState('');const [chart,setChart]=useState<NatalChart|null>(null);const [error,setError]=useState('');
