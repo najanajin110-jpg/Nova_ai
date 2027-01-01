@@ -169,7 +169,7 @@ declare module '@tanstack/react-router' {
       path: '/voice'
       fullPath: '/voice'
       preLoaderRoute: typeof VoiceRouteImport
-      parentRoute: () => rootRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/event-watch': {
       id: '/event-watch'
