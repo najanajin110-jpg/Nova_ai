@@ -76,6 +76,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/translator': typeof TranslatorRoute
   '/voice': typeof VoiceRoute
+  '/falnameh': typeof FalnamehRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,6 +86,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/translator': typeof TranslatorRoute
   '/voice': typeof VoiceRoute
+  '/falnameh': typeof FalnamehRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
