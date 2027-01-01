@@ -17,6 +17,7 @@ import { Route as TranslatorRouteImport } from './routes/translator'
 import { Route as VoiceRouteImport } from './routes/voice'
 import { Route as EventWatchRouteImport } from './routes/event-watch'
 import { Route as FalnamehRouteImport } from './routes/falnameh'
+import { Route as TeamRouteImport } from './routes/team'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const FalnamehRoute = FalnamehRouteImport.update({
   path: '/falnameh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/voice': typeof VoiceRoute
   '/event-watch': typeof EventWatchRoute
   '/falnameh': typeof FalnamehRoute
+  '/team': typeof TeamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/translator': typeof TranslatorRoute
   '/voice': typeof VoiceRoute
   '/falnameh': typeof FalnamehRoute
+  '/team': typeof TeamRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,12 +95,13 @@ export interface FileRoutesById {
   '/translator': typeof TranslatorRoute
   '/voice': typeof VoiceRoute
   '/falnameh': typeof FalnamehRoute
+  '/team': typeof TeamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice' | '/event-watch' | '/falnameh'
+  fullPaths: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice' | '/event-watch' | '/falnameh' | '/team'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice' | '/event-watch' | '/falnameh'
+  to: '/' | '/camera' | '/chat' | '/settings' | '/translator' | '/voice' | '/event-watch' | '/falnameh' | '/team'
   id:
     | '__root__'
     | '/'
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/voice'
     | '/event-watch'
     | '/falnameh'
+    | '/team'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -114,6 +124,7 @@ export interface RootRouteChildren {
   VoiceRoute: typeof VoiceRoute
   EventWatchRoute: typeof EventWatchRoute
   FalnamehRoute: typeof FalnamehRoute
+  TeamRoute: typeof TeamRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FalnamehRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -186,6 +204,7 @@ const rootRouteChildren: RootRouteChildren = {
   VoiceRoute: VoiceRoute,
   EventWatchRoute: EventWatchRoute,
   FalnamehRoute: FalnamehRoute,
+  TeamRoute: TeamRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
