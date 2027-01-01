@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import './team.css';
 import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Users, Send, Volume2, VolumeX, Sparkles, ShieldCheck, Globe2, MessageCircle, Radio, CircleStop } from 'lucide-react';
 
