@@ -28,14 +28,14 @@ function moonLongitude(d:number){
  lon += -1.274*sind(M-2*D)+0.658*sind(2*D)-0.186*sind(356.0470+0.9856002585*d)-0.059*sind(2*M-2*D)-0.057*sind(M-2*D+356.0470+0.9856002585*d)+0.053*sind(M+2*D)+0.046*sind(2*D-356.0470-0.9856002585*d)+0.041*sind(M-356.0470-0.9856002585*d)-0.035*sind(D)-0.031*sind(M+356.0470+0.9856002585*d)-0.015*sind(2*F-2*D)+0.011*sind(M-4*D);
  return norm(lon);
 }
-function sunLongitude(d:number){const e=orbital('earth',d),p=heliocentric(e);return norm(longitude(-p.x,-p.y));}
+function sunVector(d:number){return heliocentric(orbital('earth',d));}\nfunction sunLongitude(d:number){const p=sunVector(d);return norm(longitude(p.x,p.y));}
 function obliquity(jd:number){return 23.4393-3.563e-7*(jd-2451545);}
 function raDec(lon:number,obl:number){const l=lon*RAD,e=obl*RAD;return {ra:norm(Math.atan2(Math.sin(l)*Math.cos(e),Math.cos(l))*DEG),dec:Math.asin(Math.sin(e)*Math.sin(l))*DEG};}
 export function calculateHistoricalChart(date:string,time:string,offsetHours:number,latitude:number,longitudeEast:number):NatalChart{
  const local=new Date(date+'T'+time+':00Z');if(!Number.isFinite(local.getTime()))throw new Error('تاریخ یا ساعت معتبر نیست.');
  const utcMs=local.getTime()-offsetHours*3600000,jd=utcMs/86400000+2440587.5,d=jd-2451543.5;
  if(latitude < -90||latitude>90||longitudeEast < -180||longitudeEast>180)throw new Error('مختصات جغرافیایی خارج از محدوده است.');
- const earth=heliocentric(orbital('earth',d)), sun=sunLongitude(d), obl=obliquity(jd);
+ const sunGeo=sunVector(d), earth={x:-sunGeo.x,y:-sunGeo.y,z:-sunGeo.z}, sun=sunLongitude(d), obl=obliquity(jd);
  const bodies:[string,string,string,number][]=[['خورشید','☉','sun',sun],['ماه','☾','moon',moonLongitude(d)]];
  for(const [key,name,symbol] of [['mercury','عطارد','☿'],['venus','زهره','♀'],['mars','مریخ','♂'],['jupiter','مشتری','♃'],['saturn','زحل','♄']] as const){const p=heliocentric(orbital(key,d));bodies.push([name,symbol,key,longitude(p.x-earth.x,p.y-earth.y)]);}
  const T=(jd-2451545)/36525,gmst=norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T-T*T*T/38710000),lst=norm(gmst+longitudeEast);
