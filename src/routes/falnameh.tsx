@@ -1,102 +1,43 @@
 import { useState, type FormEvent } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
+import { calculateHistoricalChart, formatDegree, type NatalChart } from '@/lib/historical-astrology';
 import './falnameh.css';
 
-type Sign = { name: string; symbol: string; start: number; end: number; theme: string; reading: string };
-const signs: Sign[] = [
-  { name: 'حمل', symbol: '♈', start: 321, end: 419, theme: 'آغاز و ابتکار', reading: 'در خوانش نمادین سنتی، حمل با آغازگری، صراحت و حرکت پیوند دارد. این توصیف تصویری فرهنگی از یک نماد است، نه سنجش شخصیت.' },
-  { name: 'ثور', symbol: '♉', start: 420, end: 520, theme: 'ثبات و داشته‌ها', reading: 'ثور در زبان نمادین با پایداری، منابع و توجه به امور ملموس همراه دانسته می‌شد.' },
-  { name: 'جوزا', symbol: '♊', start: 521, end: 620, theme: 'گفت‌وگو و یادگیری', reading: 'جوزا نماد ارتباط، رفت‌وآمد و گردآوری دانسته‌هاست؛ برداشتی نمادین از تقسیم‌بندی‌های نجومی باستان.' },
-  { name: 'سرطان', symbol: '♋', start: 621, end: 722, theme: 'خانه و پیوندها', reading: 'سرطان در سنت‌های تفسیری با خانه، ریشه‌ها و مراقبت پیوند داده می‌شود.' },
-  { name: 'اسد', symbol: '♌', start: 723, end: 822, theme: 'نمایان‌شدن و آفرینش', reading: 'اسد نماد شکوه، آفرینش و دیده‌شدن است؛ معنایی که در متون نمادین باستانی به خورشید نزدیک می‌شود.' },
-  { name: 'سنبله', symbol: '♍', start: 823, end: 922, theme: 'مهارت و سامان‌دهی', reading: 'سنبله با نظم، جزئیات و مهارت‌های روزمره پیوند نمادین دارد.' },
-  { name: 'میزان', symbol: '♎', start: 923, end: 1022, theme: 'توازن و دادوستد', reading: 'میزان در سنت نمادین با سنجش، توافق و رابطه‌های متقابل همراه است.' },
-  { name: 'عقرب', symbol: '♏', start: 1023, end: 1121, theme: 'دگرگونی و ژرفا', reading: 'عقرب نماد ژرف‌نگری، دگرگونی و امور پنهان دانسته می‌شد؛ نه نشانه‌ای قطعی از سرنوشت.' },
-  { name: 'قوس', symbol: '♐', start: 1122, end: 1221, theme: 'جست‌وجو و معنا', reading: 'قوس در زبان نمادین با سفر، آموزش و جست‌وجوی معنا ارتباط دارد.' },
-  { name: 'جدی', symbol: '♑', start: 1222, end: 119, theme: 'ساختار و مسئولیت', reading: 'جدی با ساختار، زمان و مسئولیت پیوند داده می‌شود؛ برداشتی تاریخی و نمادین.' },
-  { name: 'دلو', symbol: '♒', start: 120, end: 218, theme: 'جمع و اندیشه', reading: 'دلو نماد اجتماع، اندیشه و نظم‌های جمعی است. تعبیرهای آن میان دوره‌های تاریخی تفاوت داشته‌اند.' },
-  { name: 'حوت', symbol: '♓', start: 219, end: 320, theme: 'تخیل و همدلی', reading: 'حوت در سنت نمادین با تخیل، دریافت‌پذیری و مرزهای سیال پیوند دارد.' },
-];
-const houses = [
-  ['خانهٔ یکم', 'بدن، حضور و شیوهٔ آغازکردن'], ['خانهٔ دوم', 'دارایی‌ها، منابع و پشتیبانی'],
-  ['خانهٔ سوم', 'خواهران و برادران، آموزش و رفت‌وآمد'], ['خانهٔ چهارم', 'خانه، خانواده و ریشه‌ها'],
-  ['خانهٔ پنجم', 'فرزندان، آفرینش و لذت'], ['خانهٔ ششم', 'کار روزمره، خدمت و دشواری‌ها'],
-  ['خانهٔ هفتم', 'ازدواج، پیمان‌ها و همراهان'], ['خانهٔ هشتم', 'دارایی‌های مشترک و میراث'],
-  ['خانهٔ نهم', 'سفر دور، دانش و آیین‌ها'], ['خانهٔ دهم', 'جایگاه اجتماعی و پیشه'],
-  ['خانهٔ یازدهم', 'دوستان، پشتیبانان و امیدها'], ['خانهٔ دوازدهم', 'انزوا، محدودیت‌ها و امور پنهان'],
-];
-function getSign(date: string): Sign | undefined {
-  if (!date) return undefined;
-  const [, monthText, dayText] = date.split('-');
-  const key = Number(monthText) * 100 + Number(dayText);
-  return signs.find((sign) => sign.start <= sign.end ? key >= sign.start && key <= sign.end : key >= sign.start || key <= sign.end);
+const houseMeanings = ['هویت، بدن و شیوهٔ آغازکردن','دارایی‌ها و منابع','یادگیری، نوشتار و خواهران و برادران','خانه، خانواده و ریشه‌ها','آفرینش، سرگرمی و فرزندان','کار روزمره و خدمت','پیمان‌ها و مشارکت‌ها','منابع مشترک و میراث','سفر دور و دانش','پیشه و جایگاه اجتماعی','دوستان و پشتیبانان','خلوت و محدودیت‌ها'];
+function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="fal-field"><span>{label}</span>{children}</label>;}
+function FalnamehPage(){
+ const [date,setDate]=useState('');const [time,setTime]=useState('12:00');const [offset,setOffset]=useState('');const [lat,setLat]=useState('');const [lon,setLon]=useState('');const [chart,setChart]=useState<NatalChart|null>(null);const [error,setError]=useState('');
+ function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setError('');setChart(null);try{setChart(calculateHistoricalChart(date,time,Number(offset),Number(lat),Number(lon)));}catch(err){setError(err instanceof Error?err.message:'ورودی‌ها را بررسی کنید.');}}
+ return <div className="fal-page" dir="rtl">
+  <header className="fal-hero"><div className="fal-kicker">✦ دفتر پژوهش‌های نجومی باستان</div><h1>طالع‌نامهٔ تاریخی</h1><p>محاسبهٔ تقریبی نقشهٔ تولد با الهام از اخترشناسی هلنیستی و سنت دوروتئوس صیدونی</p><div className="fal-rule">✧</div></header>
+  <section className="fal-intro"><div className="fal-intro-mark">☼</div><div><h2>نقشهٔ آسمان در لحظهٔ تولد</h2><p>برای محاسبه، تاریخ و ساعت محلی، اختلاف ساعت با UTC و مختصات محل تولد لازم است. مختصات را می‌توانید از نقشه پیدا کنید. داده‌ها فقط در همین صفحه پردازش می‌شوند و به سرور فرستاده نمی‌شوند.</p></div></section>
+  <div className="fal-layout">
+   <section className="fal-card fal-form-card"><div className="fal-section-label">۱ — داده‌های تولد</div><h2>مشخصات را وارد کنید</h2>
+    <form onSubmit={submit}>
+     <Field label="تاریخ تولد"><input type="date" value={date} onChange={e=>setDate(e.target.value)} required /></Field>
+     <Field label="ساعت محلی تولد"><input type="time" value={time} onChange={e=>setTime(e.target.value)} required /></Field>
+     <Field label="اختلاف ساعت محل تولد با UTC (ساعت)"><input type="number" step="0.25" min="-12" max="14" value={offset} onChange={e=>setOffset(e.target.value)} placeholder="مثلاً 3.5 یا 4" required /></Field>
+     <div className="fal-coordinates"><Field label="عرض جغرافیایی"><input type="number" step="0.0001" min="-90" max="90" value={lat} onChange={e=>setLat(e.target.value)} placeholder="مثلاً 35.6892" required /></Field><Field label="طول جغرافیایی"><input type="number" step="0.0001" min="-180" max="180" value={lon} onChange={e=>setLon(e.target.value)} placeholder="مثلاً 51.3890" required /></Field></div>
+     <p className="fal-hint">شمال و شرق مثبت‌اند؛ جنوب و غرب منفی. اختلاف ساعت را برای همان تاریخ تولد وارد کنید، چون تغییر ساعت تابستانی ممکن است اثر داشته باشد.</p>
+     <button type="submit" className="fal-submit">محاسبهٔ نقشهٔ تولد <span>←</span></button>
+    </form><p className="fal-private">هیچ نام، نشانی یا شناسه‌ای لازم نیست. ورودی‌ها در حافظهٔ همین صفحه می‌مانند و ذخیره نمی‌شوند.</p>
+   </section>
+   <section className="fal-card fal-wheel-card"><div className="fal-section-label">۲ — چارچوب محاسبه</div><div className="fal-wheel"><div className="fal-wheel-inner"><strong>۱۲</strong><small>برج</small></div>{['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map((s,i)=><span key={s} className="fal-zodiac" style={{'--i':i} as React.CSSProperties}><b>{s}</b></span>)}</div><p className="fal-wheel-note">دایرهٔ منطقةالبروج استوایی؛ موقعیت‌ها به درجهٔ دایره نمایش داده می‌شوند.</p><div className="fal-method"><strong>روش</strong><p>مدل مداری کم‌دقت برای هفت جرم سنتی، محاسبهٔ تقریبی طالع و وسط آسمان، خانه‌های تمام‌برجی و سهم‌السعاده با فرمول روز/شب.</p></div></section>
+  </div>
+  {error&&<p className="fal-error" role="alert">{error}</p>}
+  {chart&&<section className="fal-result" aria-live="polite">
+   <div className="fal-section-label">۳ — نتیجهٔ محاسبه</div><div className="fal-summary-grid">
+    <article><span>طالع (ASC)</span><strong>{chart.ascendantSign}</strong><small>{formatDegree(chart.ascendantDegree)}</small></article>
+    <article><span>وسط آسمان (MC)</span><strong>{formatDegree(chart.midheaven)}</strong><small>{'برج '+['حمل','ثور','جوزا','سرطان','اسد','سنبله','میزان','عقرب','قوس','جدی','دلو','حوت'][Math.floor(chart.midheaven/30)]}</small></article>
+    <article><span>سهم‌السعاده</span><strong>{chart.fortuneSign}</strong><small>{formatDegree(chart.fortuneDegree)}</small></article>
+    <article><span>نوع نقشه</span><strong>{chart.isDayChart?'روزانه':'شبانه'}</strong><small>بر اساس ارتفاع خورشید</small></article>
+   </div>
+   <h2>جایگاه اجرام سنتی</h2><div className="fal-table-wrap"><table className="fal-table"><thead><tr><th>جرم</th><th>برج</th><th>درجه</th><th>خانهٔ تمام‌برجی</th></tr></thead><tbody>{chart.planets.map(p=><tr key={p.name}><td><b className="fal-planet-symbol">{p.symbol}</b>{p.name}</td><td>{p.sign}</td><td>{formatDegree(p.degree)}</td><td>{p.house}</td></tr>)}</tbody></table></div>
+   <h2>دوازده خانهٔ تمام‌برجی</h2><div className="fal-house-grid">{chart.houses.map(h=><article className="fal-house" key={h.number}><span>{String(h.number).padStart(2,'0')}</span><div><h3>{h.sign}</h3><p>{houseMeanings[h.number-1]}</p></div></article>)}</div>
+   <p className="fal-utc">لحظهٔ جهانی محاسبه‌شده: <bdi>{chart.utc}</bdi> · روز ژولیوسی: {chart.julianDay.toFixed(4)}</p>
+  </section>}
+  <section className="fal-houses"><div className="fal-section-label">راهنمای تاریخی</div><h2>خواندن این نقشه به روش سنتی</h2><p>در اخترشناسی هلنیستی، طالع و حاکم آن، جایگاه خورشید و ماه، کیفیت روزانه یا شبانهٔ نقشه، و خانه‌ها از عوامل مهم تفسیر بودند. سهم‌السعاده نیز یک نقطهٔ محاسباتی است، نه جرم آسمانی.</p><div className="fal-caveat">این ابزار آموزشی است. محاسبات مداری و ماه به‌صورت تقریبی انجام می‌شوند و جایگزین افمریس حرفه‌ای یا نرم‌افزار نجومی دقیق نیستند. تفسیرهای طالع‌بینی از نظر علمی برای تشخیص شخصیت یا پیش‌بینی آینده تأیید نشده‌اند. از این نتایج برای تصمیم‌های پزشکی، مالی یا مهم زندگی استفاده نکنید.</div></section>
+  <footer className="fal-footer">پژوهش تاریخی و نمادشناسی · اخترشناسی هلنیستی · محاسبات تقریبی سمت کاربر</footer>
+ </div>;
 }
-function FalnamehPage() {
-  const [birthDate, setBirthDate] = useState('');
-  const [birthTime, setBirthTime] = useState('');
-  const [place, setPlace] = useState('');
-  const [result, setResult] = useState<Sign | null>(null);
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const sign = getSign(birthDate);
-    if (sign) setResult(sign);
-  }
-  return (
-    <div className="fal-page" dir="rtl">
-      <header className="fal-hero">
-        <div className="fal-kicker"><span>✦</span> دفتر پژوهش‌های نجومی باستان</div>
-        <h1>طالع‌نامهٔ تاریخی</h1>
-        <p>نگاهی آموزشی به نمادهای اخترشناسی هلنیستی و سنت منسوب به دوروتئوس صیدونی</p>
-        <div className="fal-rule"><span>✧</span></div>
-      </header>
-      <section className="fal-intro">
-        <div className="fal-intro-mark">☼</div>
-        <div><h2>از آسمان تا متن‌های کهن</h2>
-          <p>در این تجربه، بخشی از زبان نمادین اخترشناسی باستان را مرور می‌کنید. تاریخ تولد فقط برای نمایش نماد خورشیدی به‌کار می‌رود؛ این نسخه هنوز محاسبهٔ دقیق موقعیت سیارات، طالع یا خانه‌ها را انجام نمی‌دهد.</p>
-        </div>
-      </section>
-      <div className="fal-layout">
-        <section className="fal-card fal-form-card">
-          <div className="fal-section-label">۱ — اطلاعات تولد</div><h2>مشخصات را وارد کنید</h2>
-          <form onSubmit={submit}>
-            <label htmlFor="fal-date">تاریخ تولد</label>
-            <input id="fal-date" type="date" value={birthDate} onChange={(event) => { setBirthDate(event.target.value); setResult(null); }} required />
-            <label htmlFor="fal-time">ساعت تولد <span>(اختیاری)</span></label>
-            <input id="fal-time" type="time" value={birthTime} onChange={(event) => setBirthTime(event.target.value)} />
-            <label htmlFor="fal-place">شهر و کشور محل تولد <span>(اختیاری)</span></label>
-            <input id="fal-place" type="text" value={place} onChange={(event) => setPlace(event.target.value)} placeholder="مثلاً تبریز، ایران" />
-            <button type="submit" className="fal-submit">نمایش خوانش نمادین <span>←</span></button>
-          </form>
-          <p className="fal-private">اطلاعات واردشده فقط در همین نشست مرورگر استفاده می‌شود و در این نسخه ذخیره یا ارسال نمی‌شود.</p>
-        </section>
-        <section className="fal-card fal-wheel-card">
-          <div className="fal-section-label">۲ — دایرهٔ منطقةالبروج</div>
-          <div className="fal-wheel" aria-label="نمای نمادین دوازده برج">
-            <div className="fal-wheel-inner"><span className="fal-wheel-star">✦</span><strong>۱۲</strong><small>برج</small><span className="fal-wheel-star second">✧</span></div>
-            {signs.map((sign, index) => <span key={sign.name} className="fal-zodiac" style={{ '--i': index } as React.CSSProperties} title={sign.name}><b>{sign.symbol}</b><small>{sign.name}</small></span>)}
-          </div>
-          <p className="fal-wheel-note">نمای آموزشی دوازده برج؛ نه نقشهٔ واقعی آسمان در لحظهٔ تولد.</p>
-        </section>
-      </div>
-      {result && <section className="fal-result" aria-live="polite">
-        <div className="fal-section-label">۳ — نتیجهٔ نمادین</div>
-        <div className="fal-result-head"><div className="fal-sign-symbol">{result.symbol}</div>
-          <div><span>نماد خورشیدی بر اساس تاریخ واردشده</span><h2>برج {result.name}</h2><p>{result.theme}</p></div>
-        </div>
-        <p className="fal-reading">{result.reading}</p>
-        <div className="fal-caveat">این نتیجه صرفاً بازخوانی یک سنت تاریخی است؛ طالع‌بینی پشتوانهٔ علمی برای تشخیص شخصیت یا پیش‌بینی آینده ندارد.</div>
-        {(birthTime || place) && <p className="fal-extra">اطلاعات تکمیلی ثبت‌شده در این نشست: {birthTime ? 'ساعت ' + birthTime : 'ساعت وارد نشده'}{place ? '، ' + place : ''}. برای محاسبهٔ طالع و خانه‌ها به داده‌های نجومی و مختصات دقیق نیاز است؛ این نسخه آن‌ها را محاسبه نمی‌کند.</p>}
-      </section>}
-      <section className="fal-houses">
-        <div className="fal-section-label">واژه‌نامهٔ کوتاه</div><h2>دوازده خانه در سنت هلنیستی</h2>
-        <p>خانه‌ها بخش‌هایی از نقشهٔ تولد در نظام‌های تاریخی اخترشناسی‌اند. فهرست زیر فقط موضوع کلی هر خانه را معرفی می‌کند و خانهٔ شخصی شما را تعیین نمی‌کند.</p>
-        <div className="fal-house-grid">{houses.map(([name, description], index) => <article className="fal-house" key={name}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{name}</h3><p>{description}</p></div></article>)}</div>
-      </section>
-      <footer className="fal-footer">پژوهش تاریخی و نمادشناسی · دوروتئوس صیدونی و اخترشناسی هلنیستی</footer>
-    </div>
-  );
-}
-export const Route = createFileRoute('/falnameh')({
-  head: () => ({ meta: [{ title: 'طالع‌نامهٔ تاریخی | NOVA AI' }, { name: 'description', content: 'مروری آموزشی بر نمادهای اخترشناسی هلنیستی و سنت دوروتئوس صیدونی.' }] }),
-  component: FalnamehPage,
-});
+export const Route=createFileRoute('/falnameh')({head:()=>({meta:[{title:'طالع‌نامهٔ تاریخی | NOVA AI'},{name:'description',content:'محاسبهٔ آموزشی نقشهٔ تولد با روش‌های تقریبی اخترشناسی هلنیستی.'}]}),component:FalnamehPage});
