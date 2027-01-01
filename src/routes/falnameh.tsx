@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { abjadBreakdown, abjadTotal, interpretAbjad } from '@/lib/abjad-fal';
 import './falnameh.css';
@@ -13,7 +13,7 @@ function FalnamehPage(){
  const combined=ownTotal+motherTotal;
  const reading=interpretAbjad(combined);
  const hasLetters=own.length>0;
- function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setSubmitted(true);}
+ function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setSubmitted(true);}
  return <main className="abjad-page" dir="rtl">
   <header className="abjad-hero"><span>✧ دفتر حروف و اعداد در سنت‌های کهن ✧</span><h1>طالع‌نامهٔ ابجد</h1><p>محاسبهٔ ابجد کبیر و خوانش نمادین نام بر پایهٔ سنت حروف و اعداد</p></header>
   <section className="abjad-intro"><h2>از نام تا عدد</h2><p>در این بخش، ارزش عددی حروف فارسی و عربی با جدول ابجد کبیر محاسبه می‌شود. سپس جمع اعداد و ریشهٔ رقمی آن، به‌عنوان یک خوانش نمادین و فرهنگی توضیح داده می‌شود؛ نه حکم قطعی دربارهٔ سرنوشت.</p></section>
