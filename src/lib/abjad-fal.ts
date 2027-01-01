@@ -16,9 +16,9 @@ export function reducedSaghir(input:string):number{return digitalRoot(abjadSaghi
 export type ElementName='آتش'|'هوا'|'آب'|'خاک';
 const ELEMENTS:Record<string,ElementName>={
   ا:'آتش',ه:'آتش',ط:'آتش',م:'آتش',ف:'آتش',ش:'آتش',ذ:'آتش',
-  ب:'هوا',و:'هوا',ی:'هوا',ن:'هوا',ص:'هوا',ت:'هوا',ض:'هوا',
-  ج:'آب',ز:'آب',ک:'آب',س:'آب',ق:'آب',ث:'آب',ظ:'آب',
-  د:'خاک',ح:'خاک',ل:'خاک',ع:'خاک',ر:'خاک',خ:'خاک',غ:'خاک'
+  ب:'هوا',و:'هوا',ی:'هوا',ن:'هوا',ص:'هوا',ت:'هوا',ض:'هوا',پ:'هوا',
+  ج:'آب',ز:'آب',ک:'آب',س:'آب',ق:'آب',ث:'آب',ظ:'آب',چ:'آب',ژ:'آب',
+  د:'خاک',ح:'خاک',ل:'خاک',ع:'خاک',ر:'خاک',خ:'خاک',غ:'خاک',گ:'خاک'
 };
 export function elementCounts(input:string){
   const counts:Record<ElementName,number>={آتش:0,هوا:0,آب:0,خاک:0};
@@ -32,7 +32,7 @@ export const ELEMENT_READINGS:Record<ElementName,string>={
   خاک:'در این نظام نمادین با ثبات، ساختار و پرورش پیوند داده می‌شود.'
 };
 const SIGN_NAMES=['حمل','ثور','جوزا','سرطان','اسد','سنبله','میزان','عقرب','قوس','جدی','دلو','حوت'];
-export function nameBurj(total:number){return SIGN_NAMES[(total%12+12)%12];}
+export function nameBurj(total:number){const remainder=((total%12)+12)%12;return SIGN_NAMES[remainder===0?11:remainder-1];}
 const readings:Record<number,{title:string;theme:string;reflection:string}>={
   1:{title:'آغاز و ابتکار',theme:'در خوانش نمادین، یک با شروع، استقلال و پیش‌قدم‌شدن همراه دانسته می‌شود.',reflection:'هدف را روشن کن و آغازهای کوچک را به برنامه‌ای پیوسته تبدیل کن.'},
   2:{title:'همراهی و توازن',theme:'دو نماد دوگانگی، همکاری و سنجیدن دو سوی یک موضوع است.',reflection:'در تصمیم‌ها دیدگاه‌های مختلف را بشنو و مرزهای شخصی را حفظ کن.'},
@@ -44,4 +44,4 @@ const readings:Record<number,{title:string;theme:string;reflection:string}>={
   8:{title:'مدیریت و سامان',theme:'هشت در خوانش نمادین می‌تواند نشانهٔ سامان‌دادن منابع و پیگیری هدف باشد.',reflection:'زمان و منابع خود را آگاهانه مدیریت کن.'},
   9:{title:'جمع‌بندی و بخشندگی',theme:'نه در بعضی نظام‌های نمادین نشانهٔ پایان یک چرخه و جمع‌بندی است.',reflection:'از تجربه‌ها درس بگیر و برای مرحلهٔ بعد آماده شو.'}
 };
-export function interpretAbjad(total:number){return readings[digitalRoot(total)]??readings[0];}
+export function interpretAbjad(total:number){return readings[digitalRoot(total)]??readings[1];}
