@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import './team.css';
+import { askAdvisers } from '@/lib/adviser-api';
 import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Users, Send, Volume2, VolumeX, Sparkles, ShieldCheck, Globe2, MessageCircle, Radio, CircleStop } from 'lucide-react';
 
@@ -16,6 +17,7 @@ function TeamPage() {
  const [group,setGroup] = useState(false);
  const [listening,setListening] = useState(false);
  const [speaking,setSpeaking] = useState(false);
+ const [loading,setLoading] = useState(false);
  const [message,setMessage] = useState('');
  const [transcript,setTranscript] = useState('');
  const [reply,setReply] = useState('سلام! من آماده‌ام. موضوعت رو بگو تا با نگاه تخصصی خودم بررسیش کنیم.');
@@ -34,15 +36,25 @@ function TeamPage() {
    utterance.onstart=()=>setSpeaking(true); utterance.onend=()=>setSpeaking(false); utterance.onerror=()=>setSpeaking(false);
    window.speechSynthesis.speak(utterance);
  };
- const answer = (raw:string, who=active) => {
+ const answer = async (raw:string, who=active, forceGroup?:boolean) => {
    const p=people.find(x=>x.id===who)!;
-   const clean=raw.trim(); if(!clean) return;
-   setTranscript(clean); setMessage('');
-   const text = group
-    ? 'جلسه گروهی ثبت شد. در نسخه نمایشی، مسیر بحث آماده است؛ برای دریافت نظرهای واقعی و مستقل هر پنج مشاور، باید سرویس هوش مصنوعی به پروژه متصل شود. فعلاً هیچ داده بازار یا تحلیل زنده‌ای جعل نمی‌کنم.'
-    : `من ${p.name} هستم، ${p.role}. پیام تو دریافت شد: «${clean}». این نسخه فعلاً رابط و فرمان صوتی نمایشی است؛ برای تحلیل واقعی و جست‌وجوی روز اینترنت باید موتور هوش مصنوعی و منبع وب به پروژه وصل شود. بدون آن، نتیجه‌گیری ساختگی ارائه نمی‌کنم.`;
-   setReply(text); setStatus(group?'جلسه گروهی · حالت نمایشی':'پاسخ نمایشی · اتصال هوش مصنوعی لازم است');
-   speak(text,p);
+   const clean=raw.trim(); if(!clean || loading) return;
+   setTranscript(clean); setMessage(''); setLoading(true);
+   setStatus('در حال دریافت نظر مشاور…');
+   try {
+     const result = await askAdvisers({ mode: (forceGroup ?? group) ? 'group' : 'single', personaId: who as any, message: clean });
+     if ('answers' in result) {
+       const discussion = result.answers.map(a => `\n\n◆ ${a.name} — ${a.role}\n${a.text}`).join('');
+       const full = `گزارش جلسه پنج‌نفره:${discussion}\n\nجمع‌بندی جلسه:\n${result.summary}`;
+       setReply(full); setStatus('جلسه گروهی · پاسخ واقعی دریافت شد'); speak(result.summary, people[4]);
+     } else {
+       setReply(result.answer); setStatus(p.name+' · پاسخ هوش مصنوعی دریافت شد'); speak(result.answer,p);
+     }
+   } catch (error) {
+     const reason = error instanceof Error ? error.message : 'خطای ناشناخته';
+     setReply('اتصال برقرار نشد: '+reason);
+     setStatus('سرویس هوش مصنوعی در دسترس نیست');
+   } finally { setLoading(false); }
  };
  const startListening=()=>{
    const SR=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;
@@ -51,12 +63,14 @@ function TeamPage() {
    const rec=new SR(); recognition.current=rec; rec.lang='fa-IR'; rec.continuous=true; rec.interimResults=true;
    rec.onresult=(event:any)=>{
      const text=Array.from(event.results).map((r:any)=>r[0]?.transcript||'').join(' ').trim(); setTranscript(text);
+     const wantsGroup=/همه|پنج.?نفر|جلسه گروهی/.test(text);
      const found=people.find(p=>text.includes(p.name));
-     if(found){setActive(found.id);setGroup(false);setStatus(found.name+' صدایت کرد');}
+     if(wantsGroup){setGroup(true);setStatus('دعوت همه مشاورها به جلسه');}
+     else if(found){setActive(found.id);setGroup(false);setStatus(found.name+' صدایت کرد');}
      if(event.results[event.results.length-1]?.isFinal){
        const chosen=found||people.find(p=>p.id===active)!;
-       const prompt=text.replace(chosen.name,'').replace(/^(سلام|لطفاً|بیا|یه لحظه)/,'').trim();
-       if(prompt) answer(prompt,chosen.id);
+       const prompt=text.replace(chosen.name,'').replace(/همه|پنج.?نفر|جلسه گروهی/g,'').replace(/^(سلام|لطفاً|بیا|یه لحظه)/,'').trim();
+       if(prompt) answer(prompt,chosen.id,wantsGroup);
        else setReply('صدایم کردی؟ بگو چه چیزی را بررسی کنم.');
      }
    };
@@ -78,8 +92,8 @@ function TeamPage() {
    <div className="team-chat-head"><div><span className="chat-icon"><MessageCircle size={18}/></span><div><strong>{group?'جلسه مشورتی پنج‌نفره':current.name+' · '+current.role}</strong><small>{group?'هر پنج نفر در یک میزگرد':'گفت‌وگوی اختصاصی با مشاور'}</small></div></div><button className={group?'group-toggle on':'group-toggle'} onClick={()=>{setGroup(!group);setReply(!group?'جلسه گروهی انتخاب شد. پرسشت را مطرح کن.':'به گفت‌وگوی اختصاصی برگشتی.');}}><Users size={16}/> {group?'حالت گروهی روشن':'دعوت همه به جلسه'}</button></div>
    <div className="chat-reply"><div className="reply-avatar" style={{'--persona':current.accent} as React.CSSProperties}>{group?'۵':current.initials}</div><div><b>{group?'دبیر جلسه':current.name}</b><p>{reply}</p></div></div>
    {transcript&&<div className="recognized"><span>آخرین گفتار تشخیص‌داده‌شده</span>{transcript}</div>}
-   <form className="team-compose" onSubmit={e=>{e.preventDefault();answer(message);}}><input value={message} onChange={e=>setMessage(e.target.value)} placeholder="موضوعت را بنویس یا با نام مشاور صدایش کن…"/><button type="submit" disabled={!message.trim()} aria-label="ارسال"><Send size={18}/></button></form>
-   <div className="team-footnote"><Globe2 size={14}/> جست‌وجوی زنده و تحلیل واقعی بازار تا اتصال سرویس وب و هوش مصنوعی فعال نیست. <span>نسخه اولیه رابط</span></div>
+   <form className="team-compose" onSubmit={e=>{e.preventDefault();answer(message);}}><input value={message} onChange={e=>setMessage(e.target.value)} placeholder={loading ? "در حال دریافت پاسخ…" : "موضوعت را بنویس یا با نام مشاور صدایش کن…"}/><button type="submit" disabled={!message.trim()||loading} aria-label="ارسال">{loading ? <span className="team-spinner"/> : <Send size={18}/>}</button></form>
+   <div className="team-footnote"><Globe2 size={14}/> پاسخ‌ها از موتور هوش مصنوعی سرور دریافت می‌شوند؛ جست‌وجوی وب فقط در صورت پیکربندی سرویس فعال است. <span>نسخه متصل پس از تنظیم کلید</span></div>
   </section>
  </div>;
 }
