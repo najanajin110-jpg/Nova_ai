@@ -50,3 +50,16 @@ After a successful run, download the `NOVA-AI-debug-apk` artifact. The APK is a 
 - `src/lib/nova-demo.ts`: explicit demo chat and translation behavior
 - `android/`: Android WebView wrapper
 - `.github/workflows/android-apk.yml`: APK build workflow
+
+
+## Five-adviser AI service (Cloudflare Worker)
+
+The `/team` page can call a separate server-side Worker so the provider key is never shipped to the browser or APK.
+
+1. Install Wrangler on a computer with Node.js: `npm install -g wrangler`.
+2. From `workers/nova-ai`, deploy the Worker: `wrangler deploy`.
+3. Add the provider key as a Worker secret (never commit it): `wrangler secret put OPENAI_API_KEY`.
+4. In the Worker's settings, set `ALLOWED_ORIGIN` to the exact origin hosting NOVA AI. For the current GitHub Pages site, this is `https://najanajin110-jpg.github.io`.
+5. Set the public build variable `VITE_NOVA_AI_ENDPOINT` to the deployed Worker URL, then rebuild and redeploy the Pages site.
+
+The Worker uses the OpenAI Responses API and its web-search tool. Provider API usage is billed separately from a ChatGPT subscription. Until a Worker is deployed, the endpoint variable is set, and a valid server secret is configured, the adviser UI will clearly report that the service is not connected. Do not put the API key in `.env`, frontend variables, GitHub source, or the APK.
