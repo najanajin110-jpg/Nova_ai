@@ -10,7 +10,7 @@ export async function askAdvisers(input: {
   personaId: AdviserId;
   message: string;
 }): Promise<AdviserResponse> {
-  const endpoint = (import.meta.env.VITE_NOVA_AI_ENDPOINT as string | undefined)?.trim();
+  const endpoint = ((import.meta.env.VITE_NOVA_AI_ENDPOINT as string | undefined)?.trim() || 'https://nova-ai-advisers.shieldguard-app.workers.dev');
   if (!endpoint) throw new Error('اتصال موتور هوش مصنوعی هنوز پیکربندی نشده است. نشانی Worker را در VITE_NOVA_AI_ENDPOINT تنظیم کن.');
   const response = await fetch(endpoint, {
     method: 'POST',
