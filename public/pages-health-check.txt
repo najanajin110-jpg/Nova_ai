@@ -1,1 +1,2 @@
 NOVA AI GitHub Pages deployment marker.
+Static route output is being rebuilt without a root redirect.
