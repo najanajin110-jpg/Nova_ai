@@ -42,7 +42,10 @@ jobs:
       - name: Build static site
         run: npm run build
       - name: Verify prerendered Abjad page
-        run: test -f .output/public/falnameh/index.html
+        run: |
+          test -s .output/public/falnameh/index.html
+          ! grep -q "window.location.replace" .output/public/falnameh/index.html
+          grep -q "طالع‌نامهٔ ابجد" .output/public/falnameh/index.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
