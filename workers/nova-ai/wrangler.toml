@@ -1,0 +1,8 @@
+name = "nova-ai-advisers"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Set ALLOWED_ORIGIN to the exact published NOVA AI Pages origin before production.
+ALLOWED_ORIGIN = "https://najanajin110-jpg.github.io"
+OPENAI_MODEL = "gpt-4.1-mini"
