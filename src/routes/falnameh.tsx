@@ -1,11 +1,11 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode, type CSSProperties } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { calculateHistoricalChart, formatDegree, type NatalChart } from '@/lib/historical-astrology';
 import './falnameh.css';
 
 const planetMeanings: Record<string,string> = { 'خورشید':'هویت، فرمانروایی و نیروی زندگی', 'ماه':'بدن، دگرگونی و امور روزمره', 'عطارد':'گفتار، محاسبه و پیام‌رسانی', 'زهره':'پیوند، توافق و لذت', 'مریخ':'کنش، رقابت و جداسازی', 'مشتری':'حمایت، رشد و قانون', 'زحل':'حدومرز، زمان و پایداری' };
 const houseMeanings = ['هویت، بدن و شیوهٔ آغازکردن','دارایی‌ها و منابع','یادگیری، نوشتار و خواهران و برادران','خانه، خانواده و ریشه‌ها','آفرینش، سرگرمی و فرزندان','کار روزمره و خدمت','پیمان‌ها و مشارکت‌ها','منابع مشترک و میراث','سفر دور و دانش','پیشه و جایگاه اجتماعی','دوستان و پشتیبانان','خلوت و محدودیت‌ها'];
-function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="fal-field"><span>{label}</span>{children}</label>;}
+function Field({label,children}:{label:string;children:ReactNode}){return <label className="fal-field"><span>{label}</span>{children}</label>;}
 function FalnamehPage(){
  const [date,setDate]=useState('');const [time,setTime]=useState('12:00');const [offset,setOffset]=useState('');const [lat,setLat]=useState('');const [lon,setLon]=useState('');const [chart,setChart]=useState<NatalChart|null>(null);const [error,setError]=useState('');
  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setError('');setChart(null);try{setChart(calculateHistoricalChart(date,time,Number(offset),Number(lat),Number(lon)));}catch(err){setError(err instanceof Error?err.message:'ورودی‌ها را بررسی کنید.');}}
@@ -23,7 +23,7 @@ function FalnamehPage(){
      <button type="submit" className="fal-submit">محاسبهٔ نقشهٔ تولد <span>←</span></button>
     </form><p className="fal-private">هیچ نام، نشانی یا شناسه‌ای لازم نیست. ورودی‌ها در حافظهٔ همین صفحه می‌مانند و ذخیره نمی‌شوند.</p>
    </section>
-   <section className="fal-card fal-wheel-card"><div className="fal-section-label">۲ — چارچوب محاسبه</div><div className="fal-wheel"><div className="fal-wheel-inner"><strong>۱۲</strong><small>برج</small></div>{['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map((s,i)=><span key={s} className="fal-zodiac" style={{'--i':i} as React.CSSProperties}><b>{s}</b></span>)}</div><p className="fal-wheel-note">دایرهٔ منطقةالبروج استوایی؛ موقعیت‌ها به درجهٔ دایره نمایش داده می‌شوند.</p><div className="fal-method"><strong>روش</strong><p>مدل مداری کم‌دقت برای هفت جرم سنتی، محاسبهٔ تقریبی طالع و وسط آسمان، خانه‌های تمام‌برجی و سهم‌السعاده با فرمول روز/شب.</p></div></section>
+   <section className="fal-card fal-wheel-card"><div className="fal-section-label">۲ — چارچوب محاسبه</div><div className="fal-wheel"><div className="fal-wheel-inner"><strong>۱۲</strong><small>برج</small></div>{['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map((s,i)=><span key={s} className="fal-zodiac" style={{'--i':i} as CSSProperties}><b>{s}</b></span>)}</div><p className="fal-wheel-note">دایرهٔ منطقةالبروج استوایی؛ موقعیت‌ها به درجهٔ دایره نمایش داده می‌شوند.</p><div className="fal-method"><strong>روش</strong><p>مدل مداری کم‌دقت برای هفت جرم سنتی، محاسبهٔ تقریبی طالع و وسط آسمان، خانه‌های تمام‌برجی و سهم‌السعاده با فرمول روز/شب.</p></div></section>
   </div>
   {error&&<p className="fal-error" role="alert">{error}</p>}
   {chart&&<section className="fal-result" aria-live="polite">
