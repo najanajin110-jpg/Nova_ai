@@ -1,9 +1,1989 @@
 {
-  "generated_at": "2027-01-02T01:28:47+00:00",
+  "generated_at": "2027-01-02T08:23:45+00:00",
   "monitor_status": "active",
   "feed_count": 7,
   "notice": "این خروجی فقط کشف لینک منبع است؛ زمان/مکان دقیق فراخوان، هویت افراد و جزئیات عملیاتی استخراج یا نمایش داده نمی‌شود.",
   "items": [
+    {
+      "id": "8ba1c38a26180357e130ff836dc1b1466737c618c48793232aaef820b0b0c1e7",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365916/%D9%81%DB%8C%D9%84%D9%85-%D8%A7%D9%87%D8%A7%D9%84%DB%8C-%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF-%D9%86%D9%87-%D8%A7%D8%B2-%D8%AA%D9%87%D8%AF%DB%8C%D8%AF-%D9%85%DB%8C-%D8%AA%D8%B1%D8%B3%DB%8C%D9%85-%D9%86%D9%87-%D8%A7%D8%B2-%DA%AF%D9%84%D9%88%D9%84%D9%87-%D8%AA%D8%A7-%D8%A2%D8%AE%D8%B1",
+      "source_published_at": "2027-01-02T08:21:34+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e32fce5eca841fae9a950a4fb79f56d137141bcd8e0953be8d3b4a3a2a8d1691",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366040/%D8%AA%D9%85%D9%87%DB%8C%D8%AF%D8%A7%D8%AA-%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%D9%81%D8%B1%D9%87%D9%86%DA%AF%DB%8C-%D8%AF%D8%B1-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%A7%D8%B6%D8%B7%D8%B1%D8%A7%D8%B1%DB%8C-%D8%AA%D8%B3%D9%87%DB%8C%D9%84-%D8%AE%D8%B1%D9%88%D8%AC-%D8%B2%D9%85%DB%8C%D9%86%DB%8C",
+      "source_published_at": "2027-01-02T08:21:30+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "bce6591ceabc1b34ddc0456f696621f513d796aea05681cf4099029a4186f663",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366028/%D9%81%DB%8C%D9%84%D9%85-%D8%B2%D9%86%D8%AC%DB%8C%D8%B1%D9%87-%D8%A7%D9%86%D8%B3%D8%A7%D9%86%DB%8C-%D8%A7%D9%82%D8%AA%D8%AF%D8%A7%D8%B1-%D9%85%D8%B1%D8%AF%D9%85-%DA%AF%D8%B1%D9%85%D8%B3%D8%A7%D8%B1",
+      "source_published_at": "2027-01-02T08:20:19+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8affe6e9d1aa8dd070df310244061a88e5cc6857e686f222ec2d95db097a7953",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366011/%D8%B3%D9%81%D8%B1%D9%87%D8%A7%DB%8C-%D8%B2%D9%85%DB%8C%D9%86%DB%8C-%D8%B9%D8%AA%D8%A8%D8%A7%D8%AA-%D8%B9%D8%A7%D9%84%DB%8C%D8%A7%D8%AA-%D8%A7%D8%AF%D8%A7%D9%85%D9%87-%D8%AF%D8%A7%D8%B1%D8%AF",
+      "source_published_at": "2027-01-02T08:17:44+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1b50e767ad2b7d015133aae7c92337b6b5bcb6ddcdd5c95db07bed4b417051b2",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366006/%D9%81%DB%8C%D9%84%D9%85-%D8%AA%D8%AC%D9%85%D8%B9-%D9%85%D8%B1%D8%AF%D9%85-%D8%A8%D9%88%D8%B4%D9%87%D8%B1-%D8%AF%D8%B1-%D9%85%D8%AD%DA%A9%D9%88%D9%85%DB%8C%D8%AA-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AF%D8%B4%D9%85%D9%86-%D8%A8%D9%87-%D9%86%D9%82%D8%A7%D8%B7-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%DA%A9%D8%B4%D9%88%D8%B1",
+      "source_published_at": "2027-01-02T08:15:43+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4611f09a99a897a1abed5143ccd8e59929e07687a650d532b23751058298e33a",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366019/%D9%BE%D8%A7%D8%B3%D8%AF%D8%A7%D8%B1-%D8%B2%D9%86%D8%AC%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D9%BE%DB%8C-%D8%AD%D9%85%D9%84%D9%87-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%A8%D9%87-%D8%B4%D9%87%D8%A7%D8%AF%D8%AA-%D8%B1%D8%B3%DB%8C%D8%AF",
+      "source_published_at": "2027-01-02T08:14:32+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "85d90c0cc9d4bc8907b22fb14e5233ef4204b1403e10711556a44e4eea48a273",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366024/%D8%B1%D8%A6%DB%8C%D8%B3-%D8%A7%D8%AA%D8%A7%D9%82-%D8%A7%D8%B5%D9%86%D8%A7%D9%81-%DA%A9%D9%85%D8%A8%D9%88%D8%AF-%DA%A9%D8%A7%D9%84%D8%A7-%D8%AF%D8%B1-%D9%81%D8%B1%D9%88%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%A7-%D9%86%D8%AF%D8%A7%D8%B1%DB%8C%D9%85",
+      "source_published_at": "2027-01-02T08:13:56+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "47d02c1c1c2f3d13a5d2dd77850ae498789bcc1a682a74d01ad61c646d8478d3",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366009/%D9%BE%D8%A7%D8%B3%D8%AE-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D9%87-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2%DA%AF%D8%B1%DB%8C-%D8%B3%D8%B1%DB%8C%D8%B9-%D9%88-%D9%82%D8%A7%D8%B7%D8%B9-%D8%A8%D9%88%D8%AF-%D8%B2%D8%A8%D8%A7%D9%86-%D8%AA%D9%87%D8%AF%DB%8C%D8%AF-%D8%A7%D8%B1%D8%A7%D8%AF%D9%87-%D9%85%D9%84%D8%AA-%D9%87%D8%A7%DB%8C",
+      "source_published_at": "2027-01-02T08:11:46+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "23ea8dd9140c822f5d954645a9beeabd4995bda53d5e357774befbc81ed6082d",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365962/%DA%A9%D8%A7%D8%B8%D9%85%DB%8C-%D9%81%D8%B1%D8%A7%D9%87%D9%85-%DA%A9%D8%B1%D8%AF%D9%86-%D8%A8%D8%B3%D8%AA%D8%B1-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D8%BA%DB%8C%D8%B1%D8%AD%D8%B6%D9%88%D8%B1%DB%8C-%D8%A8%D8%A7-%D8%AC%D8%AF%DB%8C%D8%AA-%D8%AF%D9%86%D8%A8%D8%A7%D9%84",
+      "source_published_at": "2027-01-02T08:11:09+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3aa00568f75d8f31b66d1d19f84171ab1401744e66d31f258d18bca10eef5083",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366032/%D8%AA%D8%AF%D8%A7%D9%88%D9%85-%D8%A8%D8%A7%D8%B1%D8%B4-%D8%AF%D8%B1-%D8%AC%D8%A7%D8%AF%D9%87-%D9%87%D8%A7%DB%8C-%D9%87%D9%81%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D9%85%D9%87-%D8%B1%D8%A7%D9%87%D9%87%D8%A7%DB%8C-%D8%A7%D8%B5%D9%84%DB%8C-%D8%A8%D8%A7%D8%B2-%D8%A7%D8%B3%D8%AA",
+      "source_published_at": "2027-01-02T08:11:03+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4d2fc6a838697f66bbe35b8631ef5821b56d8ad8b2f49dc3b84aa44f24b3bfe6",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365889/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1-%D8%AA%D8%AF%D8%A7%D9%88%D9%85-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%AF%D8%B1-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D9%88-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86-%D8%AA%D8%AD%D8%AA-%D8%AA%D8%A3%D8%AB%DB%8C%D8%B1-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%AC%D9%86%DA%AF%DB%8C",
+      "source_published_at": "2027-01-02T08:10:55+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8ee1725c0885fe302b277130e6cd202872d6cb3ed95e178d27d5c4d778eed4b2",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365979/%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D8%B4%D8%A8-%DA%AF%D8%B0%D8%B4%D8%AA%D9%87-%D8%AF%D8%B4%D9%85%D9%86-%D8%A8%D9%87-%DA%AF%DB%8C%D9%84%D8%A7%D9%86-%D8%A7%D8%B2-%D8%B2%D8%A8%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1",
+      "source_published_at": "2027-01-02T08:08:36+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4cef588f5c1fa40f9da6538ab960569af86c1017bf0671b2dd20b9394fbf2a80",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365948/%D9%87%DB%8C%D9%84-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B9%D9%84%DB%8C%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%BE%DB%8C%D8%A7%D9%85-%D8%AA%D8%B1%D8%A7%D9%85%D9%BE-%D8%A8%D8%B1%D8%A7%DB%8C-%DA%A9%D9%86%DA%AF%D8%B1%D9%87-%D8%A7%D8%B3%D8%AA",
+      "source_published_at": "2027-01-02T08:08:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "c77e82401b938fe9b3a531863db5a5a5f3497185ab881b51ab9b9de355004b34",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365404/%D9%85%D8%B1%D8%AF%D9%85-%D8%A8%D8%A7-%D8%AD%D8%B6%D9%88%D8%B1-%D8%AF%D8%B1-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%A7%D8%AC%D8%A7%D8%B2%D9%87-%D9%86%D8%AE%D9%88%D8%A7%D9%87%D9%86%D8%AF-%D8%AF%D8%A7%D8%AF-%D8%AF%D8%B4%D9%85%D9%86-%D8%A8%D9%87-%D8%A7%D9%87%D8%AF%D8%A7%D9%81-%D8%B4%D9%88%D9%85%D8%B4-%D8%A8%D8%B1%D8%B3%D8%AF",
+      "source_published_at": "2027-01-02T08:07:54+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "63a1cfba34bd8d2a1b64e14422ca08ab1969b6de875c34ded4b17ff79b0ca374",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365994/%D8%B4%D9%87%DB%8C%D8%AF-%D8%AC%D9%84%DB%8C%D9%84%DB%8C-%D9%87%D9%85%D9%88%D8%A7%D8%B1%D9%87-%D8%A8%D8%B1-%D8%B9%D9%87%D8%AF-%D8%AE%D9%88%D8%AF-%D8%A8%D8%A7-%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D9%88-%D8%A2%D8%B1%D9%85%D8%A7%D9%86-%D9%87%D8%A7%DB%8C-%D8%A8%D9%84%D9%86%D8%AF-%D9%85%D9%84%D8%AA-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T08:07:33+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7a3953d687bab48233c07d5dc9605b6cee0cf415d1ca6b0b1b08a46e526e0b45",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365923/%D8%AA%D8%AD%D9%82%D9%82-%DB%B1%DB%B0%DB%B0-%D8%AF%D8%B1%D8%B5%D8%AF%DB%8C-%D8%AA%D8%B9%D9%87%D8%AF-%D8%A7%D8%B4%D8%AA%D8%BA%D8%A7%D9%84-%D8%AC%D9%87%D8%A7%D8%AF-%DA%A9%D8%B4%D8%A7%D9%88%D8%B1%D8%B2%DB%8C-%D8%A2%D8%B0%D8%B1%D8%A8%D8%A7%DB%8C%D8%AC%D8%A7%D9%86-%D8%BA%D8%B1%D8%A8%DB%8C-%DB%B1%DB%B8%DB%B7%DB%B5",
+      "source_published_at": "2027-01-02T08:05:52+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e663cb4b8c0ad4eb047b97f7c632d237a22cacf8373a76e02db3f5093c87e6e4",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365881/%D9%BE%D8%A7%D8%B3%D8%AE-%D9%85%D9%88%D8%B4%DA%A9%DB%8C-%D9%88-%D9%BE%D9%87%D9%BE%D8%A7%D8%AF%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D9%87-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D8%AF%D8%B4%D9%85%D9%86-%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA-%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%85%D8%A8%DB%8C%D9%86",
+      "source_published_at": "2027-01-02T08:05:15+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "76170e0074e3532baccf1d05c3f7a6b4f68090114eaa2bc60a623cb4caffc490",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365951/%D9%88%D8%B2%DB%8C%D8%B1-%D8%AC%D9%87%D8%A7%D8%AF-%DA%A9%D8%B4%D8%A7%D9%88%D8%B1%D8%B2%DB%8C-%D8%A7%D9%85%D9%86%DB%8C%D8%AA-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C-%DA%A9%D8%B4%D9%88%D8%B1-%D8%AF%D8%B1-%D9%87%D8%B1-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7%DB%8C-%D8%AA%D8%A3%D9%85%DB%8C%D9%86-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF",
+      "source_published_at": "2027-01-02T08:02:27+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "67eec97b10f6e07b3897beca8a8dcb7c84d9bb9898474d3834ae9f133b60f2cf",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366010/%D9%BE%D8%AA%D8%B1%D9%88%D8%B4%DB%8C%D9%85%DB%8C-%D8%B4%D8%A7%D8%B2%D9%86%D8%AF-%D9%87%D8%AF%D9%81-%D8%AC%D9%86%DA%AF%D9%86%D8%AF%D9%87-%D9%87%D8%A7%DB%8C-%D8%AF%D8%B4%D9%85%D9%86-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D9%82%D8%B1%D8%A7%D8%B1-%DA%AF%D8%B1%D9%81%D8%AA",
+      "source_published_at": "2027-01-02T08:01:52+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "a9ff95ce75da579ffca1011ac154f9e891c2579f2f433d9791c0b578ab9adbed",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365390/%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D8%A7%DB%8C-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2-%D8%B5%D9%86%D8%B9%D8%AA%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D9%88-%DA%86%D8%A7%D8%A8%D9%87%D8%A7%D8%B1-%D9%87%D8%AF%D9%81-%D8%AD%D9%85%D9%84%D9%87-%D9%82%D8%B1%D8%A7%D8%B1-%DA%AF%D8%B1%D9%81%D8%AA",
+      "source_published_at": "2027-01-02T08:00:40+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1178270c205ef312eeeb5294389fa011d28fe3e41cfc2947abe242b588b096be",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86366012/%D8%AA%D9%88%D9%82%D9%81-%D9%BE%D8%B1%D9%88%D8%A7%D8%B2%D9%87%D8%A7%DB%8C-%D9%85%D8%B3%D8%A7%D9%81%D8%B1%DB%8C-%D8%AA%D8%A7-%DB%B1%DB%B2-%D8%B8%D9%87%D8%B1-%DB%8C%DA%A9%D8%B4%D9%86%D8%A8%D9%87-%DB%B1%DB%B3-%D8%AF%DB%8C-%D8%AA%D9%85%D8%AF%DB%8C%D8%AF-%D8%B4%D8%AF",
+      "source_published_at": "2027-01-02T08:00:38+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "07624633baf2c9f1d1c46059e394923e3bd4fc5bc4fab58eb63bd21daa5d51b6",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365496/%D8%AC%D8%B4%D9%86%D9%88%D8%A7%D8%B1%D9%87-%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C-%D9%88%D8%B1%D8%A7%D9%85%DB%8C%D9%86-%D9%86%D9%81%D8%B1%D8%A7%D8%AA-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%AE%D9%88%D8%AF-%D8%B1%D8%A7-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA",
+      "source_published_at": "2027-01-02T07:59:30+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "227d49b306f4e31d95abcb5a72b0c77fa74940bd0f9ab16d528470e243185973",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/photo/86366013/%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AF%D8%B4%D9%85%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C-%D8%A8%D9%87-%D9%85%D8%B4%D9%87%D8%AF-%D9%85%D9%82%D8%AF%D8%B3",
+      "source_published_at": "2027-01-02T07:59:28+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e643655a504053c7d2fc15cb97d80fa05a3ce933c555dbbfb7e95fc6f2e2e63e",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365998/%D8%B3%D9%BE%D8%A7%D9%87-%D9%85%D8%AF%D8%B1%D8%B3%D9%87-%D8%B4%D8%AC%D8%B1%D9%87-%D8%B7%DB%8C%D8%A8%D9%87-%D9%85%DB%8C%D9%86%D8%A7%D8%A8-%D8%A8%D8%A7%D8%B1-%D8%AF%DB%8C%DA%AF%D8%B1-%D9%87%D8%AF%D9%81-%D8%AD%D9%85%D9%84%D9%87-%D8%AF%D8%B4%D9%85%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C",
+      "source_published_at": "2027-01-02T07:59:16+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4055ca046e4d2a8a8d5db7a5665346066a22850761f7dd13f1628b35eb1c79df",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365976/%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C-%D9%BE%D9%84-%D9%85%DB%8C%D8%A7%D9%86-%DA%AF%D8%B0%D8%B1-%D8%AF%D8%B1%DB%8C%D8%A7%DA%86%D9%87-%D8%A7%D8%B1%D9%88%D9%85%DB%8C%D9%87-%D8%A8%D9%87-%D8%B2%D9%88%D8%AF%DB%8C-%D8%A2%D8%BA%D8%A7%D8%B2-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF-%D8%AA%D8%B1%D8%AF%D8%AF-%D8%A7%D8%B2",
+      "source_published_at": "2027-01-02T07:58:51+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7e60854b83245e25e9d9ab9326dcfa5f75a02135195b6add0e12a966d7c16841",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365974/%D8%A2%D9%85%D8%A7%D8%AF%DA%AF%DB%8C-%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D8%B1%D8%A7%D8%A6%D9%87-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%DA%A9%D8%AA%D8%B1%D9%88%D9%86%DB%8C%DA%A9%DB%8C-%D9%88-%D8%BA%DB%8C%D8%B1%D8%AD%D8%B6%D9%88%D8%B1%DB%8C-%D8%A8%D9%87",
+      "source_published_at": "2027-01-02T07:57:46+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "66c789db0b235489fa12e47d8d44d040c7b5fc7705347a34e0f048b451cbb276",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365978/%D9%81%DB%8C%D9%84%D9%85-%D9%85%D8%B1%D8%AF%D9%85-%D8%A8%D8%B1%D9%88%D8%AC%D8%B1%D8%AF-%D8%A7%DB%8C%D8%B3%D8%AA%D8%A7%D8%AF%D9%87-%D8%AF%D8%B1-%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T07:57:11+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "eeb3d9dacb0c81d4965b0585668f3b8e7a2ffa4235fa2d93dbb1771b7f5ba9cc",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365906/%D8%B4%D9%86%DB%8C%D8%B9-%D8%AA%D8%B1%DB%8C%D9%86-%D8%AA%D8%B1%D9%88%D8%B1%DB%8C%D8%B3%D9%85-%D8%AA%D8%B9%D8%A8%DB%8C%D8%B1-%D8%B4%D8%AE%D8%B5%DB%8C%D8%AA-%D9%87%D8%A7%DB%8C-%D9%BE%D8%A7%DA%A9%D8%B3%D8%AA%D8%A7%D9%86%DB%8C-%D8%A7%D8%B2-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2%DA%AF%D8%B1%DB%8C-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C",
+      "source_published_at": "2027-01-02T07:54:41+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "f16981dc8bbbd9f8bba13a0da9b882e508f72552ed4e9fa42b184d4bf82b5c5e",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365986/%D9%88%D8%B2%DB%8C%D8%B1-%DA%A9%D8%B4%D9%88%D8%B1-%D8%AE%D8%B7%D8%A7%D8%A8-%D8%A8%D9%87-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%A7%D9%86-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D9%88-%D8%B1%D9%81%D8%B9-%D9%86%DB%8C%D8%A7%D8%B2%D9%87%D8%A7%DB%8C-%D9%85%D8%B1%D8%AF%D9%85-%D9%84%D8%AD%D8%B8%D9%87-%D8%A7%DB%8C",
+      "source_published_at": "2027-01-02T07:53:54+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "120cb008269bcc74699358fb92ce0ea677114d640e3f52a1eeb036c06de8333a",
+      "source": "ایرنا",
+      "source_url": "https://www.irna.ir/news/86365922/%D8%A7%D9%85%D8%AF%D8%A7%D8%AF%DA%AF%D8%B1-%D9%87%D9%84%D8%A7%D9%84-%D8%A7%D8%AD%D9%85%D8%B1-%D8%AF%D8%B1-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D9%88-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D8%AF%D9%81-%D8%AF%D8%B4%D9%85%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C",
+      "source_published_at": "2027-01-02T07:53:44+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "05da5012228a8758508a7504c9ced0dac276e952db764dfad0fb48a2b49546ea",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207219/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D8%B3%D8%AA%D8%A7%D8%AF-%D8%AD%D9%82%D9%88%D9%82-%D8%A8%D8%B4%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D9%85%D8%AD%DA%A9%D9%88%D9%85%DB%8C%D8%AA-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2%D8%A7%D8%AA-%D9%86%D8%B8%D8%A7%D9%85%DB%8C-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7-%D9%88",
+      "source_published_at": "2027-01-02T08:21:29+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "525276ce610075cbb48ac56228fb09ab32dc45f76ea6bbc8017aaf6041f091dc",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207218/%D8%A7%D9%85%D8%A7%D9%85-%D8%AC%D9%85%D8%B9%D9%87-%D8%AE%D8%B1%D9%85-%D8%AF%D8%B1%D9%87-%D9%85%D9%84%D8%AA-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AA%D8%A7-%D8%AA%D8%AD%D9%82%D9%82-%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%85-%D8%AE%D9%88%D9%86-%D8%B4%D9%87%D8%AF%D8%A7-%D8%A7%D8%B2-%D9%BE%D8%A7%DB%8C-%D9%86%D8%AE%D9%88%D8%A7%D9%87%D8%AF",
+      "source_published_at": "2027-01-02T08:21:08+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9b3b131503e225af01c8d7270349857dcaed61135f5acca2d7d6619c81cedf26",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207217/%D9%BE%DB%8C%D8%A7%D9%85-%D8%AA%D8%B3%D9%84%DB%8C%D8%AA-%D9%81%D8%AA%D8%A7%D8%AD-%D8%AF%D8%B1-%D9%BE%DB%8C-%D8%B4%D9%87%D8%A7%D8%AF%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1-%D8%B3%D8%B9%DB%8C%D8%AF-%D8%AC%D9%84%DB%8C%D9%84%DB%8C",
+      "source_published_at": "2027-01-02T08:20:54+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "0a98a3fe6bdecc80862f2f62b7d81859d2695e38db4a944531995cfd063cf2e1",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207216/%DA%86%D9%86%D8%AF-%D8%AA%D9%88%D8%B5%DB%8C%D9%87-%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D9%87-%D8%A8%D8%A7-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%AF%D8%B1-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%A8%D8%AD%D8%B1%D8%A7%D9%86%DB%8C",
+      "source_published_at": "2027-01-02T08:20:28+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "727b8b641f0d0a89a48fb3cb32ac9fd18d6bdfbc58572623bb2317207776018f",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207215/%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%DA%A9%D8%B1%D9%85%DB%8C-%D8%AE%D8%B7%D8%A7%D8%A8-%D8%A8%D9%87-%D8%AF%D8%B4%D9%85%D9%86%D8%A7%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D8%A7%D8%B2%DA%AF%D8%B4%D8%AA-%D9%88-%D8%AA%D9%88%D8%A8%D9%87",
+      "source_published_at": "2027-01-02T08:19:50+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "736be141ddd9a9e8268ecd23bcf7836eef71cf3b46888a2c3a9867803fdae4b6",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207214/%D8%AD%D9%85%D9%84%D9%87-%D9%85%D9%88%D8%B4%DA%A9%DB%8C-%D8%AF%D8%B4%D9%85%D9%86-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%A8%D9%87-%D8%A7%D8%B7%D8%B1%D8%A7%D9%81-%D8%A7%D9%85%DB%8C%D8%AF%DB%8C%D9%87",
+      "source_published_at": "2027-01-02T08:19:06+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7f0b2a7a174cc71f3586bb55a397623ef6c1b0ebaff5f9947689fe5cb17c4825",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207213/%D8%B4%D9%87%D8%A7%D8%AF%D8%AA-%DB%B6-%DA%A9%D9%88%D8%AF%DA%A9-%D8%AF%D8%B1-%D9%BE%DB%8C-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C-%D8%A8%D9%87-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D9%85%D8%AF%D8%A7%D8%AF%D8%B1%D8%B3%D8%A7%D9%86%DB%8C",
+      "source_published_at": "2027-01-02T08:19:03+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b73fb2becae30d7acee958be50e1e56d434de42f463661ede68ae8a43d1cc43e",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207212/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1-%D8%AA%D8%AF%D8%A7%D9%88%D9%85-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%AF%D8%B1-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D9%88-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86-%D8%AA%D8%AD%D8%AA-%D8%AA%D8%A3%D8%AB%DB%8C%D8%B1-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%AC%D9%86%DA%AF%DB%8C",
+      "source_published_at": "2027-01-02T08:18:56+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e44f16dd3e7cf07a7efbe67ac947a047a7c38317dc5e6c1ff4ecf824f62714d2",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207211/%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%B9%D9%84%D9%88%D9%85-%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C-%D9%85%D8%B4%D9%87%D8%AF-%D8%AF%D8%B1-%D8%AD%D9%88%D8%B2%D9%87-%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%D8%A7%D8%B1%D9%88-%D9%88-%D9%85%D9%84%D8%B2%D9%88%D9%85%D8%A7%D8%AA-%D8%AF%D8%B1%D9%85%D8%A7%D9%86%DB%8C",
+      "source_published_at": "2027-01-02T08:18:45+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "df97a45a1ce9ed46e2d607d420c880d8b0fcf72fbf30001e8d6271003a1063e4",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207210/%D8%B2%D9%86%D8%AC%D8%A7%D9%86%DB%8C-%D9%87%D8%A7-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D9%87%D8%AF%D8%A7-%D8%AE%D9%88%D9%86-%D8%AE%D9%88%D8%AF-%D8%A8%D9%87-%D9%85%D8%B1%D8%A7%DA%A9%D8%B2-%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84-%D8%AE%D9%88%D9%86-%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D9%87-%DA%A9%D9%86%D9%86%D8%AF",
+      "source_published_at": "2027-01-02T08:17:35+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4a0f857742a56ef28674ca28494c1b1a99f686d17f68638a0498c058a437df94",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207209/%D8%B3%D9%BE%D8%A7%D9%87-%D9%85%D8%AF%D8%B1%D8%B3%D9%87-%D8%B4%D8%AC%D8%B1%D9%87-%D8%B7%DB%8C%D8%A8%D9%87-%D9%85%DB%8C%D9%86%D8%A7%D8%A8-%D8%A8%D8%A7%D8%B1-%D8%AF%DB%8C%DA%AF%D8%B1-%D9%87%D8%AF%D9%81-%D8%AD%D9%85%D9%84%D9%87-%D8%AF%D8%B4%D9%85%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C",
+      "source_published_at": "2027-01-02T08:15:41+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e66ebd3c3532f63b501e8ff9e56d8f8f4eae9536eec8842900e64ebae1294fda",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207208/%D9%85%D8%B9%D8%A7%D9%88%D9%86-%D9%88%D8%B2%DB%8C%D8%B1-%D8%B9%D9%84%D9%88%D9%85-%D8%AD%D9%85%D9%84%D9%87-%D8%A8%D9%87-%D9%85%D8%B1%D8%A7%DA%A9%D8%B2-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87%DB%8C-%D8%AA%D8%B9%D8%B1%D8%B6-%D8%A8%D9%87-%D8%A2%DB%8C%D9%86%D8%AF%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA",
+      "source_published_at": "2027-01-02T08:15:25+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "abe48fc55906ab894c40c595489d6716adf0cb7aa57c16b2e28b0dfc8129847d",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207207/%D8%AA%D8%AF%D8%A7%D9%88%D9%85-%D9%86%D8%B8%D8%A7%D8%B1%D8%AA-%D8%A8%D8%B1-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D9%88-%D9%88%D8%A7%D8%AD%D8%AF%D9%87%D8%A7%DB%8C-%D8%AA%D9%88%D9%84%DB%8C%D8%AF%DB%8C-%D9%81%D8%A7%D8%B1%D8%B3-%D8%A8%D8%B1%D8%AE%D9%88%D8%B1%D8%AF-%D8%A8%D8%A7-%D8%B3%D9%88%D8%A1%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D9%87-%DA%A9%D9%86%D9%86%D8%AF%DA%AF%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T08:14:34+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "44c847f91cbe3f5033cd628f34cfbdbd714c0bbc9ed3c31123e71806b7f330ed",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207206/%D8%A8%D8%AE%D8%B4%D8%B4-%D9%85%D8%AD%DA%A9%D9%88%D9%85-%D8%A8%D9%87-%D9%82%D8%B5%D8%A7%D8%B5-%D8%AF%D8%B1-%DA%A9%D8%B1%D9%85%D8%A7%D9%86-%D8%A8%D9%87-%D8%AD%D8%B1%D9%85%D8%AA-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%AD%D8%A7%D8%AC-%D9%82%D8%A7%D8%B3%D9%85-%D8%B3%D9%84%DB%8C%D9%85%D8%A7%D9%86%DB%8C",
+      "source_published_at": "2027-01-02T08:14:33+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "25a4b9cbf4fcfde25fcbf83539a2ae019b6e8fee9daa95588d02668c794652c6",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207205/%D9%85%D8%AF%DB%8C%D8%B1%DA%A9%D9%84-%D8%B5%D9%85%D8%AA-%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86-%D8%B1%D8%B6%D9%88%DB%8C-%D9%85%D8%B4%DA%A9%D9%84%DB%8C-%D8%AF%D8%B1-%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%D8%A7%D9%84%D8%A7%D9%87%D8%A7%DB%8C-%D8%A7%D8%B3%D8%A7%D8%B3%DB%8C-%D9%88-%D8%AA%D9%88%D8%B2%DB%8C%D8%B9",
+      "source_published_at": "2027-01-02T08:13:49+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "63a50464166ab4c68968c625302e93898d0550ac8534a8fbb2dd960ec4592238",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207204/%D9%BE%D8%A7%DB%8C%DA%AF%D8%A7%D9%87-%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D9%88-%D9%86%D8%AC%D8%A7%D8%AA-%D8%AC%D9%85%D8%B9%DB%8C%D8%AA-%D9%87%D9%84%D8%A7%D9%84-%D8%A7%D8%AD%D9%85%D8%B1-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D9%88-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86-%D8%AF%D8%B1-%D8%B2%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF",
+      "source_published_at": "2027-01-02T08:12:50+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "cb59c615210e93c95dd048195c87355f2cd2a5f2dee39f5286b5d237baff78ef",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207203/%D8%AD%D9%85%D9%84%D9%87-%D8%AF%D8%B4%D9%85%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C-%D8%A8%D9%87-%D9%85%D8%B2%D8%A7%D8%B1%D8%B9-%DA%A9%D8%B4%D8%A7%D9%88%D8%B1%D8%B2%DB%8C-%D8%AF%D8%B1-%D8%B1%D9%88%D8%AF%D8%B3%D8%B1",
+      "source_published_at": "2027-01-02T08:12:02+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "c4b1a9eeb753a702dc878d05bc00960993022efd62bee4d5e1e99c73c5477e62",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207202/%D9%85%D8%B9%D8%A7%D9%88%D9%86-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1-%D9%82%D8%B2%D9%88%DB%8C%D9%86-%D8%AD%D8%B6%D9%88%D8%B1-%D9%85%D8%B1%D8%AF%D9%85-%D8%AA%D9%88%D8%B7%D8%A6%D9%87-%D9%87%D8%A7%DB%8C-%D8%AF%D8%B4%D9%85%D9%86-%D8%B1%D8%A7-%D8%AE%D9%86%D8%AB%DB%8C-%D9%85%DB%8C-%DA%A9%D9%86%D8%AF",
+      "source_published_at": "2027-01-02T08:11:52+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d951a11527e65d4648598642aba3ccd2c3218649d843246f0b7b3788e7ad3c33",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207201/%D8%AA%D9%88%D8%B2%DB%8C%D8%B9-%D8%A8%DB%8C%D8%B4-%D8%A7%D8%B2-%DB%B4%DB%B7-%D9%87%D8%B2%D8%A7%D8%B1-%D9%84%DB%8C%D8%AA%D8%B1-%D8%B1%D9%88%D8%BA%D9%86-%D9%85%D9%88%D8%AA%D9%88%D8%B1-%D8%A8%DB%8C%D9%86-%D8%B1%D8%A7%D9%86%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%D9%86%D8%A7%D9%88%DA%AF%D8%A7%D9%86-%D8%AD%D9%85%D9%84-%D9%88%D9%86%D9%82%D9%84",
+      "source_published_at": "2027-01-02T08:09:02+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "568cba8b0a2150109547b39a96391df7ed143bb4dc75849c9b911143591b7112",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207200/%D9%81%D8%A7%DB%8C%D9%86%D9%86%D8%B4%D8%A7%D9%84-%D8%AA%D8%A7%DB%8C%D9%85%D8%B2-%D8%AA%D8%B1%D8%A7%D9%85%D9%BE-%D8%A8%D8%A7-%D8%AD%D9%85%D9%84%D9%87-%D8%A8%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D9%BE%DB%8C-%D9%81%D8%B1%D8%A7%D8%B1-%D8%A7%D8%B2-%DA%A9%D8%A7%D8%B1%D9%86%D8%A7%D9%85%D9%87",
+      "source_published_at": "2027-01-02T08:07:03+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "64499837dc7e7911ef04bcf5ec3839c014b9c2139586a908046b2fa4e9878b91",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207199/%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D9%84-%D9%87%D8%A7%DB%8C-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA%DB%8C-%D8%AF%D8%B1-%D8%A7%D9%85%D8%A7%DA%A9%D9%86-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%DA%A9%D8%B1%D9%85%D8%A7%D9%86%D8%B4%D8%A7%D9%87-%D8%A7%D8%AC%D8%B1%D8%A7-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF",
+      "source_published_at": "2027-01-02T08:06:55+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fdc36e34d03001850a46cb45b477310b175f0ee9a1019eab5273844c44ced111",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207198/%D9%81%D8%B9%D8%A7%D9%84-%D8%B4%D8%AF%D9%86-%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%D9%87%D8%B4%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D8%B1%DB%8C%D8%A7%D8%B6-%D9%88-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D9%84%D8%AE%D8%B1%D8%AC-%D8%B9%D8%B1%D8%A8%D8%B3%D8%AA%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T08:06:52+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "653d1dcf7f87970e7f703292f8c7272ddf574f28a45d656d5d4a5668ee56bc09",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207197/%D8%AE%D9%88%D9%86-%D9%85%DB%8C-%D8%AF%D9%87%DB%8C%D9%85-%D9%88-%D8%AE%D8%A7%DA%A9-%D8%A8%D9%87-%D8%AF%D8%B4%D9%85%D9%86-%D9%86%D9%85%DB%8C-%D8%AF%D9%87%DB%8C%D9%85",
+      "source_published_at": "2027-01-02T08:06:35+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b84e6f81cd02420064cdc0acc473c43766d0b8cc9e29b2e84daf844a90f0568d",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207196/%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D9%85%D8%B1%DA%A9%D8%B2%DB%8C-%D9%85%DB%8C%D9%88%D9%87-%D9%88-%D8%AA%D8%B1%D9%87-%D8%A8%D8%A7%D8%B1-%D9%88-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1%DA%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88%D9%86-%D9%88%D9%82%D9%81%D9%87-%D9%81%D8%B9%D8%A7%D9%84",
+      "source_published_at": "2027-01-02T08:06:25+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "672a87f99c21c9f895c85361c654a2538ede91d767ccbcaf4753077fae03efb6",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207195/%D8%A7%D8%B1%D8%A7%D8%A6%D9%87-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%B2%DB%8C%D8%B1%D8%B3%D8%A7%D8%AE%D8%AA%DB%8C-%D8%A7%D8%AD%D8%B1%D8%A7%D8%B2-%D9%87%D9%88%DB%8C%D8%AA-%D9%81%D8%B9%D8%A7%D9%84%DB%8C%D8%AA%DB%B2%DB%B4%D8%B3%D8%A7%D8%B9%D8%AA%D9%87-%D9%88%D8%A7%D8%AD%D8%AF%D9%87%D8%A7%DB%8C-%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T08:06:19+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "314d944b9272feda64eeb87c7b36eb48049fcda29e35e59394581bca8c5dfd83",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207194/%D9%88%D8%A7%DA%A9%D9%86%D8%B4-%D8%AC%D8%A7%D9%85%D8%B9%D9%87-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D8%AF%D8%B1-%D9%85%D8%AD%DA%A9%D9%88%D9%85%DB%8C%D8%AA-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D9%86%D8%B8%D8%A7%D9%85%DB%8C-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7-%D9%88-%D8%B1%DA%98%DB%8C%D9%85-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C",
+      "source_published_at": "2027-01-02T08:05:24+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "738b76e10bbfc5d77ec6bb7902ec2deb651a59fb3a329f5037217e27c900ec86",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207193/%D9%88%D9%82%D8%AA%DB%8C-%D8%B3%DB%8C%D8%A7%D8%B1%DA%A9-%D9%87%D8%A7-%D8%A8%D9%87-%D8%B3%D9%88%D8%AE%D8%AA-%D9%81%D8%B6%D8%A7%D9%BE%DB%8C%D9%85%D8%A7-%D8%AA%D8%A8%D8%AF%DB%8C%D9%84-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF",
+      "source_published_at": "2027-01-02T08:03:48+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fc61f5063b7ca910cb3e14606cf6a511b395302aba1b109904c7ed8c2b981b2c",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207192/%D9%85%D8%B1%D8%AF%D9%85-%D8%A7%D8%B2-%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D9%87-%D8%BA%DB%8C%D8%B1%D8%B6%D8%B1%D9%88%D8%B1%DB%8C-%D8%A8%D9%87-%D8%A7%D9%88%D8%B1%DA%98%D8%A7%D9%86%D8%B3-%D8%A8%DB%8C%D9%85%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D8%A7-%D8%AE%D9%88%D8%AF%D8%AF%D8%A7%D8%B1%DB%8C-%DA%A9%D9%86%D9%86%D8%AF",
+      "source_published_at": "2027-01-02T08:03:33+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4ae436e67293f30c8029a206669afe09254c94aea1482ac61646ec44dd15dbff",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207191/%D9%84%D8%B2%D9%88%D9%85-%D9%87%D9%88%D8%B4%DB%8C%D8%A7%D8%B1%DB%8C-%D9%85%D8%B1%D8%AF%D9%85-%D9%88-%D8%B1%D8%B3%D8%A7%D9%86%D9%87-%D9%87%D8%A7-%D8%AF%D8%B1-%D8%AD%D9%81%D8%B8-%D8%A2%D8%B1%D8%A7%D9%85%D8%B4-%D8%B9%D9%85%D9%88%D9%85%DB%8C",
+      "source_published_at": "2027-01-02T08:02:58+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "495515078d79537ab14a85d64695e5710df5581bc1c588f36b29639bc3559eb5",
+      "source": "ایسنا",
+      "source_url": "https://www.isna.ir/news/1405101207190/%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D9%85%D8%AC%D8%AF%D8%AF-%D8%AF%D8%B4%D9%85%D9%86-%D8%A8%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AA%D8%B9%D8%B1%D8%B6%DB%8C-%D8%A2%D8%B4%DA%A9%D8%A7%D8%B1-%D8%A8%D9%87-%D8%A2%D8%B1%D8%A7%D9%85%D8%B4-%D9%88-%D8%A7%D9%82%D8%AA%D8%AF%D8%A7%D8%B1-%D9%85%D9%84%D8%AA-%D8%A7%D8%B3%D8%AA",
+      "source_published_at": "2027-01-02T08:01:56+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "24d869c28e36fdd968b501ab7395a5b281edcc86303cf5d03e42354f1b669503",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217977/جزیره-فارسی-کجاست-و-چرا-آمریکا-مدعی-حمله-به-آن-با-مادر-همه-بمب-ها-شده-است",
+      "source_published_at": "2027-01-02T08:15:16+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "93e225f77906d9d6e390c5dc0fd524c303dec5dbd125f71035f11857bb7a6d51",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217972/وسایل-ضروری-در-زمان-جنگ",
+      "source_published_at": "2027-01-02T08:11:55+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "04fa5fac4e0b87648ba602df624b2183389ba65ed43a864509a11a28bd1ea398",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217975/حمله-به-ساختمان-مسکونی-در-جنوب-شرق-تهران-8-شهید-13-مجروح-عکس",
+      "source_published_at": "2027-01-02T08:11:19+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "f1c610d000e1d2e7b9b334f54b75e01b1d420b80182f7f5482d7326cd88b49a4",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217973/چگونه-از-خود-در-برابر-حملات-هوایی-محافظت-کنیم",
+      "source_published_at": "2027-01-02T08:05:35+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "950a66f149cab03778aec534c61da84a7671b3bbb0627f722260fb8cab8d31a6",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217970/نجات-30-نفر-از-زیر-آوار-توسط-آتش-نشانان-تهران",
+      "source_published_at": "2027-01-02T07:58:44+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "cb23d5f60c259a12231e8634f9db31e3f7413ed57a4f36ecf1d9e2f069ac5f9a",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217966/سالادی-خوشمزه-و-سالم-برای-کمک-به-کاهش-چربی-بدن-و-عضله-سازی",
+      "source_published_at": "2027-01-02T07:57:17+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3241aad63426d20fbd90c9674e00aaf3cc0aa40cb54e6b93392d78a7cff21961",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217968/اقدامات-پیش-روی-دمکرات-های-تازه-به-اکثریت-رسیده-در-کنگره-قانون-الزام-آور-برای-پایان-جنگ-و-طرح-استیضاح-ترامپ",
+      "source_published_at": "2027-01-02T07:50:36+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d3b5a4c1544e2d3570fc9e2baae9ea608282cf27c96d0425b38dd246071e85b9",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217964/لغو-حرکت-قطارها-به-مشهد-جزئیات",
+      "source_published_at": "2027-01-02T07:45:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d0a3f5413e7c27cb4e214f55c0c5edc3cba2226415d8d53aab9fa3d6ff59e453",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217962/ایران-به-کدام-اهداف-استراتژیک-حمله-کرد",
+      "source_published_at": "2027-01-02T07:43:27+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "71cd3566d825048ec6252d84b4687ca2415faac168d5a2b4b9d2c03f47bb8752",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217958/توصیه-های-مهم-برای-حفظ-سلامت-خانواده-در-روز-های-جنگ",
+      "source_published_at": "2027-01-02T07:42:42+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "56b70334cecd6f6b86286ed692357c83640bf63b763e2c271751c2fc66d897a5",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217965/آمریکا-فقط-10-عدد-از-این-بمب-را-دارد-و-دیشب-یکی-را-به-ایران-زد",
+      "source_published_at": "2027-01-02T07:41:46+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "90f925f5f9d496dbb2faf63cf9cd096307d210ab3d30250d712176593760fcb6",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217960/9-راهکار-ساده-برای-مهار-ترس-و-نگرانی-در-شرایط-جنگی",
+      "source_published_at": "2027-01-02T07:40:04+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8c70bf2740a844b6e50867cd6fac9e657a2c742dc366ad11226747adc4865cdc",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217959/تمام-اماکن-ورزشی-تهران-در-اختیار-مدیریت-بحران-قرار-گرفت",
+      "source_published_at": "2027-01-02T07:36:10+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "57f8eb2b3dc7c17ce48499aceb6d201db7be0e79b435233515f9c4d3c768caaf",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217957/بیانیه-وزارت-اطلاعات-با-هرگونه-تحرک-عوامل-وطن-فروش-با-قاطعیت-تمام-برخورد-می-شود",
+      "source_published_at": "2027-01-02T07:34:25+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "f240038049acfbf1ce39a520ee1bb60619c21dbfbe95ab692f652c2801d1b2d4",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217956/راهنمای-زندگی-در-خاموشی-چگونه-خود-را-برای-قطع-برق-آماده-کنیم",
+      "source_published_at": "2027-01-02T07:33:01+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "40a5af67d0e1018e300f000a49d8bde2058fdfa290e889b76c576062b6c55430",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217950/هم-صدایی-مردم-ایلام-در-اعلام-حمایت-از-آرمان-های-انقلاب",
+      "source_published_at": "2027-01-02T07:28:06+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e84114bc007468ad12663fe652f4767af6d94778abafa64c09778d50de01cc76",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217953/مرکز-مدیریت-راهبردی-افتا-وضعیت-قرمز-سایبری-اعلام-کرد",
+      "source_published_at": "2027-01-02T07:23:43+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "63293a48a350409ddefe5d2cc1f1f2b54106fc4daf81bae1a72d95e69d4ca08e",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217948/درباره-مادر-همه-بمب-ها-ویژگی-های-بمب-غیرهسته-ای-gbu-43-b",
+      "source_published_at": "2027-01-02T07:18:51+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "53b31624ce25a14ba7214be7547884d9442f7e52301fbd6b8a0108abe7c400d2",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217945/روایت-کارگران-مجروح-آلومینای-جاجرم-از-لحظه-وقوع-انفجار",
+      "source_published_at": "2027-01-02T07:13:11+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4eb18a15c3bd21d58071c8a5a08a986bbb79d4d17ede656b197c7df2a9baa69b",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217946/آیساک-آسیموف-نویسنده-سه-قانون-زرین-برای-ماشین",
+      "source_published_at": "2027-01-02T07:10:40+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "91f0b9c9c57d9a2cf8ae075f6e28e1ad250a9ee44d6bf9fd5ef7c54d5a19f236",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217940/تخریب-پل-دریاچه-ارومیه-در-حملات-اخیر",
+      "source_published_at": "2027-01-02T07:00:02+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4f3adf2a8493c1f6ee4df431741846951e27c1481dacf93c8de679a424c00a5a",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217943/اطلاعیه-مهم-سازمان-هواپیمایی-کشوری",
+      "source_published_at": "2027-01-02T06:59:33+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "582a35dce7fb2dfd7f6ff213d22b511193c71859974e67732b4e99eae9ca2b43",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217942/فعالیت-24-ساعته-خط-تلفن-1480-برای-ارائه-مشاوره-به-شهروندان-در-جنگ",
+      "source_published_at": "2027-01-02T06:58:51+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "a16bca9a57112b26fa651c84c34188e1cdb33fe642eb2d894ed3f7416dcd9a88",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217938/سخنگوی-قرارگاه-خاتم-الانبیا-دشمنان-مسیر-سقوط-خود-را-آغاز-کردند",
+      "source_published_at": "2027-01-02T06:51:49+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "6f8676b4721f5157d9f2e064848611cceb3d48bcca291566d315010fd8bfed11",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217936/فاصله-ایمن-از-یک-انفجار-مهیب-چقدر-است-خطر-پنهان-خودروها-در-زمان-انفجار-ایمن-ترین-نقاط-در-خانه-کجاست",
+      "source_published_at": "2027-01-02T06:48:22+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3286dc66b099e8b0800071b2793ec3d7fed2d7a5580a3db4b04128807a6e2d72",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217937/پزشکیان-سربازان-رشید-ملت-ایران-دشمن-را-از-این-تجاوز-وحشیانه-پشیمان-می-کنند",
+      "source_published_at": "2027-01-02T06:47:32+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8e67f897028f9c2707a61f63bf0918a1be990c2c364fb2fcdb949e33b1e16c70",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217935/یزد-و-دزفول-هدف-حملات-موشکی-قرار-گرفتند",
+      "source_published_at": "2027-01-02T06:45:35+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "cf92da50c9cf82325440520341a87d7ffc94013befd15cb3acdf5b523d3510d5",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217933/انفجار-مهیب-در-تل-آویو-هنگام-پخش-زنده-گزارشگر-فاکس-نیوز",
+      "source_published_at": "2027-01-02T06:43:50+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7b627ca367876ac8c6139aff40606c7ae833029a610473b12e6b8c9c007c4338",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217932/کیف-نجات-خانواده-در-روزهای-جنگ-چه-چیزهایی-باید-دم-دست-باشد",
+      "source_published_at": "2027-01-02T06:38:05+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "30cef1b85384e89449dbca52543085601b67579db268847cbc26736ba4795a8d",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217931/انتخابات-نماینده-مدیران-مسئول-در-هیئت-نظارت-بر-مطبوعات-به-تعویق-افتاد",
+      "source_published_at": "2027-01-02T06:33:40+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "493c36e2174d95f42f706ea9a7b4b6cf91bf57a5f142388779d9f4aa4c4aba44",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217930/سی-ان-بی-سی-جنگ-ایران-در-2027-هم-پایان-نخواهد-یافت",
+      "source_published_at": "2027-01-02T06:33:19+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "10e6e03a18c18e44f28fa2899ee555566afd668d74d976f43748d9c37f556b78",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217928/محسن-رضایی-چنان-ضربه-ای-به-دشمن-می-زنیم-که-در-تاریخ-بی-نظیر-باشد",
+      "source_published_at": "2027-01-02T06:31:37+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "14c81c107073fd012f321052676dfaf0ac629f6ffae06693ec1349e9d3bbade7",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217929/مدارس-تهران-تا-اطلاع-ثانوی-غیر-حضوری-است-زمان-جدید-امتحانات-اعلام-می-شود",
+      "source_published_at": "2027-01-02T06:27:31+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b3b8eb71295f8e25b9a8beb79551d5279a3fb0a3b568f634fc21358b73e93a66",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217927/خدمات-بدون-وقفه-مترو-به-مسافران-توقف-سرویس-دهی-تنها-در-4-ایستگاه-متروی-فرودگاه-مهرآباد",
+      "source_published_at": "2027-01-02T06:22:12+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9081f4b5aa579c312ce0678888452d14a6ac4d0b1bd6fd416ed01429327cec31",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217926/سرلشگر-رضایی-بانک-اهداف-دشمن-به-روز-شده-است-مهمترین-مساله-حفظ-وحدت-است",
+      "source_published_at": "2027-01-02T06:22:08+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "56e9a67786e25c0e871369ff6c6fbee1a88b11be48ab83ad7f5cb4fa5308294c",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217925/شهادت-و-زخمی-شدن-20-رزمنده-الحشد-الشعبی-در-حملات-به-عراق",
+      "source_published_at": "2027-01-02T06:13:41+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7164be19aeaed0f899cdc716bc6c2d7a13a55cc0e4128c74f28c9795b995fc28",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217921/میدان-طالقانی-قائم-شهر-شاهد-تجمع-و-رجزخوانی-مردم-شد",
+      "source_published_at": "2027-01-02T06:13:38+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "ff530771e032eaafbcc8ed7cfee34bdc636d44bb771ff67b3fab10be92f7a36b",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217924/بخش-های-جراحی-مراکز-درمانی-فعال-است-با-تجهیزات-کامل-خدمت-رسانی-ادامه-دارد",
+      "source_published_at": "2027-01-02T06:10:56+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d28661b69b7d65d003907bf0a572ad886bbef1dbbdc577ef6d077ad91c402194",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217923/ورود-سامانه-بارشی-از-دوشنبه-به-کشور",
+      "source_published_at": "2027-01-02T06:01:43+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "519d338d0972081d28d32451e9ce688896e511992e6260b2587715045c45b318",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217919/حمله-پهپادی-ارتش-ایران-به-پایگاه-المنهاد-امارات-در-مرحله-دوم-عملیات-فجر",
+      "source_published_at": "2027-01-02T06:00:06+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b24e7c533270678fff06b4074c00aa9d7f310f78dd9c0c092276ae0afd0818d5",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217922/اعلام-نحوه-فعالیت-دستگاه-های-اجرایی-استان-چهارمحال-و-بختیاری",
+      "source_published_at": "2027-01-02T05:54:09+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "41fa336e1f6bebacb5e2ad7595a9651b7b72bd10cd30cff047bad957e198bb2d",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217920/مصاحبه-دکتری-تخصصی-وزارت-بهداشت-در-دو-روز-آینده-برگزار-نخواهد-شد",
+      "source_published_at": "2027-01-02T05:49:37+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "255645ef77cdf7c6ab766994517e6e525e46d1f27829fca205b2f460e8d1a5fb",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217914/فیلم-اصابت-نخستین-موشک-ایران-به-غوش-دان-در-مرکز-اسرائیل",
+      "source_published_at": "2027-01-02T05:43:10+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "5a5f32c25ba4a64fb1c19c985b0026184791e45c328c2ca8765216c641dbdc45",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217918/عراقچی-قرار-بود-فردا-نشست-پنج-کشور-منطقه-در-تهران-برگزار-شود-حملات-نشانه-استیصال-دشمن-است",
+      "source_published_at": "2027-01-02T05:42:53+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1938c4a459a7cffebe9214b94e866a49b95684c1374ee5c03524c417627da32e",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217916/بانک-های-تهران-به-صورت-کشیک-فعال-هستند",
+      "source_published_at": "2027-01-02T05:42:32+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8e3e2211dd20036fee5b011d622009815ba03ee1d904c91b26169c1cfc175a15",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217917/6-اقدام-ضروری-هنگام-گرفتار-شدن-در-برف-و-کولاک-اینفوگرافیک",
+      "source_published_at": "2027-01-02T05:42:30+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "f4667322e3cab104e4b2e8c1d31ba25413d37cd8469484f99e0de84af0e9b7cf",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217915/چشم-انداز-مبهم-جنگ-در-خاورمیانه-در-آستانه-یک-سالگی-سی-ان-بی-سی-جنگ-ایران-در-2027-هم-پایان-نخواهد-یافت",
+      "source_published_at": "2027-01-02T05:34:45+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b843943e0dd12c669ae9a4bf3f6bd60e7de58d0a63b5feb0596442c93067db4f",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217913/چرا-نباید-در-شرایط-اورژانسی-به-مشاوره-پزشکی-هوش-مصنوعی-اعتماد-کرد",
+      "source_published_at": "2027-01-02T05:30:48+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "cf879b2beddc8eac59fdd1318e448cb7c8da37565f0b025c311462716f8de389",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217910/حضور-مستمر-مردم-تهران-در-خیابان-ها-ساعت-5-صبح-زیر-بارش-برف",
+      "source_published_at": "2027-01-02T05:28:47+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e0a303e1f5ef49470590565f059cfd9f2ea3355f54399ae9841b6dbbafa43ee4",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217912/نقشه-پراکندگی-انفجار-و-حملات-بامداد-شنبه-در-27-استان",
+      "source_published_at": "2027-01-02T05:25:30+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d5cd8291f1fc04c8ff708efdbaf5ac08e17f74a5cdeaa7527d4a229ef509c539",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217911/جزئیات-فعالیت-ادارات-و-مدارس-در-استان-های-مختلف-کشور",
+      "source_published_at": "2027-01-02T05:23:14+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fccd810e485ca03ef37b0245e0541349effeeb6f336f0f9cce048bba492d6313",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217909/حضور-کادر-درمان-در-کنار-مردم-کمبودی-در-ارائه-خدمات-به-مجروحان-نداریم",
+      "source_published_at": "2027-01-02T05:16:31+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fff90066fdb925098baa42221a385c9b793cbf45ca2fe1755de11ec69f8fe1fa",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217908/تصاویری-از-موشک-های-ایرانی-در-مسیر-سرزمین-های-اشغالی",
+      "source_published_at": "2027-01-02T05:13:25+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "680db2e06bce80c00b3ddc267b6547f2583a2c9a8a488cab90931a30c27e3a0a",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217907/چگونگی-فعالیت-مترو-اتوبوسرانی-و-میادین-تره-بار-اسکان-شهروندان-آسیب-دیده-در-هتل-ها",
+      "source_published_at": "2027-01-02T05:10:28+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1ca98db171a0748b09f583782d73e7ebf5fc6d79d90eecd102d06b2521d58090",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217906/ویدیوی-سنتکام-از-لحظه-شروع-حمله-به-ایران",
+      "source_published_at": "2027-01-02T04:55:42+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b70db69eca4f1da84031979280aa3b7adc12905dc9250217ed61acad6b45b117",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217904/ثبت-یک-لحظه-استثنایی-ورود-شهاب-سنگ-به-داخل-آتشفشان-در-حال-فوران",
+      "source_published_at": "2027-01-02T04:47:47+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8afb3b80e4aff2958937a4b7ba2e2cdfbaafb98e99e25da111a469d328ead24c",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217905/شرکت-پالایش-و-پخش-فرآورده-های-نفتی-سوخت-رسانی-پایدار-است-از-مراجعه-غیرضروری-به-جایگاه-ها-پرهیز-کنید",
+      "source_published_at": "2027-01-02T04:47:18+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "cb999b4152290be364aee537e07e0888dcc5bac927c2d2ddfd489571fa959852",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217902/سهیل-کریمی-فیلمساز-در-حوادث-دی-ماه-از-علوم-غریبه-استفاده-کردند",
+      "source_published_at": "2027-01-02T04:44:02+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "19212b380480401aaf84d90b0457a5d5fb99e86bd94e872cc14f48792fffa168",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217903/شلیک-5-موج-موشکی-به-اسرائیل-شینده-شدن-صدای-انفجار-در-حیفا-و-تل-آویو",
+      "source_published_at": "2027-01-02T04:43:06+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fad76b054581f2cfae67d977285f285e2f9388ca8fd9c1c1b1247159b90fc581",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217822/نازنین-کیوانی-بازیگر-سرجوخه-در-کنار-بهنام-تشکر-و-پاشا-رستمی-عکس",
+      "source_published_at": "2027-01-02T04:41:02+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "64d5420260baf0e55025cac562bde19d75cfdf1e23c8741795cd5ef460b43ed6",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217901/تصاویری-از-موج-دوم-عملیات-فتح-المبین",
+      "source_published_at": "2027-01-02T04:38:03+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8c4abfb5b960389198ce02fe21ddcba1aa18ec48c13fd5abdcda3eee27f912fd",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217900/دانشگاه-شیراز-هدف-حمله-قرار-گرفت",
+      "source_published_at": "2027-01-02T04:35:10+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "62de5be9a6bc3b56908e1ed70b77460d02e086bb77c385d2eea6f416fab730fa",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217899/سپاه-وزارت-جنگ-اسرائیل-منهدم-شد",
+      "source_published_at": "2027-01-02T03:58:15+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3086a83b6d09ca1628f2e75301ad3142ed7ca9014de55f6b697a21829b15c9ff",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217897/اسامی-شهدای-بندرعباس-اعلام-شد",
+      "source_published_at": "2027-01-02T03:49:24+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1c37216a21c15ded2fbc54cec2468af5d397ee7ae39cf557500891ac3af87562",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217896/امریکا-پرتاب-مادر-بمب-ها-در-جزیره-فارسی",
+      "source_published_at": "2027-01-02T03:47:28+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "98ca8b90e0b7b40d2d0bdba4a8fa3e23b4d0898846d01673df203cacd65308b7",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217898/عارف-بیانیه-داد",
+      "source_published_at": "2027-01-02T03:42:22+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9ea5931a10b4da4ad994018b42a4fe65af2d19e0b84794cdfa284814f56cee6c",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217895/دورکار-شدن-ادارات-خوزستان-شنبه-12-دی",
+      "source_published_at": "2027-01-02T03:38:26+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "05da11d50010fec4251c99ef67af29cd0aced9f74d86c740f6624444109d1908",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217892/حمله-موشکی-به-پایگاه-آمریکا-در-کویت",
+      "source_published_at": "2027-01-02T03:37:10+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "c2ac49154feee1f8d6165ef3a0c3a5d67204789aad2044c3f26d6bb9bb55e7a4",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217894/غیرحضوری-شدن-مدارس-و-دورکاری-ادارات-آذربایجان-شرقی",
+      "source_published_at": "2027-01-02T03:35:38+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "6a2279914a21eed89d3dba57b422443e5b8f90aa468d40d48fcf685280fb1586",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217893/وزارت-بهداشت-همسر-شهید-جلیلی-زنده-است-و-به-بیمارستان-منتقل-شده",
+      "source_published_at": "2027-01-02T03:32:06+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "0bf667453b030aa027a6f09d5500705283ad20a01a7caaf7d0955b9d869c640d",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217891/سی-ان-ان-حمله-به-ایران-3-تا-7-روز-طول-می-کشد",
+      "source_published_at": "2027-01-02T03:13:53+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "44f2516d500bf55ae34c4f60e5f371dbe7b0c37d8c6dc4fdbbf281f97870b2d9",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217890/حمله-به-فردو",
+      "source_published_at": "2027-01-02T03:10:55+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "44eb471bacc54e48d1ee62f3ad0bdb5047eab85f1d8beb6b34293778d19b907e",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217887/حمله-به-اهدافی-در-کربلا-چهار-نفر-به-شهادت-رسیدند",
+      "source_published_at": "2027-01-02T03:02:29+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "07a50b0dfa3885b14bbaaedd909aa9801d3979f43eada89f108d66c24aecf227",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217888/اطلاعیه-نحوه-فعالیت-واحد-های-قضایی-و-اداری-استان-تهران-در-روز-شنبه-12-دی",
+      "source_published_at": "2027-01-02T03:02:09+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "cbcda0210125d444447d3d6f9b43ca6f4a33baa86687b3816bbda2675645198e",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217889/چرا-ترامپ-اکنون-جنگ-علیه-ایران-را-از-سر-گرفت",
+      "source_published_at": "2027-01-02T03:01:26+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3da37a0ba1e0f9620de109471ea20293cc835da1b32a73aefa4e60c5c0909f85",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217886/سخنگوی-دولت-خود-را-برای-این-روزها-آماده-کرده-ایم",
+      "source_published_at": "2027-01-02T02:56:22+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9284a2a66b98f765c181abc1b21df45892b2979e05243f8fabba6079649a01b6",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217885/محسن-رضایی-بیچاره-خواهند-شد",
+      "source_published_at": "2027-01-02T02:50:54+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "c8a208a5369267fb3a2532d76a46725de6806762bbd12f9ee1847df0a521916c",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217884/اعلام-وضعیت-آماده-باش-قرمز-سایبری",
+      "source_published_at": "2027-01-02T02:47:31+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d36814d55dfa8bfecba2d8f45e51480a18c0afd50d904fdb3b172bd597f9c9b0",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217883/نخست-وزیر-اسرائیل-روزهای-دشواری-در-پیش-داریم-جنگ-با-ایران-ممکن-است-طولانی-شود",
+      "source_published_at": "2027-01-02T02:43:57+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "43b684109d50f6af015f0887019c627a2a825bfb377c4352e9c0c86ba182b0df",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217823/نیلوفر-شهیدی-بازیگر-سریال-وارش-در-کنار-همسرش-در-اکران-حاشیه-عکس",
+      "source_published_at": "2027-01-02T02:41:01+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "2134c5d671ed24a569144728ed3e4ac1ead5f7684879368bb7d8e5bfeba7904c",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217882/علی-باقری-کنی-هم-شهید-شد",
+      "source_published_at": "2027-01-02T02:34:54+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b81d48bc2a6f3b1750e1939de7b73aca9259d5826fa4f7d6b382f55366c91251",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217880/سخنگوی-قرارگاه-خاتم-حملات-ایران-تا-تنبیه-دشمن-ادامه-خواهد-داشت",
+      "source_published_at": "2027-01-02T02:26:56+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "80b3bfe343cfce0a59300ee26956e9bff3f9ff399e3b730edfcc84116145c8ae",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217879/انصارالله-یمن-در-کنار-ایران-ایستاده-ایم",
+      "source_published_at": "2027-01-02T02:24:23+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e8caa76813d7c4678e490111350ca61c570f4ffb41f1c2f01554a18475803a66",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217878/حمله-به-27-استان-کشور",
+      "source_published_at": "2027-01-02T02:19:43+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "03ba0d350542580a17c658499f7f341daf9fdd3dba98711d9189953e9e78b871",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217877/حملات-آمریکا-و-اسرائیل-به-شهرهای-ایران",
+      "source_published_at": "2027-01-02T02:18:32+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "518bc134dbce492b8c4e0e3cc4344b576add464906015064606ea95e23aab81f",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217876/ارتش-اسرائیل-حمله-موشکی-ایران-را-تایید-کرد",
+      "source_published_at": "2027-01-02T02:14:50+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "025ae91b948d984b42db1fccf5d285c058810386fda20ed3f7ada95e2faf4f37",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217875/ارتش-کویت-از-حمله-موشکی-به-این-کشور-خبر-داد",
+      "source_published_at": "2027-01-02T02:12:02+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "52544cf7a51165829216684386a598905456888a98a113a51eff95b30fbd0130",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217874/حرکت-قطارهای-مسافری-مشهد-لغو-شد",
+      "source_published_at": "2027-01-02T02:07:19+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "71860b9af548577457bd515b671f9017e93c939727336cc3e74395903830c440",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217873/انسداد-2-آزادراه-سراسری-لرستان-به-دلیل-حملات-هوایی",
+      "source_published_at": "2027-01-02T02:04:02+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9e203ae4676e969a36e4276a66d4ced450f2d9924b93e408a8c151f43b71e6c5",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217872/بیانیه-وزارت-خارجه-سازمان-ملل-این-تجاوز-را-محکوم-کند",
+      "source_published_at": "2027-01-02T01:51:23+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1bab2fc75951f3b7eadfde5ceece22441a9549e2e341814853f567526c27611c",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217871/شرکت-پخش-مردم-نگران-سوخت-نباشند",
+      "source_published_at": "2027-01-02T01:47:52+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4d62926dff764d64ae9cf97e21709f699907102c5d07c5103d3fca9959a09b55",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217870/نقاطی-در-اصفهان-مورد-حمله-دشمن-قرار-گرفت",
+      "source_published_at": "2027-01-02T01:43:32+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "21f29227f4b028c0e386869c3fbd8e150811cb05d3923f1d4ebd82c784cdd02a",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217869/سعید-جلیلی-و-پسرش-به-شهادت-رسیدند-همسرش-مجروح-شد-شهادت-علی-باقری-کنی",
+      "source_published_at": "2027-01-02T01:42:36+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "82719ed6c85a02c01100fefe7bccc8ece4245d5d6482b8ec9e9496410a1f6644",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217868/اطلاعیه-ارتش-آغاز-عملیات-پهپادی-فجر",
+      "source_published_at": "2027-01-02T01:36:46+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "28c4910146866e0ccbe97b8e9347b474e145aa830ea7c7a3bbbc10bf3aec4c5b",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217863/آمریکا-برای-نخستین-بار-در-جنگ-با-ایران-از-مادر-همه-بمب-ها-استفاده-کرد",
+      "source_published_at": "2027-01-02T01:34:48+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fb655b1197f6fc24367d35a17a4145597539f98b407e8aca131659c94dd0615a",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217867/ادارات-تهران-دورکار-شدند",
+      "source_published_at": "2027-01-02T01:32:36+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b552ab7963bbfee261cd5129ed37372a0e7174767afa8f4aa3bf6a7ace27b024",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217866/بیانیه-وزارت-کشور-آمادگی-کامل-استانداری-ها-برای-خدمت-رسانی",
+      "source_published_at": "2027-01-02T01:29:35+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d1f929f1148ebb9bfecedd503fbacbd0ad6670f4b7a016fa6e8eff64cd77eebb",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217865/عربستان-خواستار-پایان-تنش-ها-در-منطقه-شد",
+      "source_published_at": "2027-01-02T01:27:12+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3d7211c5eb836209b59f941e9974188be440e461964807131391284663a568db",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217864/قطع-برق-در-شهرستان-های-نطنز-و-اردستان-به-دلیل-حمله-به-پست-برق",
+      "source_published_at": "2027-01-02T01:25:38+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "353d856b3848b1908817193da738db701f5251c977d6dc350f554fb28a8bb8c8",
+      "source": "عصر ایران",
+      "source_url": "https://www.asriran.com/fa/news/1217862/نیاز-کشور-به-100-تیم-سیار-خون-گیری-تهران-اتوبوس-سیار-خون-گیری-ندارد",
+      "source_published_at": "2027-01-02T01:22:11+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1f1860676ab48c3a3cbad98a5b25b8f62dfd897a2ad4809d315a15fd8ade6d21",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212100/%D9%BE%D8%B1%D9%88%D8%A7%D8%B2%D9%87%D8%A7-%D8%AF%D8%B1-%D8%A7%DB%8C%D9%86-%DA%A9%D8%B4%D9%88%D8%B1%D9%87%D8%A7-%D8%AA%D8%B9%D9%84%DB%8C%D9%82-%D8%B4%D8%AF",
+      "source_published_at": "2027-01-02T08:21:43+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "96006c793e75eacb06fd2590fe4825bc391c98ad5b9f5dcb2a87bf30047a0625",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212099/%D8%B9%DA%A9%D8%B3-%D9%81%D8%B1%D8%A7%D8%B1-%D8%B3%D8%A7%DA%A9%D9%86%D8%A7%D9%86-%D8%AA%D9%84-%D8%A2%D9%88%DB%8C%D9%88-%D8%A8%D9%87-%D9%BE%D9%86%D8%A7%D9%87%DA%AF%D8%A7%D9%87-%D9%BE%D8%B3-%D8%A7%D8%B2-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D8%B5%D8%A8%D8%AD-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T08:15:09+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9821a8e123175a50d7d296faa8cd5eafaa62ebe402cf12ef38b76ddb2eb648f2",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212098/%D9%BE%DB%8C%D8%A7%D9%85-%D9%87%D8%B4%D8%AF%D8%A7%D8%B1-%D8%A8%D9%87-%D8%A7%D8%AA%D8%A8%D8%A7%D8%B9-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%AF%D8%B1-%D8%B9%D8%B1%D8%A7%D9%82",
+      "source_published_at": "2027-01-02T08:14:47+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "68329d1b14c9b69f35de4cb99a281d2a842e2b5dfabb218e29167b93882f11a2",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212097/%D8%A7%DA%98%D9%87-%D8%A7%DB%8C-%D8%AF%D8%B4%D9%85%D9%86%D8%A7%D9%86-%D8%A8%D8%AF%D8%A7%D9%86%D9%86%D8%AF-%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1-%D8%AC%D9%86%D8%A7%DB%8C%D8%AA-%D8%AA%D8%B3%D9%84%DB%8C%D9%85-%D9%86%D9%85%DB%8C%D8%B4%D9%88%DB%8C%D9%85",
+      "source_published_at": "2027-01-02T08:08:20+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "89d7a5693e0dc50991a01f0b5841875b9b979b44468aa8d3dbedb994d091e6bb",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212096/%D9%85%D8%B1%D8%AF%D9%85-%D8%A7%D8%B2-%D8%AA%D8%AC%D9%85%D8%B9-%D8%AF%D8%B1-%D8%B5%D9%81-%D9%86%D8%A7%D9%86%D9%88%D8%A7%DB%8C%DB%8C-%D9%88-%D9%BE%D9%85%D9%BE%D8%A8%D9%86%D8%B2%DB%8C%D9%86-%D8%AE%D9%88%D8%AF%D8%AF%D8%A7%D8%B1%DB%8C-%DA%A9%D9%86%D9%86%D8%AF-%D9%81%DB%8C%D9%84%D9%85",
+      "source_published_at": "2027-01-02T08:06:48+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8df005eb4fb32489ce008ada3852096d602fcaa936f5b741d562b827376bd235",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4201270/%D8%AD%D9%85%D9%84%D9%87-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%AF%D8%B4%D9%85%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D9%80-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C-%D8%A8%D9%87-%D9%85%D8%AF%D8%B1%D8%B3%D9%87-%D8%B4%D8%AC%D8%B1%D9%87-%D8%B7%DB%8C%D8%A8%D9%87-%D9%85%DB%8C%D9%86%D8%A7%D8%A8",
+      "source_published_at": "2027-01-02T08:01:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "a3abb0cb767dea8e869b452f6dd4733dec9a22af7567cebe6ac78836508eb74a",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212095/%D8%B4%D9%87%D8%A7%D8%AF%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9-%DB%8C%DA%A9-%D8%B3%D8%A7%D9%84%D9%87-%D8%AF%D8%B1-%D8%AD%D9%85%D9%84%D9%87-%D8%A8%D9%87-%D9%85%D9%86%D8%B7%D9%82%D9%87-%D9%85%D8%B3%DA%A9%D9%88%D9%86%DB%8C-%D8%A8%D9%86%D8%AF%D8%B1%D8%B9%D8%A8%D8%A7%D8%B3",
+      "source_published_at": "2027-01-02T08:00:39+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4a036db20b34ddc2570d0db5814a40e7aeed208b642d549be1bf49964fb63f41",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212094/%D8%B5%D8%AF%D8%A7%DB%8C-%D8%A2%DA%98%DB%8C%D8%B1-%D9%87%D8%B4%D8%AF%D8%A7%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%BE%D9%86%D8%AC%D9%85%DB%8C%D9%86-%D8%A8%D8%A7%D8%B1-%D8%AF%D8%B1-%D9%82%D8%AF%D8%B3-%D8%A7%D8%B4%D8%BA%D8%A7%D9%84%DB%8C",
+      "source_published_at": "2027-01-02T07:53:03+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "b295e0e786472cad64283a1b2dc56940f48a3052954e1ca7e1da4014427d8a88",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212093/%D9%88%D8%A7%DA%A9%D9%86%D8%B4-%DA%AF%D8%B1%D9%88%D9%87%D9%87%D8%A7%DB%8C-%D9%85%D9%82%D8%A7%D9%88%D9%85%D8%AA-%D8%A8%D9%87-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D9%86%D8%B8%D8%A7%D9%85%DB%8C-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7-%D9%88-%D8%B1%DA%98%DB%8C%D9%85-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C%D8%B3%D8%AA%DB%8C-%D8%A8%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AA%D9%85%D8%AC%DB%8C%D8%AF-%D8%AC%D9%87%D8%A7%D8%AF-%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C-%D8%A7%D8%B2-%D9%88%D8%A7%DA%A9%D9%86%D8%B4-%D8%B3%D8%B1%DB%8C%D8%B9-%D9%88-%D9%82%D8%A7%D8%B7%D8%B9-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T07:52:44+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "f99abc4628378bd9dca1e620805cc82a4a93f9097e64538b0a8876392c2addb8",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212092/%D8%B4%D9%87%D8%A7%D8%AF%D8%AA-%DB%8C%DA%A9-%D9%BE%D8%A7%D8%B3%D8%AF%D8%A7%D8%B1-%D8%B2%D9%86%D8%AC%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AF%D8%B4%D9%85%D9%86-%D9%85%D8%AA%D8%AC%D8%A7%D9%88%D8%B2",
+      "source_published_at": "2027-01-02T07:50:49+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "8a91aef4ed0b9aed3f5f7414e4ffeda7ea93ad561a1119cec8cc9b5a2d3b0812",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212091/%D9%88%D8%A7%DA%A9%D9%86%D8%B4-%D8%AA%D9%86%D8%AF-%D8%B8%D8%B1%DB%8C%D9%81-%D8%A8%D9%87-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7-%D8%A8%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T07:45:34+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "79472c5730a65282c65a0954203471f49ed1583416bf3922b471bfc1ce281e6e",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212007/%D8%B9%DA%A9%D8%B3%D9%87%D8%A7%DB%8C-%D8%B1%D9%88%D8%B2-%D8%AC%D9%87%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AF%D8%B1%DB%8C%DA%86%D9%87-%D8%AA%D8%A7%D8%A8%D9%86%D8%A7%DA%A9",
+      "source_published_at": "2027-01-02T07:44:03+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d256e651053fd753e073fc8a1e3ada2c42925dd5610271a27fac8d04963cccd6",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212089/%D8%AD%D9%85%D9%84%D9%87-%D9%85%D9%88%D8%B4%DA%A9%DB%8C-%D8%A8%D9%87-%D9%BE%D8%A7%DB%8C%DA%AF%D8%A7%D9%87-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7-%D8%AF%D8%B1-%D8%B9%D9%85%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T07:38:51+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "2d45dd94c91828ef6ac1f6956621adbd92cab1d08fdd86b8bde09decf26924c2",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212087/%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D8%B3%D8%A7%D8%B9%D8%AA-%DA%A9%D8%A7%D8%B1%DB%8C-%D8%A8%D8%A7%D9%86%DA%A9%D9%87%D8%A7-%D8%AF%D8%B1-%D8%AA%D9%87%D8%B1%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T07:32:34+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "67aba4f562d27de691d6a1c89c956d66eb6321cbacd4b901125c2276bce725f3",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212085/%DB%B6-%D8%B4%D9%87%DB%8C%D8%AF-%D9%88-%DB%B6%DB%B8-%D9%85%D8%B5%D8%AF%D9%88%D9%85-%D8%AF%D8%B1-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AF%DB%8C%D8%B4%D8%A8-%D8%A8%D9%87-%D9%85%D8%B4%D9%87%D8%AF",
+      "source_published_at": "2027-01-02T07:24:47+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "6f04eac12ccccedcce1a97150143fef26d08557c2a6ba54eb61267ab929031e8",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212081/%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%DB%8C%D9%87-%D9%85%D9%87%D9%85-%D9%82%D8%B1%D8%A7%D8%B1%DA%AF%D8%A7%D9%87-%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA-%D8%B1%D9%88%D8%A7%D9%86%DB%8C-%D8%B4%D9%87%DB%8C%D8%AF-%D8%A2%D8%B1%D9%85%D8%A7%D9%86-%D8%AE%D8%B7%D8%A7%D8%A8-%D8%A8%D9%87-%D9%87%D9%85%D9%88%D8%B7%D9%86%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T07:10:49+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "35535900850d23605235a6bbef100e77043a810de503e02bccf951d353ad52ba",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212079/%DB%B2-%D8%B4%D9%87%DB%8C%D8%AF-%D9%88-%DB%B3-%D9%85%D8%AC%D8%B1%D9%88%D8%AD-%D8%AF%D8%B1-%D8%AD%D9%85%D9%84%D9%87-%D8%AF%D8%B4%D9%85%D9%86-%D8%A8%D9%87-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2",
+      "source_published_at": "2027-01-02T07:03:20+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7afb9f4b4da0b145edcae4a7c338e7ec2855313647ba0babd964d553174fb21a",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212078/%D8%AA%D8%A3%DB%8C%DB%8C%D8%AF-%D9%86%D8%B4%D8%AF%D9%86-%D8%AD%D9%85%D9%84%D9%87-%D8%A8%D9%87-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86%D9%87%D8%A7%DB%8C-%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B2-%D8%B3%D9%88%DB%8C-%D9%81%D8%B1%D9%85%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%A7%D9%86-%D8%A8%D8%B1%D8%AE%D9%88%D8%B1%D8%AF-%DB%8C%DA%A9-%D9%BE%D8%B1%D8%AA%D8%A7%D8%A8%D9%87-%D8%AF%D8%B1-%D8%B4%D9%87%D8%B1-%D9%82%D8%B1%D9%88%D9%87",
+      "source_published_at": "2027-01-02T07:02:51+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "42ba821033119af9d35ff5f726b4f751e823cb178eb49caa956d1fe67bab587d",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212090/%D8%AA%D8%AC%D9%85%D8%B9-%D9%BE%D8%B1%D8%B4%D9%88%D8%B1-%D8%AA%D9%87%D8%B1%D8%A7%D9%86%DB%8C%D9%87%D8%A7-%D8%AF%D8%B1-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%B4%D9%87%D8%AF%D8%A7%DB%8C-%D9%BE%D8%A7%DB%8C%D8%AA%D8%AE%D8%AA-%D9%81%DB%8C%D9%84%D9%85",
+      "source_published_at": "2027-01-02T07:02:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "50a6933c7db135c572b4a49339e622438760cd80cef9136ba39559d67d57f485",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212080/%D8%AA%D8%AC%D9%85%D8%B9-%D9%85%D8%B1%D8%AF%D9%85-%D8%A7%DB%8C%D9%84%D8%A7%D9%85-%D8%AF%D8%B1-%D8%AD%D9%85%D8%A7%DB%8C%D8%AA-%D8%A7%D8%B2-%D8%A7%D9%82%D8%AA%D8%AF%D8%A7%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C-%D9%81%DB%8C%D9%84%D9%85",
+      "source_published_at": "2027-01-02T06:52:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "79c90f3445d18b3c654670a12e1ca369c5be9115b22fc9a757ee37b8d66d8950",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212077/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA-%D8%AF%D8%B1%D9%BE%DB%8C-%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D8%AF%D8%B4%D9%85%D9%86-%D8%A2%D9%85%D8%B1%DB%8C%DA%A9%D8%A7%DB%8C%DB%8C-%D8%B5%D9%87%DB%8C%D9%88%D9%86%DB%8C-%D8%AE%D8%B7%D8%A7%D8%A8-%D8%A8%D9%87-%D9%85%D8%B1%D8%AF%D9%85-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T06:48:33+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3967b3eb9930fb6408964a68128c10ae4c350924eb17ee51b40b36863d5e0654",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212086/%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%B4%D9%87%D8%AF%D8%A7%DB%8C-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AF%D8%B4%D9%85%D9%86-%D8%A8%D9%87-%D9%85%D8%B4%D9%87%D8%AF-%D8%A8%D9%87-%DB%B6-%D9%86%D9%81%D8%B1-%D8%B1%D8%B3%DB%8C%D8%AF-%D9%85%D8%B5%D8%AF%D9%88%D9%85%DB%8C%D8%AA-%DB%B6%DB%B8-%D9%86%D9%81%D8%B1",
+      "source_published_at": "2027-01-02T06:45:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "5e7e4c8ff6493e77fdc64c567d577900dd31e6a30cc4746685ac9cb806d5a733",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212076/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C-%DB%B1%DB%B1%DB%B2-%D9%86%D8%AC%D8%A7%D8%AA%DA%AF%D8%B1-%D9%87%D9%84%D8%A7%D9%84%D8%A7%D8%AD%D9%85%D8%B1-%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA-%D8%AC%D8%B3%D8%AA%D9%88%D8%AC%D9%88-%D9%88-%D9%86%D8%AC%D8%A7%D8%AA-%D8%AF%D8%B1-%D8%A2%D9%88%D8%A7%D8%B1",
+      "source_published_at": "2027-01-02T06:41:59+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fbbf12d237a02ff24ed6dda90a008ff4d21db0fa284c30a6d67f1945b196bf27",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212075/%D9%BE%DB%8C%D8%A7%D9%85-%D8%B1%D8%A6%DB%8C%D8%B3-%D8%AC%D9%85%D9%87%D9%88%D8%B1-%D8%AF%D8%B1-%D9%BE%DB%8C-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AF%DB%8C%D8%B4%D8%A8-%D8%AF%D8%B4%D9%85%D9%86%D8%A7%D9%86-%D8%A8%D9%87-%DA%A9%D8%B4%D9%88%D8%B1%D9%85%D8%A7%D9%86",
+      "source_published_at": "2027-01-02T06:38:48+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "82f180fcc77a15462e7fccf36e1bc60e44ed8aef48c42623eb184a77ed8478bb",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212074/%D8%B6%D8%B1%D9%88%D8%B1%D8%AA-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D9%88-%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%D8%A7%D9%84%D8%A7%D9%87%D8%A7%DB%8C-%D8%A7%D8%B3%D8%A7%D8%B3%DB%8C-%D8%AF%D8%B1-%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7-%D8%AC%D9%86%DA%AF%DB%8C%D9%87%DB%8C%DA%86-%D8%A8%D8%AE%D8%B4%DB%8C-%D9%86%D8%A8%D8%A7%DB%8C%D8%AF-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%AE%D8%AF%D9%85%D8%AA-%D8%B1%D8%A7-%D8%AE%D8%A7%D9%84%DB%8C-%DA%A9%D9%86%D8%AF",
+      "source_published_at": "2027-01-02T06:34:56+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4bb4a0d2a63117fd64fc9f6254181eeadb96ec2fdc4ae270f8c62737029567a1",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212073/%D9%BE%DB%8C%D8%A7%D9%85-%D8%AA%D9%87%D8%AF%DB%8C%D8%AF%D8%A2%D9%85%DB%8C%D8%B2-%D9%81%D8%B1%D9%85%D8%A7%D9%86%D8%AF%D9%87-%D9%87%D9%88%D8%A7%D9%81%D8%B6%D8%A7-%D9%BE%D8%B3-%D8%A7%D8%B2-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AF%DB%8C%D8%B4%D8%A8",
+      "source_published_at": "2027-01-02T06:29:32+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "38924f80581267d7d52767e525ea6f6f208cd89bffb11d21429046d9f4e7b608",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212072/%D9%88%D8%B1%D9%88%D8%AF-%D8%B3%D8%A7%D9%85%D8%A7%D9%86%D9%87-%D8%A8%D8%A7%D8%B1%D8%B4%DB%8C-%D8%A7%D8%B2-%D8%AF%D9%88%D8%B4%D9%86%D8%A8%D9%87-%D8%A8%D9%87-%DA%A9%D8%B4%D9%88%D8%B1",
+      "source_published_at": "2027-01-02T06:22:06+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "471b33b17815a5b4b47f59d276ef875266f6c60319806ad52f125f0d6025d173",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212088/%D9%85%D8%AC%D8%B1%D9%88%D8%AD%DB%8C%D8%AA-%DB%B2-%D9%86%DB%8C%D8%B1%D9%88%DB%8C-%D8%A7%D9%88%D8%B1%DA%98%D8%A7%D9%86%D8%B3-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2-%D8%AF%D8%B1-%D9%BE%DB%8C-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%B4%D8%A8-%DA%AF%D8%B0%D8%B4%D8%AA%D9%87-%D8%AF%D8%B4%D9%85%D9%86",
+      "source_published_at": "2027-01-02T06:18:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "84f45f55e4bb964af075f73d431c95356ade9ba84f53e3d6bdec8adf5ea7c109",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212071/%D9%81%D9%87%D8%B1%D8%B3%D8%AA-%D8%B4%D8%B9%D8%A8-%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%D8%A8%D8%A7%D9%86%DA%A9-%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D8%B9%D9%84%D8%A7%D9%85-%D8%B4%D8%AF",
+      "source_published_at": "2027-01-02T06:16:52+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "a27f3a367754469e06eb414bfb203df5674b21d563fcfa66505061ac634dab78",
+      "source": "تابناک",
+      "source_url": "https://tabnak.ir/fa/news/4212070/%D9%BE%DB%8C%D8%A7%D9%85-%D8%AA%D8%B3%D9%84%DB%8C%D8%AA-%D8%B9%D8%B1%D8%A7%D9%82%DA%86%DB%8C-%D8%AF%D8%B1-%D9%BE%DB%8C-%D8%B4%D9%87%D8%A7%D8%AF%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1-%D8%AC%D9%84%DB%8C%D9%84%DB%8C",
+      "source_published_at": "2027-01-02T06:12:18+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3caf56ac129bff5212b7062922d838daa3c59e2a94dcdef6d85a81bfb1c1aa09",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321572",
+      "source_published_at": "2027-01-02T08:18:34+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7b6fd6dc9bf75bfdcd38eea8a4614b8c582f612b9b2e061270e0f3877bd0978c",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321768",
+      "source_published_at": "2027-01-02T08:17:43+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "343d383e092f5b6aa3f9099feb7cab5d8eadd71223758b00a5d3023eed9b4e3b",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321756",
+      "source_published_at": "2027-01-02T08:12:30+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "2075b96c6054a740c6b465198c60805850c4a6391559b19b8adc14303e9bf79e",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321761",
+      "source_published_at": "2027-01-02T08:10:29+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "bec597006b3fc2f2a33590df4a1bf11c9e2663126cd1bca43f21d29cd8d101ae",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321753",
+      "source_published_at": "2027-01-02T08:08:51+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "fed4c379dbc8710cb2361ee3835740c066a4e26dd57ca3973ebba699c5984a04",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321750",
+      "source_published_at": "2027-01-02T08:06:35+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4f10680d55252752c49c742378ec0c50abb0131d5edb75c617cfc23ebad09f0c",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321757",
+      "source_published_at": "2027-01-02T08:01:39+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "858b7057363e3dbc602e58abc357ed05a66ec1f29e5edac0ce596b70751af221",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2320713",
+      "source_published_at": "2027-01-02T08:01:08+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "7843acf7100478e16943a10766f03de78fc883202fd1e8c35335e2a5c9cd8921",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321740",
+      "source_published_at": "2027-01-02T07:57:29+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "57c41b7620c63a640ac11efe45d312363f850f45bd88d99f1e493ed273bc4159",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321754",
+      "source_published_at": "2027-01-02T07:57:07+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "14667ffc1f413bb82662fdbcddf6b13266ee6a5001ae34be6242bedcc5e4c492",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321751",
+      "source_published_at": "2027-01-02T07:48:31+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4b2dd26af5737bcc57aa8d8c432859d72fbe45f0de453e8126a45267dd459e11",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321555",
+      "source_published_at": "2027-01-02T07:46:56+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "f9a0d3e180d428e90a64a7a9fe19939c143f955d0ff2fc36d63405b2abdb25fc",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321746",
+      "source_published_at": "2027-01-02T07:45:26+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "f501178b5b2d02837be0120e27addb42295cdc1f2f1be88f0862a885b34ac33a",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321743",
+      "source_published_at": "2027-01-02T07:44:48+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "0f198a324043d8039a720e3e4032291a1d4351553db67be3e1e3b56b8ebe700e",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321749",
+      "source_published_at": "2027-01-02T07:43:36+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "bb0705c0f0849674196190938772a9606369addeb6e7009450f04dd0deacd663",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321747",
+      "source_published_at": "2027-01-02T07:39:38+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "3310be4596970746cec146f6fc0142f6fa99eee64f546fb3c26f24c22ed86ed6",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321738",
+      "source_published_at": "2027-01-02T07:37:26+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "997ee7586481a8341babe783c5dca7f2ef935d1ac9938372b0342b874ef6df47",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321744",
+      "source_published_at": "2027-01-02T07:36:55+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "4605314e0d336c9615e66067a2d6bf58e7e9a3b9f6c060799292e056c0630a31",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321707",
+      "source_published_at": "2027-01-02T07:36:48+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "5884af637797119dd50bb5444b19d6d60f071060959a7a7bea6d9809a8f2c1c7",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321741",
+      "source_published_at": "2027-01-02T07:31:28+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "928bcd4e3e09ab752e4ac883c9f6c93b74d0adc17295f8762d9352a4b1494eaa",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321720",
+      "source_published_at": "2027-01-02T07:30:04+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "606de790b45a2a396f9bce3b77827cdbad977994fde8fc53b2ad81c3aecda39e",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321716",
+      "source_published_at": "2027-01-02T07:30:00+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "0b0005c6cb9e679d63c29fcbac85d19726a90ccddb70e9563f3a0b8b9d945e20",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321739",
+      "source_published_at": "2027-01-02T07:29:13+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "aeba4a095a7782e501f5d52e281d903bd13e56777bcce64166d25c57f94419b5",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321726",
+      "source_published_at": "2027-01-02T07:26:47+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "d454d90faa3452a6342cc7b84ec60054d8f70260bf15307dc968dd7ca95a981c",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321732",
+      "source_published_at": "2027-01-02T07:26:27+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "e7ec10532314b63bcd9f83155673a8816c869f37da89ac8d4119e1b70d998066",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321735",
+      "source_published_at": "2027-01-02T07:25:11+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9112c13a633679d0ad3600f15e34a919e3912e335b9885e487412bc3a0ac6c2a",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321734",
+      "source_published_at": "2027-01-02T07:24:47+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "0908424f9aaa0e9c51e199e338bc44b423e109e0bc550d7710c08faf6fb1333c",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321557",
+      "source_published_at": "2027-01-02T07:23:04+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "9be1716dabe754633df9820738c6c710b612dc2fa175a05cdd8dad549c0423ce",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321664",
+      "source_published_at": "2027-01-02T07:19:18+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
+    {
+      "id": "1c720669ffe1d39d0ee99daa6807d405884399f67b73a000da7bbc4d9e41e0ec",
+      "source": "خبرآنلاین",
+      "source_url": "https://www.khabaronline.ir/tiny/news-2321729",
+      "source_published_at": "2027-01-02T07:13:12+00:00",
+      "first_seen_at": "2027-01-02T08:23:45+00:00",
+      "category": "گزارش عمومی؛ نیازمند بررسی انسانی",
+      "review_status": "pending"
+    },
     {
       "id": "660034320d839dadd8016c94a5ad206cadf50993f8c6d401888e0ccf8304ddb1",
       "source": "ایرنا",
@@ -16541,23 +18521,11 @@
   "errors": [
     {
       "source": "خبرگزاری مهر",
-      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "باشگاه خبرنگاران جوان",
-      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
-    },
-    {
-      "source": "عصر ایران",
-      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
-    },
-    {
-      "source": "تابناک",
-      "error": "The read operation timed out"
-    },
-    {
-      "source": "خبرآنلاین",
-      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "error": "<urlopen error timed out>"
     }
   ]
 }
